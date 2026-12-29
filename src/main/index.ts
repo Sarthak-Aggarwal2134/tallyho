@@ -104,6 +104,9 @@ import { createBoardDesk, type BoardDesk } from './board/boardDesk'
 import { registerBoardIpc } from './board/boardIpc'
 import { createBoardPictures } from './board/boardPicture'
 import { boardModel } from './board/boardModel'
+import { createPeopleDesk, type PeopleDesk } from './people/peopleDesk'
+import { registerPeopleIpc } from './people/peopleIpc'
+import type { TerminalWay } from './diff/typist'
 import { createSideDesk, type SideDesk } from './side/sideDesk'
 import { registerSideIpc } from './side/sideIpc'
 import { createSideMoves } from './side/sideMoves'
@@ -418,7 +421,7 @@ async function main(): Promise<void> {
   const alertFeedRef: { feed?: ReturnType<typeof createAlertFeed> } = {}
   const alertTap = createAlertTap({ onEvent: (id, e) => alertFeedRef.feed?.onEvent(id, e) ?? Promise.resolve() }, alerts)
   // The parts that others need before they exist: the server and the session manager have the port, the settings the watcher, a quit the window.
-  const late: { matches?: MatchDesk; groups?: GroupDesk; sessions?: SessionManager; runner?: CheckRunner; watcher?: Watcher; teamsRunner?: TeamsRunner; teams?: TeamsCheck; search?: OutsideSearch; newIssues?: NewIssueService; jira?: JiraService; notes?: NoteService; side?: SideDesk; board?: BoardDesk; done?: DoneDesk; same?: SameDesk; saw?: SawDesk; meetings?: MeetingDesk; window?: BrowserWindow; branches?: BranchDesk } = {}
+  const late: { matches?: MatchDesk; groups?: GroupDesk; sessions?: SessionManager; runner?: CheckRunner; watcher?: Watcher; teamsRunner?: TeamsRunner; teams?: TeamsCheck; search?: OutsideSearch; newIssues?: NewIssueService; jira?: JiraService; notes?: NoteService; side?: SideDesk; board?: BoardDesk; people?: PeopleDesk; done?: DoneDesk; same?: SameDesk; saw?: SawDesk; meetings?: MeetingDesk; window?: BrowserWindow; branches?: BranchDesk } = {}
   const broadcast = (channel: string, ...args: unknown[]): void => {
     // A check can note something on it meanwhile. It is told of once its issue or its note is there, or in doubt.
     if (channel === IPC.ticketsOnChanged && [late.newIssues, late.notes].some((made) => made?.isMaking((args[0] as Ticket).id))) return
@@ -429,6 +432,7 @@ async function main(): Promise<void> {
       for (const w of [popouts, ownPages]) w.onTicket(args[0] as Ticket)
       late.side?.onTicket(args[0] as Ticket)
       late.board?.onTicket(args[0] as Ticket)
+      late.people?.onTicket(args[0] as Ticket)
       late.same?.onTicket(args[0] as Ticket)
       late.matches?.onTicket()
       late.groups?.onTicket()
@@ -646,6 +650,7 @@ async function main(): Promise<void> {
       plans.onEvent(id, e)
       late.side?.onEvent(id, e)
       late.board?.onEvent(id, e)
+      late.people?.onEvent(id, e)
       questions.onEvent(id, e)
       memory.onEvent(id, e, body)
       if (e.kind === 'tool-end') codeCounts.onCall(id, body)
@@ -775,6 +780,27 @@ async function main(): Promise<void> {
     write: (png) => clipboard.write([new ClipboardItem({ 'image/png': new Blob([new Uint8Array(png)], { type: 'image/png' }) })])
   })
   registerBoardIpc({ ipcMain: ipc, desk: board, pictures })
+  // "What people get", in the Changes tab: the same kind of run, and its drafts go the way of the comments there.
+  const terminal: TerminalWay = { isRunning: (id) => late.sessions?.isRunning(id) ?? false, paste: (id, text) => late.sessions?.paste(id, text) ?? 'not-running', hasQuestion }
+  const people = createPeopleDesk({
+    root,
+    promptFile: join(root, 'people-prompt.md'),
+    claude: () => claude.info(true),
+    ticket: (id) => rawStore.get(id),
+    summary: (id) => rawStore.readSummary(id),
+    look: codeWatch.look,
+    terminal,
+    onChanged: (id, state) => windows.sendTicket(id, IPC.peopleOnChanged, id, state),
+    tell: (id, message) => windows.sendTicket(id, IPC.systemOnNotice, id, message),
+    onError: (err) => {
+      if (err instanceof UnreadableFileError) rawStore.note(err.message)
+      else console.error('What people get', err)
+    },
+    log: (message) => console.log(message),
+    now
+  })
+  late.people = people
+  registerPeopleIpc({ ipcMain: ipc, desk: people })
 
   const watcherState = createWatcherState(join(root, 'watcher-state.json'))
   const runner = createCheckRunner({
@@ -1106,8 +1132,8 @@ async function main(): Promise<void> {
   // On by default, in development runs too (Ruling P27); the switches and Pause/Resume all go through this (P28).
   const watcherSwitch = createWatcherSwitch({ settings, watcher, ...(gates.watcherOff !== undefined && { heldReason: gates.watcherOff }) })
 
-  // While a folder goes, no side conversation and no drawing of a board reads in it.
-  const away = <T>(ids: string[], work: () => Promise<T>): Promise<T> => side.away(ids, () => board.away(ids, work))
+  // While a folder goes, no side conversation and no other run of the app reads in it.
+  const away = <T>(ids: string[], work: () => Promise<T>): Promise<T> => side.away(ids, () => board.away(ids, () => people.away(ids, work)))
   const onTicket = (t: Ticket): void => broadcast(IPC.ticketsOnChanged, t)
   const remover = createRemover({ store, sessions: manager, withoutSide: away, whoIsIn: createWhoIsIn({ list: listSessions }), changed: onTicket, now })
   // The folder of a ticket that the user has marked done. A quit keeps it: nothing of this is on the disk.
@@ -1138,7 +1164,7 @@ async function main(): Promise<void> {
     saw,
     settings,
     side: {
-      leave: async (id) => void (await Promise.all([side.leave(id), board.leave(id)])),
+      leave: async (id) => void (await Promise.all([side.leave(id), board.leave(id), people.leave(id)])),
       away
     },
     sessions: manager,
@@ -1170,9 +1196,7 @@ async function main(): Promise<void> {
       ownPulls,
       gh,
       hosts: ghHosts,
-      isRunning: (id) => late.sessions?.isRunning(id) ?? false,
-      paste: (id, text) => late.sessions?.paste(id, text) ?? 'not-running',
-      hasQuestion,
+      ...terminal,
       copy: (text) => clipboard.writeText(text)
     },
     notes,
@@ -1251,7 +1275,7 @@ async function main(): Promise<void> {
         notes.stop()
         replies.stop()
         manager.stopAll()
-        readersEnding = [side.stopAll(), board.stopAll(), matches.stop()]
+        readersEnding = [side.stopAll(), board.stopAll(), people.stopAll(), matches.stop()]
         void server.close().catch(() => undefined)
         void codeIndex.close()
       },

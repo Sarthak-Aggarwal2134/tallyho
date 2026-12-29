@@ -4,6 +4,7 @@ import type { Ticket } from '@shared/ticket'
 import { useGlow } from '../notices/useGlow'
 import { TakeOutButton } from '../popout/OutLine'
 import { Icon } from '../shell/Icon'
+import { AttachButton } from './AttachButton'
 import { COLLAPSE_KEYS, COLLAPSE_SHORTCUT } from './useCollapseShortcut'
 
 /** The 1 px accent line that runs along the top of the terminal while Claude works (hidden under Reduce motion). */
@@ -28,6 +29,7 @@ export function TerminalRing({ ticketId }: { ticketId: string }) {
  */
 export function TerminalFrame({
   ticket,
+  attachTo,
   status,
   words,
   sweep,
@@ -36,6 +38,8 @@ export function TerminalFrame({
 }: {
   /** The one whose terminal it is. */
   ticket?: Ticket
+  /** The ticket at hand, with a terminal or without one yet; none for the watcher. */
+  attachTo?: string | undefined
   status: TicketStatus | null
   words: string
   sweep: boolean
@@ -57,6 +61,7 @@ export function TerminalFrame({
           {words}
         </span>
       )}
+      {attachTo !== undefined && <AttachButton ticketId={attachTo} className="term-toggle term-attach" />}
       {ticket && <TakeOutButton ticket={ticket} className="term-toggle term-out" />}
       <button ref={hideRef} type="button" className="term-toggle" aria-label="Hide terminal" aria-keyshortcuts={COLLAPSE_KEYS} aria-controls="drawer-body" aria-expanded="true" onClick={onHide}>
         {COLLAPSE_SHORTCUT} hide

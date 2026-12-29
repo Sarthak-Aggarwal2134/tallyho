@@ -35,6 +35,7 @@ const TOLD_IN: Record<string, string> = {
   'Usage and limits': 'usage',
   "Claude's memory": 'memory',
   'Changes, line by line': 'changes',
+  'What people get': 'people',
   'One line under the title': 'head-lines',
   'Two tickets in one file': 'same-file',
   'Tickets about the same work': 'matches',
@@ -127,7 +128,7 @@ describe('the list of features', () => {
 
   it('has a picture for what is new, each file is used, and they are 8 KB at most on average', () => {
     // These have none, as a picture of a switch or of a line to drag would show nothing that their words do not say.
-    const wordsSayAll = ['code-tool', 'images', 'keep-awake', 'resize', 'teams']
+    const wordsSayAll = ['code-tool', 'keep-awake', 'resize', 'teams']
     for (const f of FEATURES) if (f.since > 1) expect(f.image !== undefined, f.id).toBe(!wordsSayAll.includes(f.id))
     const files = readdirSync(PICTURES)
     const used = new Set(FEATURES.flatMap((f) => (f.image === undefined ? [] : [basename(f.image)])))

@@ -92,6 +92,7 @@ const list = (it) => it.ui(`useUi.setState({ listWidth: 380 })`)
 
 /** The guide: one small picture for each entry that shows more than its words. */
 const GUIDE = {
+  images: at('', async (it) => near(it, '[data-tour="attach"]', 440)),
   tickets: at('', async (it) => (await list(it), { x: 0, y: 34, width: 440, height: 247.5 })),
   // It is the last part of the list.
   todo: at('', async (it) => {
@@ -218,6 +219,7 @@ const GUIDE = {
   alerts: at('questions=1', async (it) => (await list(it), { x: 0, y: 150, width: 440, height: 247.5 })),
   changes: at('', async (it) => (await open(it, 'SHOP-214', 'changes'), await it.wait(900), near(it, '.diff', 460, { x: 0, y: 75 }))),
   // The lane of now with its first end: two lanes are too small here.
+  people: at('way=done&people=list', async (it) => (await open(it, 'SHOP-236', 'changes'), await it.click('=Open the list'), await it.wait(400), near(it, '.people-row', 560, { x: 14, y: 78 }))),
   board: at(
     'way=done&popout=SHOP-236&page=board',
     async (it) => {

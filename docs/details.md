@@ -84,6 +84,17 @@ Until you start it, the first tab of a Slack ticket, or of a Jira ticket with a 
 - Characters that nobody can see, such as those that turn text around, stand there as a sign with their number.
 - Where there is no room for two columns, the lines stand in one.
 
+## What people get
+
+- "Show what people get", above the files of a change, has a Claude of its own follow about twelve situations through the code: somebody does one thing, and this is kept, sent back and shown. Nothing is run. It takes about two minutes, uses some of your Claude limit, and starts only when you press. You can go on working, and Stop ends it.
+- **It misses more than it finds.** Tried on real bugs that could have been seen in the code beforehand, it named 6 of 15, and many others cannot be seen in the code at all. What it says is mostly true: of 60 rows that were looked up 57 were, and 3 in part. So open a row's place in the code before you act on it. Twelve situations say nothing about the ones nobody followed, so nothing here ever says that all is well.
+- "True of" says where a row holds: the service, whoever calls it; a page of your product; or only a page for tests. The app asks once whether a page is the one your users see. Your answer counts for every ticket of that repo, and you can take it back at the row.
+- Three rows stand there at first. Press a row for its places in the code, the reason, and what was not read.
+- "This is right", "Not so" and "Not clear" are notes for you. They cost nothing and go nowhere.
+- "Tell Claude" puts the row into the ticket's terminal as a draft. Write behind it what you want instead, and send it with Enter.
+- After a change the app says how many situations were read from files that changed. "Look again at these 3" follows only those, and those that you told Claude about, and shows what it was then and what it is now. "Look at all 12 again" costs more. A row that nobody looked at again says "before the last change": it can be old, also when none of its files has changed.
+- "Make a new list" follows new situations. The old list stays below it, with your marks. Documents and lock files are left out, and what had no room is named.
+
 ## One line under the title
 
 - What a ticket has to tell you stands under its title, in one place: a plan that waits, a file that another ticket changes too, a session to close elsewhere, another port, Claude's shortened memory, a note in Slack. The most urgent stands there whole, and "2 more" opens the others.
@@ -523,6 +534,7 @@ The Claude Code run that makes the change asks the app before each call, and may
 
 ## Images and files
 
+- "Attach" above the terminal opens the Mac's window to choose files. What you choose goes in as dropped files do. Pasting and dropping work as before.
 - An image is PNG, JPEG, GIF or WebP, and at most 20 MB.
 - A pasted one is saved in `pasted` in the app's data folder, and removed at the first start after 7 days.
 - While no session runs, or Claude Code asks whether you trust the folder, nothing is pasted, and the terminal says why.

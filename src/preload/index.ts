@@ -163,6 +163,16 @@ const td: TdApi = {
     impact: (ticketId, o) => invoke(IPC.graphImpact, ticketId, o),
     change: (ticketId) => invoke(IPC.graphChange, ticketId),
   },
+  people: {
+    read: (ticketId) => invoke(IPC.peopleRead, ticketId),
+    follow: (ticketId) => invoke(IPC.peopleFollow, ticketId),
+    again: (ticketId, list, isAll) => invoke(IPC.peopleAgain, ticketId, list, isAll),
+    stop: (ticketId) => invoke(IPC.peopleStop, ticketId),
+    mark: (ticketId, at, mark) => invoke(IPC.peopleMark, ticketId, at, mark),
+    whose: (ticketId, list, surface, whose) => invoke(IPC.peopleWhose, ticketId, list, surface, whose),
+    toClaude: (ticketId, at) => invoke(IPC.peopleToClaude, ticketId, at),
+    onChanged: (cb) => subscribe(IPC.peopleOnChanged, cb)
+  },
   board: {
     read: (ticketId) => invoke(IPC.boardRead, ticketId),
     draw: (ticketId) => invoke(IPC.boardDraw, ticketId),

@@ -8,6 +8,7 @@ const alias = { '@shared': resolve(import.meta.dirname, 'src/shared') }
 const SPAWN_HEAVY = [
   'tests/main/command.test.ts',
   'tests/main/stepsOfGit.test.ts',
+  'tests/main/peopleGit.test.ts',
   'tests/main/sessionManager.test.ts',
   'tests/main/branchNames.test.ts',
   'tests/main/ports.test.ts',

@@ -1,9 +1,9 @@
 // What Claude is told when it draws a board and tells its story, the form of its answer, and how the change reaches it.
 import { CODE_TOOL } from '@shared/codeTool'
 import type { TicketSummary } from '@shared/summary'
-import { plainParagraphs, quotedLines } from '@shared/sanitize'
+import { plainParagraphs, quotedLines, withoutMentions } from '@shared/sanitize'
 import { shorten } from '@shared/text'
-import { pathOf, type ToldFile } from './ticketDiff'
+import { missed, pathOf, type ToldFile } from './ticketDiff'
 
 /** How a board is drawn. Its numbers are those of src/shared/board.ts. */
 const DRAW_BOARD = `# Draw the board of a change
@@ -204,7 +204,6 @@ export const BOARD_SCHEMA = {
   required: ['services']
 }
 
-const MAX_NAMED = 100
 /** Of one text of the summary. */
 const MAX_TEXT_CHARS = 1500
 const TEXTS = [
@@ -227,15 +226,6 @@ function written(summary: Pick<TicketSummary, (typeof TEXTS)[number][0]>): strin
 /** Of a large repo the nearest ones. */
 const MAX_FOLDERS = 8
 const installed = (folders: readonly string[]): string => (folders.length === 0 ? '' : `The packages of this repo are installed in:\n${folders.slice(0, MAX_FOLDERS).map((f) => `- \`${pathOf(f)}\``).join('\n')}\n\n`)
-
-function missed(missing: ToldFile['missing']): string {
-  if (missing.length === 0) return ''
-  const [names, more] = [missing.slice(0, MAX_NAMED).map((m) => `- \`${m.path}\`${m.lines === undefined ? '' : ` (${m.lines} changed lines)`}`), missing.length - MAX_NAMED]
-  return `${missing.length} files of the change are missing below, as there is no room for them:\n${names.join('\n')}${more > 0 ? `\n- and ${more} more` : ''}\n\n`
-}
-
-/** Claude Code puts a file into the conversation for an "@" with a path behind it, at the start of a word. Not for one that stands in a change. */
-const withoutMentions = (s: string): string => s.replace(/(^|\s)@(?!@)/g, '$1\\@')
 
 /** `hasCode`: with the tool that asks the code index. */
 export const boardPrompt = (hasCode: boolean): string =>

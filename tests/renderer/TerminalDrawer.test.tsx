@@ -320,6 +320,17 @@ describe('showTerminal in a narrow window', () => {
   })
 })
 
+describe('Attach in a narrow window', () => {
+  it('stands beside the bar while the terminal is open over the page', async () => {
+    mockMatchMedia(true)
+    fakeTerminalApi()
+    await act(async () => void render(<TerminalDrawer />))
+    expect(screen.queryByRole('button', { name: 'Attach' })).toBeNull()
+    act(() => useUi.getState().showTerminal('T-1'))
+    expect(screen.getByRole('button', { name: 'Attach' }).closest('.drawer-toggle')).toBeNull()
+  })
+})
+
 describe('a long paste', () => {
   const written = (api: { write: { mock: { calls: unknown[][] } } }): string[] => api.write.mock.calls.map(([, d]) => d as string)
 
@@ -571,6 +582,108 @@ describe('images and files into Claude Code', () => {
       expect(fireEvent.keyDown(xtermInput(), { key: 'v', code: 'KeyV', ctrlKey: true })).toBe(true)
       await settle()
       expect(api.pasteImage).not.toHaveBeenCalled()
+    })
+  })
+
+  describe('Attach', () => {
+    const button = (): HTMLButtonElement => screen.getByRole('button', { name: 'Attach' }) as HTMLButtonElement
+    const picker = (): HTMLInputElement | null => document.querySelector<HTMLInputElement>('input[type="file"]')
+    /** A press, and the Mac's window that comes of it. */
+    const press = (): HTMLInputElement => {
+      button().focus()
+      fireEvent.click(button())
+      return picker()!
+    }
+    const choose = (input: HTMLInputElement, files: File[]): void => {
+      Object.defineProperty(input, 'files', { configurable: true, value: fileList(files) })
+      fireEvent.change(input)
+    }
+    const file = (name: string): File => new File(['x'], name)
+
+    it('says the other two ways, and opens a window for several files', () => {
+      const opened = vi.spyOn(HTMLInputElement.prototype, 'click')
+      expect(button().title).toMatch(/^Attach images or files\. You can also paste \((⌘V|Ctrl V)\) or drop them here\.$/)
+      const input = press()
+      expect(input.multiple).toBe(true)
+      expect(input.hidden).toBe(true)
+      expect(opened).toHaveBeenCalledOnce()
+      opened.mockRestore()
+    })
+
+    it('sends the chosen files the way of a drop, and then the keyboard is in the terminal', async () => {
+      const files = [file('a.txt'), file('b.png')]
+      choose(press(), files)
+      expect(document.activeElement).toBe(xtermInput())
+      await settle()
+      expect(api.dropFiles.mock.calls).toEqual([['T-1', files]])
+      expect(written()).toEqual([])
+      expect(picker()).toBeNull()
+    })
+
+    it('takes the same file twice in a row', async () => {
+      const files = [file('a')]
+      choose(press(), files)
+      choose(press(), files)
+      await settle()
+      expect(api.dropFiles.mock.calls).toEqual([['T-1', files], ['T-1', files]])
+    })
+
+    it('says a refusal where a drop says it', async () => {
+      api.dropFiles.mockResolvedValueOnce({ ok: false, reason: PASTE_REFUSED.tooManyFiles })
+      choose(press(), [file('a')])
+      await settle()
+      expect(line()).toBe('Drop at most 50 files at a time')
+    })
+
+    it('changes nothing when the window is closed without a file', async () => {
+      const input = press()
+      fireEvent(input, new Event('cancel'))
+      choose(press(), [])
+      await settle()
+      expect(api.dropFiles).not.toHaveBeenCalled()
+      expect(document.activeElement).toBe(button())
+      expect(picker()).toBeNull()
+    })
+
+    it('keeps its place among the pastes', async () => {
+      const first = deferred<PasteResult>()
+      api.pasteImage.mockImplementationOnce(() => first.promise)
+      pasteNow({ files: [image(1)] })
+      choose(press(), [file('a')])
+      pasteNow({ text: 'about both' })
+      await settle()
+      expect(api.dropFiles).not.toHaveBeenCalled()
+      first.resolve({ ok: true })
+      await settle()
+      expect(api.dropFiles).toHaveBeenCalledOnce()
+      expect(written()).toEqual([bracketed('about both')])
+    })
+
+    it('gives the files to the ticket whose button was pressed, also with another one at hand by then', async () => {
+      const input = press()
+      const search = document.createElement('input')
+      document.body.append(search)
+      await act(async () => useUi.setState((s) => ({ tickets: { ...s.tickets, 'T-2': ticket2 }, running: ['T-1', 'T-2'], selectedId: 'T-2' })))
+      search.focus()
+      choose(input, [file('a')])
+      await settle()
+      expect(api.dropFiles.mock.calls.map(([id]) => id)).toEqual(['T-1'])
+      expect(document.activeElement).toBe(search)
+      search.remove()
+    })
+
+    it('is disabled without a session that can take files, and says why', async () => {
+      await act(async () => useUi.setState({ running: [] }))
+      expect(button().disabled).toBe(true)
+      expect(button().title).toBe('Start the session first')
+    })
+
+    it('opens one window for a double click and for a held key', () => {
+      const opened = vi.spyOn(HTMLInputElement.prototype, 'click')
+      fireEvent.click(button(), { detail: 2 })
+      expect(fireEvent.keyDown(button(), { key: 'Enter', repeat: true })).toBe(false)
+      expect(opened).not.toHaveBeenCalled()
+      opened.mockRestore()
     })
   })
 

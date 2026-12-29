@@ -1,0 +1,336 @@
+/* "What people get" in the Changes tab (dashboard/changes/people/): the line above the files, and the list in their place. Nothing here is green. */
+.people-band {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 6px 18px;
+  padding: 9px 22px;
+  border-bottom: 1px solid var(--border);
+}
+/* The name begins the line, and what is said goes on behind it. */
+.people-title {
+  margin-inline-end: 10px;
+  color: var(--text);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.people-band .people-told > .people-title + p {
+  display: inline;
+}
+/* What it costs stands under its button. */
+.people-band .people-press {
+  flex: none;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+.people-presses {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+}
+.people-told {
+  flex: 1 1 320px;
+  min-width: 0;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+.people-told > p + p {
+  margin-top: 3px;
+}
+.people-press {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+.people-costs,
+.people-by,
+.people-when {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+.people-doing {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 8px;
+}
+
+/* In a low window the files end at their own edge, and do not run under what stands below them. */
+.people-band ~ .changes-body {
+  overflow: hidden;
+}
+
+/* The list */
+.people {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+.people-scroll {
+  box-sizing: border-box;
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto;
+  padding: 20px 22px 28px;
+}
+.people-scroll > * {
+  max-width: 1056px;
+}
+.people-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 6px;
+}
+.people-top > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 12px;
+}
+.people-top h2 {
+  font-size: 18px;
+  font-weight: 600;
+  outline: none;
+}
+.people-note,
+.people-nothing {
+  margin-top: 14px;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.people-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+.people-nothing p + p {
+  margin-top: 6px;
+}
+.people-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.people-row {
+  padding: 14px 18px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.people-row.is-right {
+  padding-block: 9px;
+  color: var(--text-muted);
+}
+.people-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 14px;
+}
+.people-number {
+  flex: none;
+  width: 18px;
+  padding-top: 2px;
+  color: var(--text-muted);
+  font: 13px var(--font-code);
+  font-variant-ligatures: none;
+}
+.people-head h3 {
+  flex: 1 1 220px;
+  min-width: 0;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+.people-head h3 button {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.people-row.is-right h3 {
+  font-weight: 400;
+}
+.people-head h3 button:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.people-state {
+  max-width: 100%;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+.people-body {
+  margin-inline-start: 32px;
+}
+.people-body dl {
+  margin: 10px 0 0;
+}
+.people-line {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr) auto;
+  gap: 2px 14px;
+  padding: 4px 0;
+}
+.people-line dt {
+  color: var(--text-muted);
+}
+.people-line dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.people-line.is-unread dd {
+  color: var(--text-muted);
+}
+.people-then,
+.people-out {
+  display: block;
+  color: var(--text-muted);
+}
+.people-now {
+  font-weight: 600;
+}
+.people-at {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+.people-place,
+.people-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-muted);
+  text-align: start;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.people-place {
+  font: 13px var(--font-code);
+  font-variant-ligatures: none;
+}
+.people-link {
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.people-place:hover,
+.people-link:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+/* Where a row holds is as large as what it says. */
+.people-line.is-true {
+  align-items: center;
+}
+.people-true {
+  display: inline-block;
+  margin-inline-end: 12px;
+  padding: 2px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}
+.people-true.is-narrow {
+  border-color: var(--warning);
+}
+.people-terms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 18px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+.people-terms b {
+  font-weight: 600;
+}
+.people-body > p {
+  margin-top: 6px;
+}
+.people-fact {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+.people-old {
+  font-size: 13px;
+}
+.people-answers {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+.people-answers > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.people-answers > p {
+  flex: 1 1 200px;
+  min-width: 0;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+.people-answers [aria-pressed='true'] {
+  border-color: var(--text);
+  font-weight: 600;
+}
+.people-more {
+  margin-top: 14px;
+}
+.people-foot {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 20px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+.people-foot > p {
+  overflow-wrap: anywhere;
+}
+.people-earlier {
+  align-self: stretch;
+}
+.people-earlier summary {
+  cursor: pointer;
+}
+@media (max-width: 720px) {
+  .people-band {
+    flex-wrap: wrap;
+  }
+  .people-band .people-press {
+    align-items: flex-start;
+  }
+  .people-band,
+  .people-scroll {
+    padding-inline: 14px;
+  }
+  .people-body {
+    margin-inline-start: 0;
+  }
+  .people-line {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 6px 0;
+  }
+  .people-row {
+    padding-inline: 14px;
+  }
+}

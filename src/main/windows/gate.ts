@@ -19,7 +19,7 @@ const PRESSED: ReadonlySet<string> = new Set([IPC.plansApprove, IPC.plansSendBac
  * went away. From one that his own press has brought there it counts at once: that press was for this window.
  */
 const NOT_BY_ITSELF: ReadonlySet<string> = new Set([
-  ...[IPC.ticketsStart, IPC.ticketsResume, IPC.ticketsRestore, IPC.ticketsMarkDone, IPC.jiraMove, IPC.sideClear, IPC.boardDraw],
+  ...[IPC.ticketsStart, IPC.ticketsResume, IPC.ticketsRestore, IPC.ticketsMarkDone, IPC.jiraMove, IPC.sideClear, IPC.boardDraw, IPC.peopleFollow, IPC.peopleAgain],
   ...[IPC.worktreesRemove, IPC.worktreesRemoveOfDone, IPC.doneFolderAnswer, IPC.newTicketCreateIssue, IPC.newTicketCreateIssueFor, IPC.newTicketWithNote],
   // They end a doubt about what is in Jira or on GitHub, and nothing in the app brings that back.
   ...[IPC.newTicketTakeIssue, IPC.newTicketIssueNotThere, IPC.diffSettle]
@@ -50,7 +50,8 @@ const FOR_TICKET: ReadonlySet<string> = new Set([
   IPC.joinedTell,
   ...[IPC.sameFileLook, IPC.sameFilePutAway, IPC.sameFileOpenOther],
   ...[IPC.graphImpact, IPC.graphChange, IPC.boardRead, IPC.boardDraw, IPC.boardStop, IPC.boardStep, IPC.boardPicture, IPC.boardCopyPicture, IPC.memoryRead, IPC.memoryLook, IPC.memoryCheckpoint, IPC.memorySeen],
-  ...[IPC.diffList, IPC.diffFile, IPC.diffView, IPC.diffPull, IPC.diffAfter, IPC.diffNotes, IPC.diffComment, IPC.diffAgain, IPC.diffCopy, IPC.diffToClaude, IPC.diffText, IPC.diffSend, IPC.diffSettle]
+  ...[IPC.diffList, IPC.diffFile, IPC.diffView, IPC.diffPull, IPC.diffAfter, IPC.diffNotes, IPC.diffComment, IPC.diffAgain, IPC.diffCopy, IPC.diffToClaude, IPC.diffText, IPC.diffSend, IPC.diffSettle],
+  ...[IPC.peopleRead, IPC.peopleFollow, IPC.peopleAgain, IPC.peopleStop, IPC.peopleMark, IPC.peopleWhose, IPC.peopleToClaude]
 ])
 /** These four name no ticket: whose the place, the repo, the file or the link is, main looks up (`LOOKED_UP`). */
 const FOR_WHOLE: ReadonlySet<string> = new Set([...FOR_SMALL, IPC.slackReplyWay, IPC.slackReplyGoing, IPC.slackReplyForget, IPC.watcherStatus, IPC.settingsRepoProblems, IPC.settingsSessionPlugins, IPC.worktreesList, IPC.systemOpenFile, IPC.systemOpenLink])

@@ -6,10 +6,8 @@ import { isOpen, nameNow, type ReviewComment } from '@shared/review'
 import { plainText, showUnseenName } from '@shared/sanitize'
 import { errorMessage, getApi } from '../../api'
 import { Icon } from '../../shell/Icon'
-import { selectResumable, selectRunning, useUi } from '../../store'
-import { openTerminalOf } from '../../terminal/openTerminal'
+import { useUi } from '../../store'
 import { noRepeat } from '../../terminal/presses'
-import { resumeTicket } from '../../tickets/startTicket'
 import { plural } from '../change/parts'
 import { useSameWords } from '../../same/sameStore'
 import { usePresetSetting } from '../PresetSwitch'
@@ -20,6 +18,7 @@ import { Counts, FileList, stateWord } from './FileList'
 import { FileLines, NoLines, type LinesHandle } from './FileLines'
 import type { Review } from './reviewStore'
 import { useFile } from './useFile'
+import { useToTerminal } from './useToTerminal'
 
 
 /** Two columns of lines need so much room, and the files beside the lines so much. */
@@ -58,33 +57,8 @@ export function sorted({ comments, drafts }: Pick<Review, 'comments' | 'drafts'>
 /** The way of the comments into the terminal. The user sends them there with Enter. */
 export function ToClaude({ ticketId, on, comments, children }: { ticketId: string; on: string; comments: readonly ReviewComment[]; children?: ReactNode }): JSX.Element {
   const open = comments.filter(isOpen).length
-  const isRunning = useUi((s) => selectRunning(s, ticketId)) === true
-  const isResumable = useUi((s) => selectResumable(s, ticketId))
-  const isStarting = useUi((s) => ticketId in s.startingSince)
   const foot = useRef<HTMLElement>(null)
-  const [isBusy, setBusy] = useState(false)
-  const [said, setSaid] = useState<{ ok: boolean; words: string } | null>(null)
-  const press = async (): Promise<void> => {
-    if (isBusy) return
-    setBusy(true)
-    setSaid(null)
-    try {
-      // Why a Resume failed stands in the terminal's place, and nothing is typed later.
-      if (!isRunning && !(await resumeTicket(ticketId, { keepsPage: true }))) return
-      const r = await getApi().diff.toClaude(ticketId, on)
-      // After a Resume that took a while: who writes a comment by now must not send the draft with the next Enter.
-      const at = document.activeElement
-      const isHere = at === null || at === document.body || foot.current?.contains(at) === true
-      if (!r.ok) return setSaid({ ok: false, words: r.reason })
-      setSaid({ ok: true, words: 'Your comments are in the terminal. Press Enter there to send them.' })
-      if (isHere) openTerminalOf(ticketId)
-    } catch (err) {
-      setSaid({ ok: false, words: errorMessage(err) })
-    } finally {
-      setBusy(false)
-    }
-  }
-  const canAsk = isRunning || isResumable
+  const { press, isBusy, said, canAsk, isRunning, isStarting } = useToTerminal(ticketId, foot, () => getApi().diff.toClaude(ticketId, on), 'Your comments are in the terminal. Press Enter there to send them.')
   return (
     <footer ref={foot} className="changes-foot">
       <p className={said?.ok === false ? 'inline-error small' : undefined} role={said?.ok === false ? 'alert' : 'status'}>
@@ -92,7 +66,7 @@ export function ToClaude({ ticketId, on, comments, children }: { ticketId: strin
       </p>
       {children}
       {open > 0 && canAsk && (
-        <button type="button" className="btn btn-small" disabled={isBusy || isStarting} onKeyDown={noRepeat} onClick={(e) => e.detail <= 1 && void press()}>
+        <button type="button" className="btn btn-small" disabled={isBusy || isStarting} onKeyDown={noRepeat} onClick={(e) => e.detail <= 1 && press()}>
           {isBusy ? 'One moment…' : isRunning ? `Put ${open === 1 ? 'it' : 'them'} into Claude’s terminal` : 'Resume and ask Claude'}
         </button>
       )}

@@ -10,6 +10,7 @@ import { Icon } from '../../shell/Icon'
 import { useTokens } from './highlight'
 import { CommentAt } from './Comments'
 import { endsWithReturn, gapsOf, languageOf, linesBefore, numberOn, paired, piecesOf, plainOf, plainTokens, shownLine, spotOf, toHunkData, unfolded, type Gap, type Range, type Spot } from './lines'
+import { openPaths, useGoal } from './changesStore'
 import { beginDraft } from './reviewStore'
 
 export type LinesBody = Extract<DiffBody, { is: 'lines' }>
@@ -205,6 +206,15 @@ export function FileLines({ ticketId, on, file, body, columns, comments: written
     else if (c) write({ ...spotOf(c), to: spotOf(c).line })
   }
   useImperativeHandle(handle, () => ({ toChange, comment }))
+  // Somebody was led here to one line. One that is folded away leaves the lines where they are.
+  const goal = useGoal(ticketId, on, file.path)
+  useEffect(() => {
+    if (goal === undefined) return
+    const its = changes.find((c) => numberOn(c, 'new') === goal)
+    if (its) goTo(getChangeKey(its), 'center')
+    if (document.activeElement === document.body) region.current?.focus({ preventScroll: true })
+    openPaths.getState().reached()
+  }, [goal])
   const reach = (from: Spot, c: ChangeData): Marked | null => {
     const n = numberOn(c, from.side)
     const ends = parts.map((h) => (from.side === 'new' ? [h.newStart, h.newStart + h.newLines - 1] : [h.oldStart, h.oldStart + h.oldLines - 1]) as [number, number])

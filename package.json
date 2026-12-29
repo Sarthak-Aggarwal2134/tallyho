@@ -7,6 +7,7 @@
   "main": "./out/main/index.js",
   "scripts": {
     "postinstall": "node scripts/postinstall.mjs",
+    "predev": "install-electron",
     "dev": "electron-vite dev",
     "build": "electron-vite build",
     "dist:mac": "electron-vite build && electron-builder --mac --arm64",
@@ -14,6 +15,7 @@
     "typecheck": "tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.web.json",
     "lint": "eslint .",
     "build:preview": "vite build --config vite.preview.config.mts",
+    "pree2e:smoke": "install-electron",
     "e2e:smoke": "node scripts/e2e-smoke.mjs"
   },
   "dependencies": {

@@ -1,14 +1,20 @@
 // The Changes tab: what the work of this ticket changed, or a pull request (docs/architecture/changes-tab.md).
-import { useEffect, useMemo, type JSX } from 'react'
+import { useEffect, useMemo, useRef, useState, type JSX } from 'react'
 import { ON_TICKET, type DiffFile, type DiffList } from '@shared/diff'
+import type { PeoplePlace } from '@shared/people'
 import { pullsIn } from '@shared/pulls'
 import { plainText } from '@shared/sanitize'
 import { hasNoRepo } from '@shared/ticket'
 import { getApi } from '../../api'
 import { useUi } from '../../store'
 import { useReading } from '../useChange'
+import { openLinkedFile } from '../why/FileChip'
+import { openPaths } from './changesStore'
 import { LostComments } from './Comments'
 import { Files, sorted, ToClaude } from './Files'
+import { PeopleBand } from './people/PeopleBand'
+import { PeopleList } from './people/PeopleList'
+import { see, usePeople, useSeen } from './people/usePeople'
 import { chooseSource, pullStore, type Source } from './pullStore'
 import { PullField, PullPart } from './PullPart'
 import { useReview } from './reviewStore'
@@ -36,8 +42,32 @@ export function ChangesTab({ ticketId }: { ticketId: string }): JSX.Element {
   useEffect(() => {
     if (chosen === undefined && opensOnPull) chooseSource(ticketId, 'pull')
   }, [ticketId, chosen, opensOnPull])
+  const people = usePeople(ticketId)
+  const hasList = people.state !== null && people.state.now !== null
+  const isListOpen = useSeen(ticketId).isOpen && hasList && source === 'ticket'
+  const [problem, setProblem] = useState<string | null>(null)
+  const root = useRef<HTMLDivElement>(null)
+  /** The keyboard was in the list, and goes to the button that opens it. */
+  const isBack = useRef(false)
+  useEffect(() => {
+    if (isListOpen || !isBack.current) return
+    isBack.current = false
+    root.current?.querySelector<HTMLElement>('.people-band [data-does="open"]')?.focus({ preventScroll: true })
+  }, [isListOpen])
+  const toPlace = ({ file, line }: PeoplePlace): void => {
+    setProblem(null)
+    // What this ticket did not change has no lines here: it opens in the user's editor.
+    if (!files.some((f) => f.path === file && f.state !== 'deleted')) return openLinkedFile({ path: file, ...(line !== undefined && { line }) }, ticket?.worktreePath, setProblem)
+    openPaths.getState().open(ticketId, ON_TICKET, file, line)
+    see(ticketId, { isOpen: false })
+  }
   return (
-    <div className="changes">
+    <div ref={root} className="changes">
+      {problem !== null && (
+        <p className="changes-problem inline-error small" role="alert">
+          {plainText(problem)}
+        </p>
+      )}
       {review.failed !== undefined && (
         <p className="changes-problem inline-error small" role="alert">
           Your comments could not be read: {plainText(review.failed)}
@@ -45,8 +75,19 @@ export function ChangesTab({ ticketId }: { ticketId: string }): JSX.Element {
       )}
       {source === 'pull' ? (
         <PullPart ticketId={ticketId} first={first} review={review} />
+      ) : isListOpen ? (
+        <PeopleList
+          ticketId={ticketId}
+          people={people}
+          onPlace={toPlace}
+          onBack={() => {
+            isBack.current = true
+            see(ticketId, { isOpen: false })
+          }}
+        />
       ) : (
         <>
+          {(files.length > 0 || hasList) && <PeopleBand people={people} onOpen={() => see(ticketId, { isOpen: true })} />}
           {error !== null && (
             <p className="changes-problem inline-error small" role="alert">
               The changes could not be read: {plainText(error)}{' '}

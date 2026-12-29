@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type RefObject } from 'react'
 import { MAX_IMAGE_BYTES, MAX_PASTED_IMAGES, PASTE_REFUSED, type PasteResult } from '@shared/ipc'
 import { errorMessage, getApi } from '../api'
 import { selectRunning, useUi, type UiState } from '../store'
+import { ignoreHeldKey } from './presses'
 
 const NOTE_MS = 5000
 /** Chromium repeats dragover every few hundred ms, also while the pointer rests: after this long without one, the drag is over. */
@@ -25,7 +26,7 @@ interface TerminalArea {
 }
 
 /** It has a session that can take files. Without one a drop only says why. */
-const takesFiles = (s: UiState, id: string): boolean => s.tickets[id]?.sessionId !== undefined && selectRunning(s, id) !== false && s.startProblem[id] === undefined
+export const takesFiles = (s: UiState, id: string): boolean => s.tickets[id]?.sessionId !== undefined && selectRunning(s, id) !== false && s.startProblem[id] === undefined
 /** The ticket whose terminal or column holds the element. */
 const ticketAt = (target: EventTarget | null): string | null => (target instanceof Element ? (target.closest<HTMLElement>('[data-ticket]')?.dataset['ticket'] ?? null) : null)
 
@@ -56,6 +57,30 @@ const hasEnded = (ticketId: string): boolean => selectRunning(useUi.getState(), 
 
 /** Files, and not a selection of text: only a drop shows which files. */
 const filesOf = (e: DragEvent): DataTransfer | null => (e.dataTransfer?.types.includes('Files') ? e.dataTransfer : null)
+
+/** The way of a drop, for the files chosen for this ticket with "Attach" (Attach.tsx). A window has one terminal area, which sets it. */
+const chosen: { send?: (ticketId: string, files: File[]) => void } = {}
+
+/**
+ * The Mac's window for choosing files. Its input hangs on the page and not beside the button, which can be gone before the person has
+ * chosen: what is chosen goes to the ticket whose button was pressed. Each press has a new one, so the same file can be chosen again.
+ */
+export function chooseFiles(ticketId: string): void {
+  document.querySelector('.attach-input')?.remove()
+  const input = document.createElement('input')
+  input.type = 'file'
+  input.multiple = true
+  input.hidden = true
+  input.className = 'attach-input'
+  input.addEventListener('change', () => {
+    const files = [...(input.files ?? [])]
+    input.remove()
+    if (files.length > 0) chosen.send?.(ticketId, files)
+  })
+  input.addEventListener('cancel', () => input.remove())
+  document.body.append(input)
+  input.click()
+}
 
 /**
  * Images and files from the clipboard, and files dropped on the terminal, go to Claude Code by way of main, which pastes
@@ -107,6 +132,14 @@ export function useDropAndPaste(area: TerminalArea): { over: string | null; note
         return STOPS_TEXT.includes(result.reason) ? result.reason : stopped
       })
     const sendFiles = (ticketId: string, files: File[]): void => sendInTurn(ticketId, () => getApi().terminal.dropFiles(ticketId, files))
+
+    chosen.send = (ticketId, files) => {
+      sendFiles(ticketId, files)
+      if (ticketId !== now.current.ticketId || !takesFiles(useUi.getState(), ticketId)) return
+      // An Enter that is still down from the Mac's window must not send the draft.
+      ignoreHeldKey()
+      now.current.focus()
+    }
 
     // Before xterm, whose own listener stops the event. The clipboard can only be read during the event.
     const onPaste = (e: ClipboardEvent): void => {
@@ -178,6 +211,7 @@ export function useDropAndPaste(area: TerminalArea): { over: string | null; note
     window.addEventListener('drop', onDrop)
     return () => {
       clearTimeout(dragGone)
+      delete chosen.send
       host.removeEventListener('paste', onPaste, true)
       window.removeEventListener('dragenter', onDragOver)
       window.removeEventListener('dragover', onDragOver)

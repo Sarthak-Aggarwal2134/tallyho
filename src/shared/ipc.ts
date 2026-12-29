@@ -1,6 +1,7 @@
 import type { AppUsage } from './appUsage'
 import type { Notice } from './alerts'
 import type { BoardApi } from './board'
+import type { PeopleApi } from './people'
 import type { ChangedFile, ChangeImpact } from './changeImpact'
 import type { DiagramGraph } from './diagram/types'
 import type { DiffList, ReadBody } from './diff'
@@ -836,6 +837,8 @@ export interface TdApi {
   }
   /** The service board of a ticket's change. None of these rejects, but for a press in a window that has just come to the front by itself (JUST_CAME in gate.ts). */
   board: BoardApi
+  /** "What people get" of a ticket's change. None of these rejects, but for the two presses that cost, as those of the board. */
+  people: PeopleApi
   /** The lines of the Changes tab. `on`: whose they are, `ON_TICKET` or the address of a pull request that was read before. */
   diff: {
     /** The files that `graph.change` has. One reading at a time for each ticket, shared with that one. */
@@ -1261,6 +1264,14 @@ export const IPC = {
   boardPicture: 'board:picture',
   boardCopyPicture: 'board:copyPicture',
   boardOnChanged: 'board:onChanged',
+  peopleRead: 'people:read',
+  peopleFollow: 'people:follow',
+  peopleAgain: 'people:again',
+  peopleStop: 'people:stop',
+  peopleMark: 'people:mark',
+  peopleWhose: 'people:whose',
+  peopleToClaude: 'people:toClaude',
+  peopleOnChanged: 'people:onChanged',
   sameFileLook: 'sameFile:look',
   sameFileList: 'sameFile:list',
   sameFileOnChanged: 'sameFile:onChanged',

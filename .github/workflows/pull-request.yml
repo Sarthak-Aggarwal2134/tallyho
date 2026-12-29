@@ -1,9 +1,10 @@
 name: Pull request
 
 # It runs the code of the pull request, so it gets no secret and may only read. Never make this `pull_request_target`.
+# On Linux, as GitHub's Macs can be a long wait. The app is made on a Mac, where its author runs all tests; by hand it runs on one here too.
 on:
   pull_request:
-  # By hand too, of any branch: Actions, Pull request, Run workflow.
+  # Actions, Pull request, Run workflow.
   workflow_dispatch:
     inputs:
       system:
@@ -21,8 +22,22 @@ concurrency:
 
 jobs:
   check:
-    runs-on: ${{ inputs.system || 'macos-15' }}
+    name: ${{ matrix.part }}
+    runs-on: ${{ inputs.system || 'ubuntu-24.04' }}
     timeout-minutes: 30
+    strategy:
+      # One that fails says nothing about the others.
+      fail-fast: false
+      matrix:
+        include:
+          - part: types, lint, nothing private
+            run: node scripts/check-public.mjs && npm run typecheck && npm run lint && npm run build
+          - part: tests of the main process
+            run: npx vitest run --project node
+          - part: tests of the window
+            run: npx vitest run --project renderer
+      # Not here: --project node-spawn. Those tests start real git, terminals and local servers, run one file at a time and are
+      # sensitive to a slow machine. They have not been tried on a runner of GitHub's, so they run on the author's machine.
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -32,10 +47,4 @@ jobs:
           node-version: 24
           package-manager-cache: false
       - run: npm ci
-      - run: node scripts/check-public.mjs
-      - run: npm run typecheck
-      - run: npm run lint
-      - run: npx vitest run --project node
-      - run: npx vitest run --project renderer
-      # Not here: --project node-spawn. Those tests start real git, terminals and local servers, run one file at a time and are
-      # sensitive to a slow machine. They have not been tried on a runner of GitHub's, so they run on the author's machine.
+      - run: ${{ matrix.run }}

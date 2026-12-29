@@ -115,6 +115,21 @@
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--terminal-fg) 24%, transparent);
 }
 
+/* "Attach" stands at the right end with what follows it. */
+.term-attach {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.term-attach ~ .term-toggle {
+  margin-left: 0;
+}
+.term-attach:disabled {
+  opacity: 0.45;
+  cursor: default;
+  box-shadow: none;
+}
+
 /* While Claude works: a 1 px accent sweep along the top edge. TerminalDrawer leaves it out under Reduce motion. */
 .term-sweep {
   position: absolute;

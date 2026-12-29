@@ -343,6 +343,7 @@ describe('the window with the whole ticket', () => {
     IPC.newTicketNoteRead, IPC.newTicketLookForIssue, IPC.newTicketTakeIssue, IPC.newTicketIssueNotThere,
     IPC.graphImpact, IPC.graphChange,
     IPC.boardRead, IPC.boardDraw, IPC.boardStop, IPC.boardStep, IPC.boardPicture, IPC.boardCopyPicture,
+    IPC.peopleRead, IPC.peopleFollow, IPC.peopleAgain, IPC.peopleStop, IPC.peopleMark, IPC.peopleWhose, IPC.peopleToClaude,
     IPC.diffList, IPC.diffFile, IPC.diffView, IPC.diffPull, IPC.diffAfter, IPC.diffNotes, IPC.diffComment, IPC.diffAgain, IPC.diffCopy, IPC.diffToClaude, IPC.diffText, IPC.diffSend, IPC.diffSettle,
     IPC.memoryRead, IPC.memoryCheckpoint,
     IPC.sameFilePutAway, IPC.sameFileOpenOther, IPC.joinedTell
@@ -453,7 +454,7 @@ describe('the window with the whole ticket', () => {
   })
 
   it('what changes something outside, or ends something, does not count either from one that came to the front by itself', async () => {
-    const ITS = [IPC.ticketsStart, IPC.ticketsResume, IPC.ticketsRestore, IPC.ticketsMarkDone, IPC.sideClear, IPC.boardDraw, IPC.newTicketTakeIssue, IPC.newTicketIssueNotThere, IPC.diffSettle, IPC.doneFolderAnswer]
+    const ITS = [IPC.ticketsStart, IPC.ticketsResume, IPC.ticketsRestore, IPC.ticketsMarkDone, IPC.sideClear, IPC.boardDraw, IPC.peopleFollow, IPC.peopleAgain, IPC.newTicketTakeIssue, IPC.newTicketIssueNotThere, IPC.diffSettle, IPC.doneFolderAnswer]
     const APPS = [...ITS, IPC.worktreesRemove, IPC.worktreesRemoveOfDone, IPC.newTicketCreateIssue, IPC.newTicketWithNote]
     windows.rest(one, true)
     windows.rest(app, true)

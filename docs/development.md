@@ -4,6 +4,8 @@
 
 Node.js 24 (24.15 or newer) or 22 (22.22.2 or newer), and git.
 
+`npm ci` does not bring Electron's own program, some 100 MB: `npm run dev` fetches it the first time.
+
 ## Commands
 
 Install and start the app [as in the README](../README.md#start). Then there are:

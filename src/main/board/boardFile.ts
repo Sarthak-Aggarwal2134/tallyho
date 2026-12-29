@@ -1,13 +1,7 @@
 // The last board of a ticket, in its folder. One that cannot be read is never written over: the next one goes into a file beside it.
-import { join } from 'node:path'
 import * as z from 'zod'
 import { BOARD_KINDS, STEP_MARKS, type Drawn } from '@shared/board'
-import { ticketDir } from '../paths'
-import { readJson } from '../plans/planFiles'
-import { createSaver, UnreadableFileError, writeAtomic } from '../store/files'
-
-/** The first that can be read, or is not there yet, is the one. */
-const NAMES = ['board.json', ...Array.from({ length: 8 }, (_, i) => `board-${i + 2}.json`)]
+import { openBesideFile } from '../codeRun/besideFile'
 
 /** A field that a newer version writes in another form counts as left out. */
 const maybe = <S extends z.ZodType>(schema: S) => schema.optional().catch(undefined)
@@ -95,28 +89,18 @@ export interface BoardFile {
 
 /** Rejects with an UnreadableFileError when there is no file that could be written either. */
 export async function openBoardFile(root: string, ticketId: string): Promise<BoardFile> {
-  for (const [at, name] of NAMES.entries()) {
-    let read: z.output<typeof fileSchema> | undefined
-    try {
-      read = await readJson(root, ticketId, name, fileSchema)
-    } catch (err) {
-      if (err instanceof UnreadableFileError && at < NAMES.length - 1) continue
-      throw err
-    }
-    let kept: KeptFile | undefined = read && { drawnAt: read.drawnAt, ...(read.tree !== undefined && { tree: read.tree }), drawn: read.drawn }
-    const save = createSaver(() => writeAtomic(join(ticketDir(root, ticketId), name), { ...read, tree: undefined, ...kept }))
-    return {
-      get kept() {
-        return kept
-      },
-      get isUnreadable() {
-        return at > 0 && kept === undefined
-      },
-      save(next) {
-        kept = next
-        return save()
-      }
-    }
+  const file = await openBesideFile<KeptFile, typeof fileSchema>(root, ticketId, 'board', fileSchema, {
+    of: ({ drawnAt, tree, drawn }) => ({ drawnAt, ...(tree !== undefined && { tree }), drawn }),
+    // A board of which nobody knows the code has no fingerprint, and not the one of the board before it.
+    write: (kept, read) => ({ ...read, tree: undefined, ...kept })
+  })
+  return {
+    get kept() {
+      return file.kept
+    },
+    get isUnreadable() {
+      return file.isUnreadable
+    },
+    save: file.save
   }
-  throw new Error('There is always a last name')
 }

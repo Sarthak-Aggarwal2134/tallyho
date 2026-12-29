@@ -75,6 +75,7 @@ export const KIND_NAME: Record<RunKind, string> = {
   teams: 'Checks of Microsoft Teams',
   matches: 'Tickets about the same work',
   board: 'What a change does, drawn',
+  people: 'What people get',
   side: 'Questions beside a ticket',
   search: 'Searches in Slack and Jira',
   reply: 'Answers in Slack',

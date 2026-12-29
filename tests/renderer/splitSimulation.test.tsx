@@ -222,8 +222,8 @@ async function day(seed: number): Promise<void> {
     log.push(`(${el.getAttribute('aria-label') ?? el.textContent})`)
     const id = el.closest<HTMLElement>('.column')?.dataset['ticket']
     const isClose = el.matches('.column-close')
-    // "Resume in its own window" stands in the header too, and is meant for its session, as each Resume is.
-    const isWay = id === undefined || (el.closest('.column-head') !== null && !el.getAttribute('aria-label')?.startsWith('Resume '))
+    // "Resume in its own window" and "Attach" stand in the header too, and are meant for its session, as each Resume is.
+    const isWay = id === undefined || (el.closest('.column-head') !== null && !/^(Resume|Attach) /.test(el.getAttribute('aria-label') ?? ''))
     return () => {
       if (id === undefined) seen.back++
       if (isClose ? id === chosen : isWay) chosen = undefined

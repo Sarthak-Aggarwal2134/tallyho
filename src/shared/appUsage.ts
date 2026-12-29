@@ -2,7 +2,7 @@
 // user's own uses is not in it (docs/architecture/usage.md).
 
 /** What a run was for. */
-export const RUN_KINDS = ['check', 'teams', 'matches', 'board', 'side', 'search', 'reply', 'issue', 'status', 'calendar'] as const
+export const RUN_KINDS = ['check', 'teams', 'matches', 'board', 'people', 'side', 'search', 'reply', 'issue', 'status', 'calendar'] as const
 export type RunKind = (typeof RUN_KINDS)[number]
 
 /** One run, or one answer in a conversation beside a ticket. Numbers and words of the app's own, and nothing of what was read or said. */

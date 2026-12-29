@@ -1,4 +1,4 @@
-// The change of a ticket as Claude gets it for a board: the files and lines of the Changes tab, from the branch point to the folder as it is,
+// The change of a ticket as Claude gets it for a board, or for "What people get": the files and lines of the Changes tab, from the branch point to the folder as it is,
 // committed or not. What is too much goes file by file, and Claude is told which.
 import { isTestFile } from '@shared/changeImpact'
 import type { DiffBody, DiffFile } from '@shared/diff'
@@ -19,8 +19,9 @@ const AT_ONCE = 4
 
 /** Written by a program: nobody would draw it. */
 const GENERATED = /(^|\/)(package-lock\.json|npm-shrinkwrap\.json|pnpm-lock\.yaml|go\.sum|[^/]+\.(lock|lockb|snap|map|min\.js|min\.css))$/i
+export const isGenerated = (path: string): boolean => GENERATED.test(path)
 const GENERATED_RANK = 2
-const rankOf = (path: string): number => (GENERATED.test(path) ? GENERATED_RANK : isTestFile(path) ? 1 : 0)
+const rankOf = (path: string): number => (isGenerated(path) ? GENERATED_RANK : isTestFile(path) ? 1 : 0)
 const sizeOf = ({ added, removed }: DiffFile): number => (added === undefined ? Infinity : added + (removed ?? 0))
 
 /** Names and lines of others: what nobody sees has a sign, and none of them can break a line, or leave the backticks that it stands in. */
@@ -122,4 +123,13 @@ export function changedLinesOf(worktree: string, { files, since }: TicketChange)
     return lines
   }
   return { of, gone: () => (went ??= readGone()) }
+}
+
+/** So many files are named to Claude. */
+const MAX_NAMED = 100
+/** What of the change had no room, for Claude. */
+export function missed(missing: ToldFile['missing']): string {
+  if (missing.length === 0) return ''
+  const [names, more] = [missing.slice(0, MAX_NAMED).map((m) => `- \`${m.path}\`${m.lines === undefined ? '' : ` (${m.lines} changed lines)`}`), missing.length - MAX_NAMED]
+  return `${missing.length} files of the change are missing below, as there is no room for them:\n${names.join('\n')}${more > 0 ? `\n- and ${more} more` : ''}\n\n`
 }

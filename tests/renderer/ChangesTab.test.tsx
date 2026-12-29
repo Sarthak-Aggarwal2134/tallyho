@@ -78,7 +78,7 @@ beforeEach(() => {
     tell = (comments) => act(() => cb({ ticketId: 't', comments, texts: {}, reviews }))
     return () => undefined
   }
-  setApi({ diff: { list, file: read, view, comment, toClaude, copy, again: vi.fn().mockResolvedValue({ ok: true }), pull, after, notes: async () => ({ ticketId: 't', comments: saved, texts: {}, reviews }), text, sendReview, settle, onNotes }, tickets: { resume }, system: { openFile, openLink }, settings: fakeSettings() } as unknown as TdApi)
+  setApi({ people: { read: async () => ({ now: null }), onChanged: () => () => undefined }, diff: { list, file: read, view, comment, toClaude, copy, again: vi.fn().mockResolvedValue({ ok: true }), pull, after, notes: async () => ({ ticketId: 't', comments: saved, texts: {}, reviews }), text, sendReview, settle, onNotes }, tickets: { resume }, system: { openFile, openLink }, settings: fakeSettings() } as unknown as TdApi)
   resetReviews()
   resetPulls()
   useUi.setState(useUi.getInitialState(), true)

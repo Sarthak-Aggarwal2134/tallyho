@@ -27,6 +27,7 @@ import { byUser, PHONE_TOGGLE } from './openTerminal'
 import { ignoreHeldKey, paneAt } from './presses'
 import { createReplay, type Replay } from './replay'
 import { problemInBar } from './StartProblemView'
+import { AttachButton } from './AttachButton'
 import { TerminalCover } from './TerminalCover'
 import { TerminalFrame, TerminalRing } from './TerminalFrame'
 import { useTerminalTheme } from './terminalTheme'
@@ -556,6 +557,8 @@ export function TerminalDrawer() {
               {expanded ? '▾' : '▴'}
             </span>
           </button>
+          {/* Only over an open terminal: folded, nothing would show what became of the files. */}
+          {expanded && ticket && !watcher && <AttachButton ticketId={ticket.id} className="term-toggle term-attach" />}
           {/* Beside the button: what is inside one is only its name, and is not announced. */}
           {failed && !expanded && (
             <span className="sr-only" role="alert">
@@ -575,7 +578,7 @@ export function TerminalDrawer() {
           onOpen={() => setCollapsedByUser(false)}
         />
       ) : (
-        <TerminalFrame ticket={hasTerminal ? ticket : undefined} status={liveStatus} words={words} sweep={sweep} hideRef={hideRef} onHide={hideByUser} />
+        <TerminalFrame ticket={hasTerminal ? ticket : undefined} attachTo={watcher ? undefined : ticket?.id} status={liveStatus} words={words} sweep={sweep} hideRef={hideRef} onHide={hideByUser} />
       )}
       {/* Always this one element in this place, whatever the header shows, so the terminals in it are never remounted. */}
       <div ref={bodyRef} className="drawer-body" id="drawer-body">

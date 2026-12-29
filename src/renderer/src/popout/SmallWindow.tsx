@@ -16,6 +16,7 @@ import { Divider } from '../shell/Divider'
 import { Icon } from '../shell/Icon'
 import { MIN_DRAWER, selectDone, selectRunning, selectStatus, useUi } from '../store'
 import { latestActivityLine } from '../terminal/latestActivity'
+import { AttachButton } from '../terminal/AttachButton'
 import { TerminalDot, TerminalSweep } from '../terminal/TerminalFrame'
 import { TerminalCover } from '../terminal/TerminalCover'
 import { noRepeat } from '../terminal/presses'
@@ -107,6 +108,7 @@ function DoesNow({ ticket: { id, model: chosen } }: { ticket: Ticket }) {
         {line}
       </span>
       {model !== undefined && <span className="own-model">{modelLabel(model)}</span>}
+      <AttachButton ticketId={id} className="term-toggle term-attach" />
     </div>
   )
 }

@@ -52,7 +52,8 @@ import {
   Workflow,
   Wrench,
   X,
-  type LucideIcon
+  type LucideIcon,
+  Paperclip
 } from 'lucide-react'
 
 const ICONS = {
@@ -104,6 +105,7 @@ const ICONS = {
   'picture-in-picture-2': PictureInPicture2,
   'undo-2': Undo2,
   pin: Pin,
+  paperclip: Paperclip,
   /** The status bar's cup: the Mac is kept awake. */
   coffee: Coffee,
   /** The steps of a story (dashboard/change/Scene.tsx). */

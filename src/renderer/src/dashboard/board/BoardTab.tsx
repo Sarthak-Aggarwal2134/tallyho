@@ -1,11 +1,10 @@
 // The board of a ticket: the one that Claude has drawn, or why there is none and the way to one. Nothing is drawn without a press.
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type JSX, type ReactNode } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, type JSX, type ReactNode } from 'react'
 import type { Board, BoardState, KeptBoard } from '@shared/board'
 import type { BoardSpot } from '@shared/ipc'
 import { ON_TICKET } from '@shared/diff'
 import { plainText } from '@shared/sanitize'
 import type { TicketSummary } from '@shared/summary'
-import { useSettled } from '../../meetings/useStrip'
 import { getApi } from '../../api'
 import { useLeadsToApp } from '../../popout/onlyReads'
 import { usePhone } from '../../shell/usePhone'
@@ -17,6 +16,7 @@ import { askForTab } from '../askTab'
 import { openPaths } from '../changes/changesStore'
 import { useIsLow } from '../change/inView'
 import { Files } from '../change/parts'
+import { CostButton, COSTS, StopButton } from '../RunButtons'
 import { useTurnsEnded } from '../turns'
 import { TurnClock } from '../TurnClock'
 import { useSummary } from '../useSummary'
@@ -28,8 +28,6 @@ import { copyAsPicture } from './story/picture'
 import { StoryBoard, type StoryView } from './story/StoryBoard'
 import { sourceOf } from './story/source'
 import { useBoard, type TicketBoard } from './useBoard'
-
-const COSTS = 'It uses some of your Claude limit.'
 
 function wordsOf(summary: TicketSummary | null): BoardWords {
   const why = plainText(summary?.why.short ?? '')
@@ -248,34 +246,6 @@ function TicketsBoard({ ticketId, board, drawnAt, isOld, words, spot, onInUse, o
   )
 }
 
-/** It costs. In its first moment, and after each change of what it says, a press was meant for what stood there before: a Stop, or a tab. */
-function DrawButton({ label, isFirst, isAsking, onPress }: { label: string; isFirst: boolean; isAsking: boolean; onPress(): void }): JSX.Element {
-  const words = isAsking ? 'Starting…' : label
-  const settled = useSettled(words)
-  return (
-    <button type="button" className={`btn${isFirst ? ' btn-primary' : ''}`} aria-disabled={isAsking} onKeyDown={noRepeat} onClick={(e) => e.detail <= 1 && settled() && onPress()}>
-      {words}
-    </button>
-  )
-}
-
-/** `onGone`: the run is over, whoever ended it, and the keyboard was on this. */
-function StopButton({ onPress, onGone }: { onPress(): void; onGone(): void }): JSX.Element {
-  const button = useRef<HTMLButtonElement>(null)
-  useLayoutEffect(() => {
-    const el = button.current
-    return () => {
-      if (el === document.activeElement) onGone()
-    }
-  }, [onGone])
-  return (
-    // The second half of a double click was for "Draw", which stood here before.
-    <button ref={button} type="button" data-does="stop" className="btn" onKeyDown={noRepeat} onClick={(e) => e.detail <= 1 && onPress()}>
-      Stop
-    </button>
-  )
-}
-
 interface StatusProps {
   ticketBoard: TicketBoard
   state: BoardState
@@ -305,7 +275,7 @@ function Status({ ticketBoard: { isAsking, draw, stop }, state, hasBoard, isStop
       </button>
     ) : (
       <>
-        <DrawButton
+        <CostButton
           label={label}
           isFirst={isFirst}
           isAsking={isAsking}

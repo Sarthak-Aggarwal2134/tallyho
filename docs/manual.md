@@ -10,7 +10,7 @@ Tallyho is a desktop app that wraps your own Claude Code. Every piece of work (a
 
 - Claude Code 2.1.259 or newer, installed and signed in. Versions before 2.1.352 are marked "Untested version" in Settings.
 - For Slack, and for Jira without an API token: the Slack and Atlassian connectors in your Claude Code.
-- macOS and git. From the source also [Node.js](development.md#what-you-need). It has not been tried on Linux yet.
+- macOS and git. From the source also [Node.js](development.md#what-you-need). On Linux most of its tests pass, but nobody has used it there yet.
 
 ## Install and run
 
@@ -111,7 +111,7 @@ You can [join two tickets](details.md#joining-tickets) yourself too: right click
 - **A done ticket** says "Done" in its header, and "Reopen" opens it again. [Its folder](details.md#the-folder-of-a-done-ticket) goes when nothing is lost by it.
 - **[A folder that is gone](details.md#a-folder-that-is-gone)** comes back with one click, on its branch and with the same conversation. Before the click the app says what does not come back.
 
-**Images and files.** Paste an image into the terminal (⌘V on a Mac), or drop files on it: their paths go into your draft, and nothing is submitted ([sizes and formats](details.md#images-and-files)).
+**Images and files.** Press "Attach" above the terminal, paste an image into it (⌘V on a Mac), or drop files on it: their paths go into your draft, and nothing is submitted ([sizes and formats](details.md#images-and-files)).
 
 ![Two tickets beside each other, each with its live terminal](screenshots/columns.webp)
 
@@ -134,6 +134,7 @@ Settings → Notifications has switches for tickets that need you, for those whe
 
 - **[All questions on one page](details.md#waiting-for-you):** the bell lists every question of every Claude. Allow it once, or say No and why.
 - **[Changes](details.md#changes-line-by-line):** every line as it was and as it is. Comment on lines, and put the comments into the terminal at once. There you also [review a pull request](details.md#reviewing-a-pull-request).
+- **[What people get](details.md#what-people-get):** for about twelve situations of a change, what is kept, sent back and shown. Claude reads it from the code, only when you press.
 - **[The board](details.md#what-a-change-does-before-and-now):** what a change does, by one example. Claude draws it only when you press.
 - **[Testing](details.md#testing)** and **[what the app saw](details.md#what-the-app-saw):** whether the tests passed on this code, and where Claude says more than the app saw.
 - **[Why / Impact](details.md#why--impact):** the problem, how it was solved, the other ways and what it means for others. A second Claude [answers your questions](details.md#asking-about-a-change) and changes no file.

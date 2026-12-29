@@ -95,3 +95,6 @@ export const quotedLines = (s: string): string =>
 
 /** Text for a bracketed paste: every line break one LF, and no control character that could act as a key. */
 export const sanitizePaste = (text: string): string => text.replace(/\r\n?/g, '\n').replace(/[\x00-\x08\x0b-\x1f\x7f\u0080-\u009f]/g, '')
+
+/** Claude Code puts a file into the conversation for an "@" with a path behind it, at the start of a word. */
+export const withoutMentions = (s: string): string => s.replace(/(^|\s)@(?!@)/g, '$1\\@')

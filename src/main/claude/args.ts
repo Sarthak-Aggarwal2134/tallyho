@@ -138,7 +138,15 @@ export interface BoardLaunchSpec extends Required<ModelChoice> {
  * conversation. What it is to draw comes through its input: a command line has no room for a change. The caller checks `sideChat` first,
  * as these walls were measured with that version.
  */
-export function buildBoardArgs(spec: BoardLaunchSpec): string[] {
+export const buildBoardArgs = (spec: BoardLaunchSpec): string[] => withForm(spec, '--append-system-prompt-file')
+
+/**
+ * The run of "What people get" (src/main/people/): the same walls, and no tool but those that read. Its rules stand in the place of Claude Code's own system
+ * prompt (cli-reference), as they did when they were measured.
+ */
+export const buildPeopleArgs = (spec: Omit<BoardLaunchSpec, 'codeConfig'>): string[] => withForm(spec, '--system-prompt-file')
+
+function withForm(spec: BoardLaunchSpec, rules: '--append-system-prompt-file' | '--system-prompt-file'): string[] {
   return [
     '-p',
     '--no-session-persistence',
@@ -148,7 +156,7 @@ export function buildBoardArgs(spec: BoardLaunchSpec): string[] {
     '--json-schema',
     JSON.stringify(spec.schema),
     ...reading(spec.codeConfig),
-    '--append-system-prompt-file',
+    rules,
     spec.systemPromptFile,
     ...ownModel(spec)
   ]
@@ -194,7 +202,7 @@ const EFFORT_LEVEL = 'CLAUDE_CODE_EFFORT_LEVEL'
  */
 const ownModel = ({ model, effort }: Required<ModelChoice>): string[] => ['--model', mustBeModel(model), '--effort', mustBeEffort(effort), '--settings', JSON.stringify({ env: { [EFFORT_LEVEL]: effort } })]
 export const withEffort = (env: NodeJS.ProcessEnv, effort: Effort): NodeJS.ProcessEnv => ({ ...env, [EFFORT_LEVEL]: effort })
-/** That of a drawing. */
+/** That of a drawing, and of "What people get". */
 export const buildBoardEnv = (base: NodeJS.ProcessEnv, effort: Effort): NodeJS.ProcessEnv => withEffort(buildSideEnv(base), effort)
 
 export interface WatcherLaunchSpec {

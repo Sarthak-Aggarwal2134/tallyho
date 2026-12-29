@@ -7,9 +7,9 @@ It tells what a change does: one example that happens, how it ended before and h
 ## Files
 
 - `src/shared/board.ts`: the form of a board, its limits, and what a window may ask (`BoardApi`).
-- `src/main/board/boardDesk.ts` (`createBoardDesk()`): decides everything: who may draw, when a run ends, what is kept, what is old.
+- `src/main/board/boardDesk.ts` (`createBoardDesk()`): what Claude is told, what is kept of its answer, and the code of a step. **What is the same for each run that reads a change** stands in `src/main/codeRun/`, and "What people get" has it too: `runDesk.ts` (`createRunDesk()`) says who may start one, when it ends and what is old, `answerReader.ts` (`createAnswerReader()`) reads its output, and `besideFile.ts` (`openBesideFile()`) keeps what came of it.
 - `src/main/board/ticketDiff.ts` (`tellChange()`, `tellFiles()`): the change as Claude gets it. `src/main/board/boardPrompt.ts`: the rules (`BOARD_PROMPT`, `boardPrompt()` with the tool `code`), the form of the answer (`BOARD_SCHEMA`), the message (`boardMessage()`).
-- `src/main/board/boardStream.ts` (`createBoardReader()`): what a run says, whether it is what it may be, and why there is no answer.
+- `src/main/board/boardStream.ts` (`createBoardReader()`): the reader with the sentences of the board: what a run says, whether it is what it may be, and why there is no answer.
 - `src/main/board/fitBoard.ts` (`fitBoard()`): from the answer to a board. `src/main/board/fitStory.ts` (`fitStory()`): the same for its story. `src/main/board/answer.ts`: what of an answer can be read at all. `src/main/board/places.ts` (`createPlaceLook()`): whether a place in the code is there.
 - The path of a story: `src/main/board/fitPath.ts` (`fitPath()`) checks it, `src/main/board/steps.ts` finds a step (`createStepLook()`) and reads its code (`readStep()`), `src/main/board/packages.ts` knows the folders of the installed libraries (`packageFolders()`) and whose a file in them is (`findInPackages()`).
 - `src/main/board/boardFile.ts` (`openBoardFile()`): `board.json` in the ticket's folder.
@@ -18,7 +18,7 @@ It tells what a change does: one example that happens, how it ended before and h
 
 ## How it works
 
-1. **A press** (`draw()`) takes the ticket's place at once. `look()` says whether there is anything to draw: a folder with a repo, a Claude Code from 2.1.358 on (`sideChat`: its walls were measured there), and a changed file. Else `cannot` says why.
+1. **A press** (`draw()`, which is `press()` of the run desk) takes the ticket's place at once. `look()` says whether there is anything to draw: a folder with a repo, a Claude Code from 2.1.358 on (`sideChat`: its walls were measured there), and a changed file. Else `cannot` says why.
 2. **The code first:** its fingerprint is taken before the change is read, so whatever is edited from there on makes the board old, and never looks fresh.
 3. **What Claude gets:** the files and lines of the Changes tab (committed, not committed, new), and the five texts of the summary. 150,000 characters of lines at most: a file goes whole or not at all, what a program wrote first (lock files), then tests, then the largest. The message names those that are missing, and Claude can read them.
 4. **Its way:** the rules go into the system prompt by a file, the change through the input of the process. A command line takes 1 MB on a Mac and shows in every list of processes; the input takes 10 MB (headless docs). A file for Claude to read would come in pieces, and maybe not whole.
@@ -97,7 +97,7 @@ Both are for each board, also one of before the stories, and find their room by 
 - **An answer that says nothing usable is a failure,** and never "nobody would notice".
 - **The form asks for no number and no length:** Claude Code would have all of the answer written again for one letter too many, on the user's limit. It asks for nothing that no view shows: of before only for the step that failed. A board of an older version has more, and opens as well.
 - **A file that cannot be read is not written over:** the next board goes into `board-2.json` beside it. Fields of a newer version stay. `tests/main/boardFile.test.ts`.
-- **A failure is one plain sentence that says what to do** (`KNOWN` in `boardStream.ts`).
+- **A failure is one plain sentence that says what to do** (`KNOWN` in `answerReader.ts`, `WORDS` in `boardStream.ts` and `boardDesk.ts`).
 
 ## Traps
 

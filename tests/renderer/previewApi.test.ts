@@ -762,6 +762,7 @@ describe('TdApi coverage', () => {
     search: ['ways', 'run', 'epicLook', 'askEpic', 'stop', 'makeTicket'],
     worktrees: ['list', 'leftBehind', 'remove', 'removeOfDone', 'roomOf', 'adopt'],
     graph: ['impact', 'change'],
+    people: ['read', 'follow', 'again', 'stop', 'mark', 'whose', 'toClaude', 'onChanged'],
     board: ['read', 'draw', 'stop', 'step', 'picture', 'copyPicture', 'onChanged'],
     diff: ['list', 'file', 'view', 'pull', 'after', 'notes', 'onNotes', 'comment', 'again', 'copy', 'toClaude', 'text', 'sendReview', 'settle'],
     doneFolder: ['list', 'read', 'onChanged', 'answer', 'undo', 'putAway'],

@@ -26,6 +26,7 @@ const LIST = [make('A'), make('B'), make('C'), make('N', { sessionId: undefined,
 const write = vi.fn<(id: string, d: string) => void>()
 const resize = vi.fn<(id: string, cols: number, rows: number) => void>()
 const pasteImage = vi.fn<TdApi['terminal']['pasteImage']>()
+const dropped = vi.fn<TdApi['terminal']['dropFiles']>(async () => ({ ok: true }))
 let running: (ids: string[]) => void = () => undefined
 let started: (t: Ticket) => void = () => undefined
 let notices: Parameters<TdApi['system']['onNotices']>[0] = () => undefined
@@ -68,6 +69,7 @@ async function open(appearance: Partial<Appearance> = {}): Promise<void> {
       write,
       resize,
       pasteImage,
+      dropFiles: dropped,
       scrollback: async () => ({ text: '', seq: 0 }),
       onData: () => () => undefined,
       running: async () => ['A', 'B', 'C'],
@@ -560,6 +562,32 @@ describe('what goes to the ticket it was meant for', () => {
     expect(pasteImage.mock.calls[0]?.[0]).toBe('A')
     expect(write.mock.calls).toEqual([['A', '\x1b[200~behind it\x1b[201~']])
     expect(document.activeElement).toBe(field('B'))
+  })
+})
+
+describe('Attach over a column', () => {
+  it('gives the files and the keyboard to its own column, also pressed by keyboard while another is active', async () => {
+    const click = vi.spyOn(HTMLInputElement.prototype, 'click')
+    await open()
+    mouse(row('A'))
+    beside('B')
+    mouse(pane('A').querySelector('.xterm')!)
+    const button = within(column('B')).getByRole('button', { name: 'Attach to B-1' })
+    expect(button.textContent).toBe('')
+    fireEvent.click(button)
+    const input = document.querySelector<HTMLInputElement>('input[type="file"]')!
+    Object.defineProperty(input, 'files', { value: [new File(['x'], 'a')] })
+    await act(async () => void fireEvent.change(input))
+    expect(dropped.mock.calls.map(([id]) => id)).toEqual(['B'])
+    expect(document.activeElement).toBe(field('B'))
+    click.mockRestore()
+  })
+
+  it('is disabled over a ticket that is not started', async () => {
+    await open()
+    mouse(row('A'))
+    beside('N')
+    expect((within(column('N')).getByRole('button', { name: 'Attach to N-1' }) as HTMLButtonElement).disabled).toBe(true)
   })
 })
 

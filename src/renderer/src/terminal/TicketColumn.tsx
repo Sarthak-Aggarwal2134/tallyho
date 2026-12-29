@@ -15,6 +15,7 @@ import { StartDialog } from '../tickets/StartDialog'
 import { TicketText } from '../tickets/TicketCard'
 import { statusWords } from '../util/statusWords'
 import { ColumnTests } from '../testing/ColumnTests'
+import { AttachButton } from './AttachButton'
 import { latestActivityLine } from './latestActivity'
 import { openTerminalOf } from './openTerminal'
 import { noRepeat } from './presses'
@@ -128,6 +129,7 @@ export function TicketColumn({ ticket, from, to, sweeps, isOver, note }: { ticke
         <button type="button" className="column-button" aria-label={`Open the page of ${ticket.key}`} title="Open the page" onKeyDown={noRepeat} onClick={openPage}>
           <Icon name="layout-dashboard" size={13} />
         </button>
+        <AttachButton ticketId={id} className="column-button" name={`Attach to ${ticket.key}`} />
         <TakeOutButton ticket={ticket} className="column-button" />
         <button
           type="button"

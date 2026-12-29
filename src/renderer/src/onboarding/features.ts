@@ -298,10 +298,11 @@ export const FEATURES: Feature[] = [
     group: 'work',
     since: 2,
     title: 'Images and files',
-    body: 'Paste an image into the terminal, or drop files on it. Their paths go into your draft, and nothing is sent until you press Enter.',
+    body: 'Press Attach above the terminal, or paste an image or drop files on it. Their paths go into your draft, and nothing is sent until you press Enter.',
     ...(isMac && { keys: ['⌘V'] }),
-    anchor: 'terminal',
-    away: TERMINAL
+    anchor: 'attach',
+    away: TERMINAL,
+    image: picture('images')
   },
   {
     id: 'code-tool',
@@ -383,6 +384,16 @@ export const FEATURES: Feature[] = [
     anchor: 'tab-changes',
     away: 'Open the page of a ticket that has changed files: it is the fifth tab.',
     image: picture('changes')
+  },
+  {
+    id: 'people',
+    group: 'happens',
+    since: 10,
+    title: 'What people get from a change',
+    body: 'About twelve situations: what is kept, sent back and shown, read from the code when you press. It finds some of what would go wrong, not all of it.',
+    anchor: 'tab-changes',
+    away: 'Open the page of a ticket that has changed files: it is above the files, in the fifth tab.',
+    image: picture('people')
   },
   {
     id: 'testing',

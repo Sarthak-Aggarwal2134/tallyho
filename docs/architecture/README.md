@@ -43,6 +43,7 @@ One page for each segment of the code: what it does, which files matter, what mu
 | [code-tool.md](code-tool.md) | The tool `code`, by which Claude asks the code index: who has it, what an answer looks like and costs, what is counted | `src/main/codeTool/`, `src/main/codeIndex/tell.ts`, `src/shared/codeTool.ts` |
 | [code-index.md](code-index.md) | What the app itself knows of the code of a repo: how it is read and linked, what counts as sure, its process, the graph for the Graph tab | `src/shared/codeIndex.ts`, `src/main/codeIndex/` |
 | [changes-tab.md](changes-tab.md) | The Changes tab: the lines of a ticket or a pull request, comments on them, a review for GitHub | `src/shared/diff.ts`, `review.ts`, `src/main/diff/`, `src/renderer/src/dashboard/changes/` |
+| [people.md](people.md) | "What people get": about twelve situations of a change, the run that follows them, its checks, the marks, the look again | `src/shared/people.ts`, `src/main/people/`, `src/main/codeRun/` |
 
 ## The way of the data
 

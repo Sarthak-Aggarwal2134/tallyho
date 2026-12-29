@@ -464,11 +464,19 @@ describe('a session that ends in the second screen', () => {
 })
 
 describe('the two lines', () => {
+  it.each(['terminal', 'ticket'] as const)('have "Attach" over the terminal, of the %s face, for this ticket', async (face) => {
+    const click = vi.spyOn(HTMLInputElement.prototype, 'click')
+    await open({ self: { is: 'small', ticketId: 'A', face, isChosen: true, isOnTop: false } })
+    fireEvent.click(screen.getByRole('button', { name: 'Attach' }))
+    expect(click).toHaveBeenCalledOnce()
+    click.mockRestore()
+  })
+
   it('say what it is and does, and lead to the page and back into the app', async () => {
     await open({ ticket: make('A', { model: 'opus' }) })
     main.event('A', { kind: 'tool-start', at: 2, sessionId: 's-A', toolUseId: 't', tool: 'Bash', input: { command: 'npm test' } } as TdEvent)
     act(() => flushEvents())
-    expect(document.querySelector('.own-state')!.textContent).toMatch(/^Working · .*npm test.*Opus$/)
+    expect(document.querySelector('.own-state')!.textContent).toMatch(/^Working · .*npm test.*OpusAttach$/)
     fireEvent.click(screen.getByRole('button', { name: 'Open the page in the app' }))
     fireEvent.click(screen.getByRole('button', { name: 'Bring it back into the app' }))
     expect([popouts.openPage.mock.calls, popouts.bringBack.mock.calls]).toEqual([[[]], [['A']]])
