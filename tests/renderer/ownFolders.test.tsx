@@ -424,8 +424,7 @@ describe('a folder that I delete', () => {
     expect(document.querySelectorAll('[data-row-id]')).toHaveLength(4)
     fireEvent.click(screen.getByRole('button', { name: 'Undo: bring Payments back' }))
     await waitFor(() => expect(rowsIn('Payments')).toEqual(['s2', 's1', 'SHOP-5']))
-    await act(async () => {})
-    expect(document.activeElement).toBe(heading('Payments'))
+    await waitFor(() => expect(document.activeElement).toBe(heading('Payments')))
     expect(screen.queryByText(/^Deleted/)).toBeNull()
   })
 

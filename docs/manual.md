@@ -10,7 +10,7 @@ Tallyho is a desktop app that wraps your own Claude Code. Every piece of work (a
 
 - Claude Code 2.1.259 or newer, installed and signed in. Versions before 2.1.352 are marked "Untested version" in Settings.
 - For Slack, and for Jira without an API token: the Slack and Atlassian connectors in your Claude Code.
-- macOS and git. From the source also [Node.js](development.md#what-you-need). On Linux most of its tests pass, but nobody has used it there yet.
+- macOS and git. From the source also [Node.js](development.md#what-you-need). It also runs on Linux, [from the source](development.md#on-linux), but nobody has worked with it there yet.
 
 ## Install and run
 

@@ -128,13 +128,20 @@ describe('what Jira wants', () => {
 describe('nothing is made before the types, the fields and the account were read', () => {
   type Part = 'types' | 'fields' | 'account'
   const GOOD = { types: [{ id: '3', name: 'Task' }], fields: [components], account: ME }
-  /** Each answer comes when the test says so. */
+  /** Each answer comes when the test says so. Whoever asks for the same thing after that gets the same: on a slow computer the second asks late. */
   const byHand = (): { answer(part: Part, value: unknown): Promise<void>; way: IssueWay } => {
     const open: Record<Part, Array<(v: unknown) => void>> = { types: [], fields: [], account: [] }
-    const wait = (part: Part) => (): Promise<never> => new Promise((resolve, reject) => open[part].push((v) => (v instanceof Error ? reject(v) : resolve(v as never))))
+    const given = new Map<Part, unknown>()
+    const wait = (part: Part) => (): Promise<never> =>
+      new Promise((resolve, reject) => {
+        const say = (v: unknown): void => (v instanceof Error ? reject(v) : resolve(v as never))
+        if (given.has(part)) say(given.get(part))
+        else open[part].push(say)
+      })
     return {
       answer: async (part, value) => {
         await expect.poll(() => open[part].length).toBeGreaterThan(0)
+        given.set(part, value)
         for (const say of open[part].splice(0)) say(value)
         // What it is kept with is written to disk.
         await new Promise((r) => setTimeout(r, 20))

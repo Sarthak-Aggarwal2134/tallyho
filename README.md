@@ -48,7 +48,7 @@ Add a repo. A short tour shows [the way of one ticket](docs/manual.md#the-way-of
 ## What it needs
 
 - [Claude Code](https://code.claude.com/docs) 2.1.259 or newer, signed in (or set up with an API key or another provider).
-- macOS and git. From the source also [Node.js](docs/development.md#what-you-need). On Linux its types, lint and most of its tests pass, but nobody has used the app there yet: [say how it goes](CONTRIBUTING.md).
+- macOS and git. From the source also [Node.js](docs/development.md#what-you-need). On Linux it is early days: from the source it starts and runs on Ubuntu, Debian, Fedora and Manjaro ([how](docs/development.md#on-linux)), but nobody has worked with it there yet. [Say how it goes](CONTRIBUTING.md).
 - For Slack, and for Jira without an API token: the Slack and Atlassian connectors in your Claude Code.
 
 ## What it reads and sends

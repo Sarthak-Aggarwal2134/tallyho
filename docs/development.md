@@ -6,6 +6,20 @@ Node.js 24 (24.15 or newer) or 22 (22.22.2 or newer), and git.
 
 `npm ci` does not bring Electron's own program, some 100 MB: `npm run dev` fetches it the first time.
 
+### On Linux
+
+There is no download for Linux yet, only the source. In December 2026 the app was installed, started and led through a whole ticket, with a stand-in for Claude Code, on Ubuntu 22.04 and 24.04, Debian 12 and 13, Fedora 45 and Manjaro (x64). These were machines without a desktop: notifications, the store for the Jira token and the real Claude Code have not been tried there.
+
+- **To install,** one part is compiled, the terminal. That needs git, Python 3, `make` and a C++ compiler: `sudo apt install git python3 make g++` on Debian and Ubuntu, `sudo dnf install git python3 make gcc-c++` on Fedora, `sudo pacman -S --needed base-devel git python` on Manjaro.
+- **"The SUID sandbox helper binary was found, but is not configured correctly"** at the start, as on Ubuntu 24.04: the system shuts a door that Electron's sandbox needs. Once after each `npm ci` and first start:
+
+  ```
+  sudo chown root:root node_modules/electron/dist/chrome-sandbox
+  sudo chmod 4755 node_modules/electron/dist/chrome-sandbox
+  ```
+
+- **Not there:** the Mac's calendar. Shortcuts have Ctrl where the Mac has ⌘.
+
 ## Commands
 
 Install and start the app [as in the README](../README.md#start). Then there are:
