@@ -5,17 +5,23 @@ on:
   pull_request:
   # By hand too, of any branch: Actions, Pull request, Run workflow.
   workflow_dispatch:
+    inputs:
+      system:
+        description: The system to run it on
+        type: choice
+        default: macos-15
+        options: [macos-15, ubuntu-24.04]
 
 permissions:
   contents: read
 
 concurrency:
-  group: pull-request-${{ github.event.pull_request.number || github.ref }}
+  group: pull-request-${{ github.event.pull_request.number || format('{0}-{1}', github.ref, inputs.system) }}
   cancel-in-progress: true
 
 jobs:
   check:
-    runs-on: macos-15
+    runs-on: ${{ inputs.system || 'macos-15' }}
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
