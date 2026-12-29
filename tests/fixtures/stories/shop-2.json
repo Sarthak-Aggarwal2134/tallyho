@@ -1,0 +1,153 @@
+{
+  "story": {
+    "headline": "A short storage failure no longer ends the nightly export",
+    "scenes": [
+      {
+        "when": "Storage fails once at night",
+        "steps": [
+          {
+            "side": "both",
+            "kind": "start",
+            "text": "The nightly export starts"
+          },
+          {
+            "side": "both",
+            "kind": "service",
+            "text": "Storage answers 500",
+            "say": "Storage fails on one part of the export."
+          },
+          {
+            "side": "before",
+            "kind": "lost",
+            "text": "The export ends",
+            "say": "The first error ended it, and the remaining parts were not sent.",
+            "outcome": "bad"
+          },
+          {
+            "side": "after",
+            "kind": "wait",
+            "text": "It waits one second",
+            "file": "src/lib/upload.js"
+          },
+          {
+            "side": "after",
+            "kind": "again",
+            "text": "It sends the part again",
+            "say": "It tries up to 5 times in all.",
+            "file": "src/lib/upload.js"
+          },
+          {
+            "side": "after",
+            "kind": "done",
+            "text": "The export carries on",
+            "outcome": "good"
+          }
+        ]
+      },
+      {
+        "when": "Storage is down during checkout",
+        "steps": [
+          {
+            "side": "both",
+            "kind": "person",
+            "text": "A customer checks out"
+          },
+          {
+            "side": "both",
+            "kind": "service",
+            "text": "Storage answers 500",
+            "say": "The invoice cannot be saved."
+          },
+          {
+            "side": "before",
+            "kind": "stop",
+            "text": "It fails at once",
+            "outcome": "bad"
+          },
+          {
+            "side": "after",
+            "kind": "wait",
+            "text": "The customer keeps waiting",
+            "say": "Four new tries add 15 seconds of waiting, plus the requests.",
+            "file": "src/lib/upload.js"
+          },
+          {
+            "side": "after",
+            "kind": "stop",
+            "text": "It fails after 5 tries",
+            "outcome": "bad",
+            "file": "src/lib/upload.js"
+          }
+        ]
+      }
+    ]
+  },
+  "affected": [
+    {
+      "place": "Nightly export",
+      "effect": "changes",
+      "what": "Gets past a short storage failure. If all 5 tries of a part fail, it still ends there, at least 15 seconds later.",
+      "from": "src/lib/upload.js",
+      "file": "src/jobs/nightlyExport.js",
+      "line": 4,
+      "evidence": "Read nightlyExport.js:4: it uploads the parts one after another and does not catch errors"
+    },
+    {
+      "place": "Time limit of the nightly export",
+      "effect": "changes",
+      "what": "Waits count towards the 20-second limit. Two parts that need several tries can pass it; the job is then reported as too slow while uploads continue.",
+      "from": "src/lib/upload.js",
+      "file": "src/jobs/runner.js",
+      "line": 7,
+      "evidence": "Read config/jobs.json:1 (20 seconds) and runner.js:7-10: the limit rejects but does not cancel the job"
+    },
+    {
+      "place": "Saving the invoice at checkout",
+      "effect": "changes",
+      "what": "The customer waits through the new tries: 15 seconds plus 5 requests before a lasting storage failure is shown.",
+      "from": "src/lib/upload.js",
+      "file": "src/clients/invoices.js",
+      "line": 4,
+      "evidence": "Read invoices.js:2-4: it waits for the shared upload while the customer is on the checkout page"
+    },
+    {
+      "place": "Call to the person on duty when storage fails",
+      "effect": "changes",
+      "what": "Counts only uploads that were given up. Failures repaired by a later try are not counted, and lasting ones are counted about 15 seconds later.",
+      "from": "src/lib/upload.js",
+      "file": "src/alerts/storageAlert.js",
+      "line": 5,
+      "evidence": "Read storageAlert.js:5-7 (calls at the third event in an hour) and upload.js:15-16 (event only after the last try)"
+    },
+    {
+      "place": "\"Export now\" button",
+      "effect": "safe",
+      "what": "Does not use the shared upload, so it still fails at the first error and is not tried again.",
+      "file": "src/api/exportOnDemand.js",
+      "line": 3,
+      "evidence": "Read exportOnDemand.js: it calls the sender directly; a search for the upload function finds no use there"
+    },
+    {
+      "place": "Storage service receiving the same part twice",
+      "effect": "unclear",
+      "what": "If storage saved a part but still answered 500, the part is sent again with the same id. Whether that overwrites or duplicates depends on the service.",
+      "from": "src/lib/upload.js",
+      "file": "src/lib/upload.js",
+      "line": 13,
+      "evidence": "The storage service is not in this repository; its documentation on repeated ids would settle it"
+    }
+  ],
+  "changes": [
+    {
+      "file": "src/lib/upload.js",
+      "what": "Tries again on answers of 500 or more: 5 tries in all, with waits of 1, 2, 4 and 8 seconds.",
+      "why": "A short storage failure should not end the nightly export.",
+      "sideEffects": "Every caller can wait up to 15 seconds longer; the failure event comes once, after the last try."
+    },
+    {
+      "file": "test/upload.test.js",
+      "what": "Tests for success on a later try, giving up after 5 tries with one failure event, and no new try below 500.",
+      "why": "Covers the new behaviour without real waiting."
+    }
+  ]
+}

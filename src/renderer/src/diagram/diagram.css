@@ -1,0 +1,406 @@
+/* Diagram kit. React Flow's own styles sit in @layer xyflow, so these unlayered rules win without !important.
+   Colours are theme variables only. Radii: 12 cards, 10 controls, 6 tags. */
+
+.diagram {
+  --diagram-edge: var(--tone-edge);
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  background: var(--bg);
+}
+
+.diagram .react-flow {
+  --xy-background-color: var(--bg);
+  --xy-background-pattern-dots-color: var(--dot-grid);
+  --xy-edge-stroke: var(--diagram-edge);
+  --xy-edge-stroke-width: 1.25;
+  --xy-edge-label-background-color: var(--bg-raised);
+  --xy-edge-label-color: var(--text-muted);
+  --xy-controls-button-background-color: transparent;
+  --xy-controls-button-background-color-hover: var(--surface-alt);
+  --xy-controls-button-color: var(--text-muted);
+  --xy-controls-button-color-hover: var(--text);
+  --xy-controls-button-border-color: transparent;
+  --xy-controls-box-shadow: none;
+  --xy-attribution-background-color: transparent;
+  font-family: inherit;
+}
+
+/* Zoom controls: one quiet row, bottom left, as in the mockup. */
+.diagram .react-flow__controls {
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--surface);
+}
+.diagram .react-flow__controls-button {
+  width: 24px;
+  height: 22px;
+  padding: 5px;
+  border: none;
+  transition:
+    color 150ms ease-out,
+    background-color 150ms ease-out;
+}
+
+/* React Flow's attribution stays (its maintainers ask that it is hidden only with a subscription), small and muted. */
+.diagram .react-flow__attribution {
+  opacity: 0.45;
+  font-size: 9px;
+  background: transparent;
+}
+.diagram .react-flow__attribution a {
+  color: var(--text-muted);
+}
+
+.diagram .react-flow__node {
+  cursor: default;
+}
+/* React Flow sets pointer-events: none on node wrappers that are neither draggable nor selectable
+   (ours never are); turn them back on for the cards, so clicks and hover titles work. Drags that
+   start on a card still pan, because the event bubbles to the pane. */
+.diagram .diagram-item,
+.diagram .diagram-more,
+.diagram .diagram-group-label {
+  pointer-events: all;
+}
+/* In the Graph tab the label is a button that folds its folder into one box. */
+.diagram-group-label.is-button {
+  border: 0;
+  padding: 0;
+  background: none;
+  font-family: inherit;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.diagram-group-label.is-button:hover,
+.diagram-group-label.is-button:focus-visible {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+/* Later layouts glide instead of jumping; the first one is placed directly. A folder's box takes its new size at once:
+   a size that glides would lay the page out on every frame. */
+@media (prefers-reduced-motion: no-preference) {
+  .diagram.is-animated .react-flow__node {
+    transition: transform 200ms ease;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .diagram .diagram-item,
+  .diagram .react-flow__controls-button {
+    transition: none;
+  }
+}
+
+/* Handles exist only so edges have somewhere to attach. */
+.diagram .diagram-handle {
+  width: 1px;
+  height: 1px;
+  min-width: 0;
+  min-height: 0;
+  border: none;
+  background: transparent;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Edges: done edges are muted; live edges are the thread, in the accent with a glow (ThreadEdge). */
+.diagram .react-flow__marker polyline {
+  stroke: var(--diagram-edge);
+  fill: var(--diagram-edge);
+}
+.diagram .thread-edge-path {
+  stroke: var(--accent);
+  stroke-width: 1.5;
+}
+/* The dot that runs along a live edge. The element is a box over the whole edge that stands still, so the browser can say
+   whether the edge is in view (util/endlessMotion.ts); its ::after is the dot. Among the edges (Z_EDGE in DiagramCanvas):
+   over the folders' boxes and under the cards. */
+.diagram .thread-dot {
+  position: absolute;
+  z-index: 10;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .diagram .thread-dot::after {
+    content: '';
+    position: absolute;
+    top: -4px;
+    left: -4px;
+    width: 8px;
+    height: 8px;
+    /* A disc of 4.4 px. As a box of that size it would be rounded to whole pixels, and be an oval. */
+    background: radial-gradient(circle, color-mix(in srgb, var(--accent) 45%, var(--text)) 1.95px, transparent 2.45px);
+    filter: drop-shadow(0 0 2px var(--accent-glow));
+    animation: thread-dot 1.8s linear infinite var(--endless);
+  }
+}
+/* One speed along the edge: ThreadEdge sets the points, which threadPoints.ts works out for these very moments. */
+@keyframes thread-dot {
+  0% { transform: translate(var(--thread-0)); }
+  1% { transform: translate(var(--thread-1)); }
+  2% { transform: translate(var(--thread-2)); }
+  3% { transform: translate(var(--thread-3)); }
+  5% { transform: translate(var(--thread-4)); }
+  7.5% { transform: translate(var(--thread-5)); }
+  10% { transform: translate(var(--thread-6)); }
+  13% { transform: translate(var(--thread-7)); }
+  16.5% { transform: translate(var(--thread-8)); }
+  20% { transform: translate(var(--thread-9)); }
+  25% { transform: translate(var(--thread-10)); }
+  31% { transform: translate(var(--thread-11)); }
+  39% { transform: translate(var(--thread-12)); }
+  50% { transform: translate(var(--thread-13)); }
+  61% { transform: translate(var(--thread-14)); }
+  69% { transform: translate(var(--thread-15)); }
+  75% { transform: translate(var(--thread-16)); }
+  80% { transform: translate(var(--thread-17)); }
+  83.5% { transform: translate(var(--thread-18)); }
+  87% { transform: translate(var(--thread-19)); }
+  90% { transform: translate(var(--thread-20)); }
+  92.5% { transform: translate(var(--thread-21)); }
+  95% { transform: translate(var(--thread-22)); }
+  97% { transform: translate(var(--thread-23)); }
+  98% { transform: translate(var(--thread-24)); }
+  99% { transform: translate(var(--thread-25)); }
+  100% { transform: translate(var(--thread-26)); }
+}
+.diagram .react-flow__edge-text {
+  font-size: 10.5px;
+  font-weight: 650;
+  fill: var(--text-muted);
+}
+.diagram .react-flow__edge-textbg {
+  fill: var(--bg-raised);
+  stroke: var(--border);
+  stroke-width: 1;
+}
+
+/* Folder boxes: a translucent fill that deepens with nesting, and a border that strengthens with depth. */
+.diagram-group {
+  --group-border: color-mix(in srgb, var(--tone-group) 30%, transparent);
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border: 1px solid var(--group-border);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--tone-group) 5%, transparent);
+}
+.diagram-group.depth-1 {
+  --group-border: color-mix(in srgb, var(--tone-group) 45%, transparent);
+}
+.diagram-group.depth-2 {
+  --group-border: color-mix(in srgb, var(--tone-group) 60%, transparent);
+}
+.diagram-group.depth-3 {
+  --group-border: color-mix(in srgb, var(--tone-group) 75%, transparent);
+}
+.diagram-group-label {
+  position: absolute;
+  top: 7px;
+  left: 12px;
+  right: 12px;
+  font-size: 10.5px;
+  line-height: 14px;
+  font-weight: 650;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Items: fixed 180×48, rounded, tinted by tone. Line 1: the label (or a mono type tag) and an aside; line 2: the sublabel. */
+.diagram-item {
+  --tone: var(--tone-neutral);
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  transition:
+    border-color 150ms ease-out,
+    box-shadow 150ms ease-out;
+}
+button.diagram-item {
+  cursor: pointer;
+}
+button.diagram-item:hover {
+  border-color: color-mix(in srgb, var(--tone) 70%, var(--border));
+}
+.diagram-item.tone-changed {
+  --tone: var(--tone-changed);
+}
+.diagram-item.tone-impacted {
+  --tone: var(--tone-impacted);
+}
+.diagram-item.tone-running {
+  --tone: var(--tone-running);
+}
+.diagram-item.tone-done {
+  --tone: var(--tone-done);
+}
+.diagram-item.tone-queued {
+  --tone: var(--tone-queued);
+  border-style: dashed;
+}
+/* The tones that call for attention tint the card, strongly enough to tell changed from impacted without a stripe. */
+.diagram-item.tone-changed,
+.diagram-item.tone-impacted {
+  background: color-mix(in srgb, var(--tone) 14%, var(--surface));
+  border-color: color-mix(in srgb, var(--tone) 65%, var(--border));
+}
+/* A running card is where the thread arrives: an accent border on an accent-tinted fill. Its live state is told by
+   the green dot and duration (the status colour), never by the accent alone. */
+.diagram-item.tone-running {
+  background: color-mix(in srgb, var(--accent) 6%, var(--surface));
+  border-color: color-mix(in srgb, var(--accent) 60%, transparent);
+}
+/* Main session: its own fill, whatever its tone. */
+.diagram-item.is-primary {
+  background: var(--surface-alt);
+  border-color: var(--border);
+}
+.diagram-item.is-selected {
+  border-color: color-mix(in srgb, var(--accent) 60%, transparent);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--accent) 35%, transparent),
+    0 0 22px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+.diagram-item-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.diagram-item-label,
+.diagram-item-sublabel {
+  display: block;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.diagram-item-label {
+  font-size: 12.5px;
+  line-height: 16px;
+  font-weight: 600;
+}
+.diagram-item-sublabel {
+  font-size: 11.5px;
+  line-height: 14px;
+  color: var(--text-muted);
+}
+/* The helper type: a small mono tag. */
+.diagram-tag {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 0 5px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--text) 9%, transparent);
+  color: var(--tag-ink);
+  font: 500 10.5px/16px var(--font-code);
+  font-variant-ligatures: none;
+}
+/* A duration on the right: muted with a check once done, green with a live dot while running. */
+.diagram-item-aside {
+  margin-left: auto;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+}
+.diagram-item.tone-running .diagram-item-aside {
+  color: var(--tone-running);
+}
+.diagram-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--status-working);
+}
+
+/* HUD labels: mono uppercase pills above a card, joined to it by a thin leader line (no overflow clipping, or the line
+   goes too). Short fixed-format facts only. Never more than 2 (DiagramCanvas). */
+.diagram-hud {
+  position: absolute;
+  bottom: 100%;
+  left: 10px;
+  margin-bottom: 18px;
+  white-space: nowrap;
+  padding: 2px 8px;
+  border: 1px solid color-mix(in srgb, var(--text) 12%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
+  color: var(--text);
+  font: 500 9.5px/14px var(--font-code);
+  font-variant-ligatures: none;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+.diagram-hud::after {
+  content: '';
+  position: absolute;
+  left: 12px;
+  top: 100%;
+  width: 1px;
+  height: 18px;
+  background: color-mix(in srgb, var(--text) 22%, transparent);
+}
+
+/* "+N" bubbles */
+.diagram-more {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px dashed color-mix(in srgb, var(--text-muted) 60%, transparent);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+button.diagram-more {
+  cursor: pointer;
+}
+button.diagram-more:hover {
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+
+.diagram-message {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+  color: var(--text-muted);
+  pointer-events: none;
+}

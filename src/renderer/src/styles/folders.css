@@ -1,0 +1,348 @@
+/* The list "In folders" (tickets/FolderSection.tsx), from 900 px on: below that the strip of tickets has none. */
+
+/* The switch between the two views stands with "New" at the end of the line, which is never cut and never a second line. */
+.side-head {
+  container: list-head / inline-size;
+}
+.side-head > :is(.side-title, .side-new, .preset-switch) {
+  flex: none;
+  white-space: nowrap;
+}
+.side-head > .preset-switch {
+  margin-left: auto;
+  margin-right: 6px;
+}
+.side-head .preset-opt {
+  padding: 1px 5px;
+}
+.side-head .preset-opt > .icon {
+  width: 13px;
+  height: 13px;
+}
+
+/* Words in place of the icons, where both have the room beside "Tickets" with its dot and "New": 219 px in the fonts of the app, about
+   240 in the wide ones of a Mac. The line stays as high as it was. */
+@container list-head (min-width: 240px) {
+  .side-head .preset-opt > .icon {
+    display: none;
+  }
+  .side-head .is-icons .preset-opt {
+    padding-inline: 5px;
+  }
+  .side-head .preset-word {
+    display: inline;
+    font-size: 11.5px;
+    line-height: 13px;
+  }
+}
+
+/* A list as narrow as it is at first has room for one of the two words: the one that nobody finds by its icon. */
+@container list-head (min-width: 204px) and (max-width: 239.98px) {
+  .side-head .preset-opt:last-child > .icon {
+    display: none;
+  }
+  .side-head .preset-opt:last-child .preset-word {
+    display: inline;
+    font-size: 11.5px;
+    line-height: 13px;
+  }
+}
+
+/* Offers the folders in the list by status (tickets/FoldersOffer.tsx). In a narrow list the button stands below the words. */
+.folders-offer {
+  flex: none;
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin: 6px 4px 0;
+  padding: 6px 32px 6px 10px;
+  border-radius: 8px;
+  background: var(--bg-raised);
+  box-shadow: inset 0 0 0 1px var(--border);
+  font-size: 11.5px;
+}
+.folders-offer > p {
+  display: flex;
+  align-items: center;
+  min-height: 24px;
+  margin: 0;
+}
+.folders-offer > .btn {
+  flex: none;
+  white-space: nowrap;
+}
+.folders-offer-cross {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.folders-offer-cross:hover {
+  background: color-mix(in srgb, var(--text) 8%, transparent);
+  color: var(--text);
+}
+
+/* How many need the user. It stands over the list and does not scroll. */
+.needs-line {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 6px 4px 2px;
+}
+.needs-line:empty {
+  display: none;
+}
+.needs-line > button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 24px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--status-needs-bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 11.5px;
+  cursor: pointer;
+}
+.needs-line > button:hover {
+  box-shadow: inset 0 0 0 1px var(--status-needs);
+}
+.needs-line .row-dot {
+  margin: 0;
+}
+.needs-line .icon {
+  color: var(--status-needs);
+}
+
+/* The name of a folder is words of others and not a label: as they were written, in the font for text. */
+.folder-label {
+  padding: 8px 0 2px;
+  font-family: var(--font-text);
+  letter-spacing: normal;
+  text-transform: none;
+}
+.folder-label > .group-toggle {
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 4px 8px;
+  border-radius: 8px;
+}
+.folder-label > .group-toggle:hover {
+  background: color-mix(in srgb, var(--text) 6%, color-mix(in srgb, var(--bg-raised) 50%, transparent));
+}
+/* It is as wide as the list, which would cut a ring around it. */
+.folder-label > .group-toggle:focus-visible {
+  outline-offset: -2px;
+}
+.folder-label > .group-toggle::before {
+  flex: none;
+  margin-top: 5px;
+}
+.folder-text {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.folder-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.folder-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text);
+  font-size: 12.5px;
+  line-height: 1.3;
+}
+/* One line: what does not fit is the end of it, which is the key. */
+.folder-counts {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11.5px;
+  font-weight: 400;
+  line-height: 1.3;
+}
+.folder-key {
+  margin-left: 8px;
+  font-family: var(--font-code);
+  font-variant-ligatures: none;
+  font-size: 10.5px;
+}
+
+/* What is in a folder stands in from it, and a subtask one step more. */
+.is-folder > :is(.ticket-list, .is-folder-done) {
+  margin-left: 11px;
+  padding-left: 4px;
+  border-left: 1px solid var(--border);
+}
+.ticket-row.is-under {
+  margin-left: 14px;
+}
+.is-folder-done > .group-label {
+  padding-top: 8px;
+}
+
+/* "Move to folder" (tickets/MoveToFolder.tsx). The list keeps its height while somebody types, so that nothing jumps below it. */
+.dialog:has(.move) {
+  max-width: 440px;
+}
+.move {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 13px;
+}
+.move p {
+  margin: 0;
+}
+.move-what {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-muted);
+}
+.move-who {
+  margin-right: 4px;
+  color: var(--text);
+  font-weight: 600;
+}
+.move-list {
+  box-sizing: border-box;
+  height: 236px;
+  margin: 0;
+  padding: 4px;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  list-style: none;
+}
+.move-list:empty {
+  display: none;
+}
+.move-option {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 8px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  scroll-margin: 4px;
+}
+/* A new one, and the way out, stand apart from the folders that are there. */
+.move-option:not(.is-apart) + .is-apart {
+  position: relative;
+  margin-top: 9px;
+}
+.move-option:not(.is-apart) + .is-apart::before {
+  content: '';
+  position: absolute;
+  inset: -5px 0 auto;
+  border-top: 1px solid var(--border);
+}
+.move-option.is-active {
+  background: var(--accent-soft);
+}
+.move-option[aria-disabled='true'] {
+  cursor: default;
+}
+.move-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.move-key {
+  color: var(--text-muted);
+  font-family: var(--font-code);
+  font-size: 11px;
+  font-variant-ligatures: none;
+}
+.move-note {
+  flex: 1 0 100%;
+  color: var(--text-muted);
+  font-size: 11.5px;
+}
+/* Muted text does not read on the accent's soft fill in every theme. */
+.move-option.is-active :is(.move-key, .move-note) {
+  color: var(--text);
+}
+.move-hint {
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.move .radio + .move-hint {
+  margin-top: 4px;
+}
+
+/* A row is over the heading, and would go into the folder. */
+.folder-label.is-drop > .group-toggle {
+  background: var(--accent-soft);
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.folder-label.is-drop .folder-counts {
+  color: var(--text);
+}
+
+/* What was done with a folder, over the list (tickets/FolderNews.tsx). It looks like the line that offers the folders. */
+.folder-news-lines {
+  flex: none;
+}
+.folder-news {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin: 6px 4px 0;
+  padding: 6px 32px 6px 10px;
+  border-radius: 8px;
+  background: var(--bg-raised);
+  box-shadow: inset 0 0 0 1px var(--border);
+  font-size: 11.5px;
+}
+.folder-news > p {
+  min-width: 0;
+  margin: 0;
+  padding: 3px 0;
+  overflow-wrap: anywhere;
+}
+.folder-news > .btn {
+  flex: none;
+}
+
+/* "New ticket", opened from a folder. */
+.new-ticket-in {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,58 @@
+/* "What the app saw", at the top of Why / Impact and of Testing (testing/SawLine.tsx). Quiet: only what differs from Claude's word has a ground. */
+.saw-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+  margin: 0 0 16px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+.why-read > .saw-line {
+  margin-inline: 24px;
+}
+section.saw-line > h3 {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text);
+}
+.saw-line > ul {
+  display: flex;
+  flex: 1 1 300px;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.saw-line li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.saw-line li > span:last-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.saw-line .icon {
+  flex: none;
+}
+.saw-line .is-differing {
+  flex-basis: 100%;
+  box-sizing: border-box;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--warning);
+  color: var(--text);
+}
+.saw-when {
+  font-size: 12px;
+}
+@media (max-width: 899px) {
+  .why-read > .saw-line {
+    margin-inline: 16px;
+  }
+}

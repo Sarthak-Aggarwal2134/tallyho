@@ -1,0 +1,1307 @@
+/* The board of a change as a story (dashboard/board/story/): one page that never scrolls. Colour has one job each. --glow-ink marks what changed: its box,
+   and the arrow into it. Green and red stand at an end, always with a sign and a word, and in the lines of code. All else is ink. */
+.tab-panel.is-scroll:has(> .board-page.is-drawn) {
+  padding: 0;
+  overflow: hidden;
+}
+.board-page.is-drawn {
+  max-width: none;
+  height: 100%;
+  padding: 0;
+}
+.tale {
+  container: tale / size;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+}
+.tale:focus {
+  outline: none;
+}
+.tale :is(h2, h3, p, ul) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* Made larger it can be moved, and only then. No bar takes from its width, or it would be another picture. */
+.tale-frame {
+  position: relative;
+  height: 100%;
+}
+.tale.is-zoomed {
+  overflow: auto;
+  scrollbar-width: none;
+}
+.tale.is-zoomed > .tale-in {
+  transform-origin: 0 0;
+}
+.tale-zoom {
+  position: absolute;
+  right: 18px;
+  bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-raised);
+  font-size: 13px;
+}
+.tale-zoom button {
+  padding: 3px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.tale-zoom button:hover {
+  background: var(--surface-alt);
+}
+/* "Play": one part after the other */
+@media (prefers-reduced-motion: no-preference) {
+  .tale [data-play] {
+    transition: opacity 0.3s;
+  }
+  .tale.is-playing [data-play]:not([data-lit]) {
+    opacity: 0.35;
+  }
+}
+.tale-play,
+.tale-copy {
+  flex: none;
+}
+/* On a picture of it nothing can be pressed, and what the app says to its user is not for others (picture.ts) */
+.tale[data-pictured] :is(.btn, .tale-look, .tale-says),
+.tale[data-pictured] + .tale-zoom {
+  visibility: hidden;
+}
+/* The code below a box scrolls in itself, but in a narrow page, where all of it stands one below the other. */
+.tale:has(> .is-open) {
+  overflow-y: auto;
+}
+/* Without room even for what always stands there, all of it is there and scrolls. */
+.tale:has(> .is-over) {
+  overflow-y: auto;
+}
+/* Everything is as large as the room allows, by one unit: 1px in a room of 1,440 x 810. No word is under 12px. */
+.tale-in {
+  --u: clamp(0.74px, min(100cqi / 1440, 100cqb / 810), 1.3px);
+  --edge: calc(40 * var(--u));
+  --ground: var(--bg);
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-height: 100%;
+  padding: calc(22 * var(--u)) var(--edge) calc(14 * var(--u));
+  font-size: max(12px, calc(14.3 * var(--u)));
+  line-height: 1.36;
+}
+.is-snug {
+  --u: calc(0.92 * clamp(0.74px, min(100cqi / 1440, 100cqb / 810), 1.3px));
+}
+.tale-in.is-open {
+  height: 100%;
+  padding-bottom: 0;
+}
+
+/* A part without room is measured, and is not there (useFit.ts). Of a lane that is only how large the words of its ends are. */
+.tale [data-fit]:not(.is-in, .fork-lane) {
+  display: none;
+}
+
+/* What is better now, how large the trouble was, how it stands */
+.tale-top {
+  display: flex;
+  align-items: center;
+  gap: calc(20 * var(--u));
+}
+.tale-top h2 {
+  flex: 1;
+  min-width: 0;
+  font-size: calc(27 * var(--u));
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.is-open .tale-top h2 {
+  font-size: calc(24 * var(--u));
+}
+.tale-size {
+  font-size: max(12.5px, calc(16 * var(--u)));
+}
+.tale-size b {
+  font-weight: 650;
+}
+.tale-from {
+  color: var(--text-muted);
+  font-size: max(12px, 0.84em);
+}
+.tale-state {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px calc(14 * var(--u));
+  color: var(--text-muted);
+}
+.tale-facts {
+  margin-top: calc(7 * var(--u));
+}
+.tale-pull {
+  padding: calc(3 * var(--u)) calc(13 * var(--u));
+  border: 1.5px solid var(--text-muted);
+  border-radius: 999px;
+  color: var(--text);
+  font-weight: 600;
+}
+.tale-asof {
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.fork-side .tale-by {
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.tale-state ul {
+  display: flex;
+  flex-wrap: wrap;
+}
+.tale-state li {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.tale-state li + li::before {
+  content: '·';
+  margin-inline: 9px;
+}
+.tale-state .is-good > .tale-sign {
+  color: var(--good-ink);
+}
+.tale-state .is-bad > .tale-sign {
+  color: var(--bad-ink);
+}
+.tale-look {
+  padding: 2px 6px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  font: inherit;
+  color: var(--text-muted);
+  text-decoration: underline;
+  text-decoration-color: var(--border);
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.tale-look:hover {
+  color: var(--text);
+}
+.tale-problem {
+  overflow: hidden;
+  min-width: 0;
+  max-width: 60ch;
+  color: var(--bad-ink);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tale-head > .board-tabs {
+  margin-top: calc(10 * var(--u));
+}
+.tale-state > .tale-views {
+  margin-inline-start: auto;
+}
+.tale-views {
+  display: inline-flex;
+  flex: none;
+  padding: calc(4 * var(--u));
+  border: 1.5px solid var(--border);
+  border-radius: calc(11 * var(--u));
+}
+.tale-views button {
+  padding: calc(5 * var(--u)) calc(14 * var(--u));
+  border: 0;
+  border-radius: calc(8 * var(--u));
+  background: none;
+  font: inherit;
+  color: var(--text-muted);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.tale-views button:hover {
+  color: var(--text);
+}
+.tale-views button[aria-checked='true'] {
+  background: var(--text);
+  color: var(--bg);
+  font-weight: 600;
+}
+
+/* The sentence with the number, and the state below it */
+.tale-facts > * + * {
+  margin-top: calc(9 * var(--u));
+}
+
+/* The same start, and its two endings */
+.fork {
+  position: relative;
+  flex: none;
+  display: grid;
+  /* The words take the room, and the arrows what they need: the two of the start go up and down, so they have more. */
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.36fr) minmax(0, 0.98fr) minmax(0, 0.96fr);
+  grid-template-rows: repeat(4, auto);
+  column-gap: calc(38 * var(--u));
+  align-items: stretch;
+  /* What is left of the room stands between the parts, the same everywhere. */
+  margin-block: auto;
+  padding-top: calc(10 * var(--u));
+}
+.fork.has-1 {
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr) minmax(0, 1.3fr);
+}
+.fork-lane {
+  display: contents;
+}
+.fork > .is-start {
+  grid-column: 1;
+  grid-row: 1 / -1;
+  align-self: center;
+  margin-top: calc(30 * var(--u));
+  margin-inline-end: calc(50 * var(--u));
+}
+.fork-side {
+  justify-self: start;
+  align-self: end;
+  padding: calc(3 * var(--u)) calc(13 * var(--u));
+  border-radius: 999px;
+  background: var(--surface-alt);
+  color: var(--text);
+  font-size: max(12px, 0.86em);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.fork-lane > .fork-side {
+  grid-column: 2;
+}
+.fork-lane > .tale-box {
+  grid-column: 2;
+}
+.fork-lane.is-before > .fork-side {
+  grid-row: 1;
+}
+.fork-lane.is-before > :is(.tale-box, .fork-end) {
+  grid-row: 2;
+}
+.fork-lane.is-now > .fork-side {
+  grid-row: 3;
+  margin-top: calc(13 * var(--u));
+}
+.fork-lane.is-now > :is(.tale-box, .fork-end) {
+  grid-row: 4;
+}
+.fork-end {
+  position: relative;
+  display: grid;
+}
+.fork-end.is-0 {
+  grid-column: 3;
+}
+.fork-end.is-1 {
+  grid-column: 4;
+  margin-inline-start: calc(-18 * var(--u));
+}
+/* Over the first box of its column: that of before, or of now for something new. */
+.fork-who {
+  position: absolute;
+  bottom: calc(100% + 8 * var(--u));
+  color: var(--text-muted);
+  font-weight: 600;
+}
+.fork:not(.is-new, .has-no-before) .is-now .fork-who {
+  display: none;
+}
+.fork-lane > .fork-side,
+.fork-lane > .tale-box {
+  z-index: 1;
+}
+.fork-side {
+  margin-bottom: calc(8 * var(--u));
+}
+.fork-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.fork-lines path {
+  fill: none;
+  stroke: var(--text-muted);
+  stroke-width: calc(2.4 * var(--u));
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.fork-lines .is-changed path {
+  stroke: var(--glow-ink);
+}
+.tale-box {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(5 * var(--u));
+  box-sizing: border-box;
+  min-width: 0;
+  padding: calc(12 * var(--u)) calc(17 * var(--u));
+  border: 1.5px solid var(--border);
+  border-radius: calc(13 * var(--u));
+  background: var(--bg-raised);
+  overflow-wrap: anywhere;
+}
+.tale-press {
+  cursor: pointer;
+}
+.tale-box:hover {
+  border-color: var(--text-muted);
+}
+.tale-box.is-changed {
+  border: 2.5px solid var(--glow-ink);
+  background: var(--end-new);
+}
+/* Something that was not there: one line over the whole width, as nobody got anything */
+.tale-box.is-missing {
+  flex-flow: row wrap;
+  align-items: baseline;
+  column-gap: calc(12 * var(--u));
+  grid-column: 2 / -1;
+  border-style: dashed;
+  background: none;
+}
+.tale-box.is-good {
+  border-color: color-mix(in srgb, var(--good-ink) 50%, var(--border));
+  background: var(--end-good);
+}
+.tale-box.is-bad {
+  border-color: color-mix(in srgb, var(--bad-ink) 50%, var(--border));
+  background: var(--end-bad);
+}
+.tale-text {
+  font-size: max(12.5px, calc(17.4 * var(--u)));
+  line-height: 1.3;
+}
+.is-end > .tale-text {
+  display: flex;
+  align-items: baseline;
+  gap: calc(7 * var(--u));
+  font-weight: 600;
+}
+.tale-sign {
+  flex: none;
+  width: 0.92em;
+  height: 0.92em;
+  translate: 0 0.1em;
+}
+.is-good > .tale-text,
+.tale-row-box.is-good {
+  color: var(--good-ink);
+}
+.is-bad > .tale-text,
+.tale-row-box.is-bad {
+  color: var(--bad-ink);
+}
+.is-start > .tale-text {
+  font-size: max(12px, calc(15.6 * var(--u)));
+}
+.tale-text b,
+.tale-row-box b {
+  font-weight: 700;
+}
+/* Where the lane has room, all at its ends is a step larger. */
+.fork-lane.is-in .is-end {
+  gap: calc(7 * var(--u));
+  font-size: max(12px, calc(16 * var(--u)));
+}
+.fork-lane.is-in .is-end > .tale-text {
+  font-size: max(12.5px, calc(20 * var(--u)));
+}
+.fork-lane.is-in .is-end > .tale-real {
+  font-size: max(12px, calc(14.6 * var(--u)));
+}
+.tale-who {
+  display: flex;
+  align-self: stretch;
+  gap: 0;
+  white-space: pre;
+  color: var(--end-note);
+  font-weight: 600;
+}
+.tale-who > :first-child {
+  overflow: hidden;
+  min-width: 0;
+  text-overflow: ellipsis;
+}
+.tale-changed {
+  flex: none;
+}
+.tale-code {
+  margin-inline-start: auto;
+  padding-inline-start: 10px;
+  font-weight: 400;
+}
+.tale-note {
+  color: var(--end-note);
+  font-size: max(12px, 0.94em);
+  line-height: 1.32;
+}
+.tale-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(5 * var(--u));
+  max-width: 100%;
+}
+.tale-real {
+  align-self: stretch;
+  padding-top: calc(6 * var(--u));
+  border-top: 1px solid color-mix(in srgb, var(--text) 14%, transparent);
+  color: var(--end-note);
+}
+:is(.tale-real, .tale-chip code, .tale-values code, .tale-line code, .tale-number) {
+  font-family: var(--font-code);
+  font-size: max(12px, calc(13.2 * var(--u)));
+  font-variant-ligatures: none;
+}
+.tale-chip {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: calc(10 * var(--u));
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: calc(4 * var(--u)) calc(11 * var(--u));
+  border-radius: calc(8 * var(--u));
+  background: var(--surface-alt);
+  color: var(--text);
+  font-weight: 500;
+}
+.is-start .tale-chip {
+  font-size: max(12.5px, calc(14.8 * var(--u)));
+}
+.tale-chip code {
+  color: var(--end-note);
+  font-weight: 400;
+}
+.tale-chip.is-gone {
+  color: var(--end-note);
+}
+.tale-chip.is-gone > bdi {
+  text-decoration: line-through;
+  text-decoration-color: var(--glow-ink);
+  text-decoration-thickness: 2px;
+}
+.tale-measure {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  gap: 3px;
+}
+.tale-bar {
+  height: calc(10 * var(--u));
+  border-radius: 4px;
+  background: var(--text-muted);
+}
+.is-good .tale-bar {
+  background: var(--good-ink);
+}
+.tale-measured {
+  color: var(--text-muted);
+}
+.tale-chip code {
+  overflow-wrap: anywhere;
+}
+
+/* The second band, in the ink of the page: the way through the code, what goes in and out, where it is and how it is tested */
+.tale-band {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: calc(4 * var(--u)) calc(44 * var(--u));
+  margin-block: auto;
+  padding-top: calc(12 * var(--u));
+  border-top: 1.5px solid var(--border);
+}
+/* A heading alone stands in a line below the whole ones: in one with them there would be an empty column under it. */
+.tale-band:has([data-fit]:not(.is-in))::after {
+  content: '';
+  flex-basis: 100%;
+  order: 1;
+}
+.band-part:not(:has(> .is-in)) {
+  order: 2;
+}
+.band-part:not(:has(> .is-in)) > h3 {
+  margin-bottom: 0;
+}
+.band-part {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+.band-part:has(> .is-in) {
+  flex: 1 1 0;
+}
+/* The values are as wide as their words, and the two beside them have the rest. */
+.band-part.is-values:has(> .is-in) {
+  flex: 0 1 auto;
+  max-width: 48%;
+}
+.band-part.is-short:has(> .is-in) {
+  flex-grow: 1.35;
+}
+.band-part > h3 {
+  margin-bottom: calc(5 * var(--u));
+}
+.band-part:has(> .is-in):not(:has(> .is-long:not(.is-in))) .band-count {
+  display: none;
+}
+/* Of its two forms the longer one, where that has the room. */
+.is-long.is-in + .is-brief {
+  display: none;
+}
+.band-part h3 > button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.band-count {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+.band-part h3 > button:hover > .band-count {
+  color: var(--text);
+}
+.band-part ul {
+  display: grid;
+  gap: calc(3 * var(--u));
+}
+.band-places button {
+  display: block;
+  width: 100%;
+  padding: calc(3 * var(--u)) 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: start;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.band-places button:hover code {
+  color: var(--text);
+}
+.tale-band code {
+  color: var(--text-muted);
+  font-family: var(--font-code);
+  font-size: max(12px, calc(13.2 * var(--u)));
+  font-variant-ligatures: none;
+}
+.band-where code {
+  color: var(--text);
+}
+.band-where ul + :is(ul, p) {
+  margin-top: calc(9 * var(--u));
+}
+.band-values {
+  /* Its heads stand in the line of the title. */
+  margin-top: calc(-1.36em - 5 * var(--u));
+  border-collapse: collapse;
+}
+.band-values > caption {
+  caption-side: bottom;
+  padding-top: calc(4 * var(--u));
+  color: var(--text-muted);
+  text-align: start;
+}
+.band-values :is(th, td) {
+  padding: calc(4 * var(--u)) calc(20 * var(--u)) calc(4 * var(--u)) 0;
+  font-weight: 400;
+  text-align: start;
+  vertical-align: baseline;
+  overflow-wrap: anywhere;
+}
+.band-values thead th {
+  padding-block: 0 calc(5 * var(--u));
+  color: var(--text-muted);
+}
+.band-values :is(th, td):last-child {
+  padding-inline-end: 0;
+}
+/* The title of the part stands over it. */
+.band-values thead th:first-child::before {
+  content: '';
+  display: block;
+  width: 10.5em;
+}
+.band-values tbody tr + tr > * {
+  border-top: 1px solid var(--border);
+}
+.band-values .is-now {
+  font-weight: 600;
+}
+.band-values .is-same td {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+.band-values .icon {
+  margin-inline-end: 3px;
+  vertical-align: -1px;
+}
+.tale-band .is-good {
+  color: var(--good-ink);
+}
+.tale-band .is-bad {
+  color: var(--bad-ink);
+}
+
+/* At the end: what can go wrong, the most important other case, what stays, and what to know before one changes it */
+.tale-foot {
+  display: flex;
+  gap: calc(44 * var(--u));
+  padding-top: calc(12 * var(--u));
+  border-top: 1.5px solid var(--border);
+}
+.tale-foot > section {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.tale-foot > .is-risk {
+  flex-grow: 1.45;
+}
+.tale h3 {
+  font-size: 1em;
+  font-weight: 650;
+}
+.tale-foot h3 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: calc(4 * var(--u));
+}
+.tale-foot .tale-chip {
+  display: inline-block;
+  padding-block: 0;
+}
+.tale-last {
+  margin-top: calc(12 * var(--u));
+  color: var(--text-muted);
+  font-size: max(12px, 0.94em);
+}
+
+/* The two lanes as words, and below them the code of the box that was opened */
+.tale-rows {
+  display: grid;
+  gap: calc(8 * var(--u));
+  margin-top: calc(14 * var(--u));
+}
+.tale-row {
+  display: grid;
+  grid-template-columns: calc(84 * var(--u)) minmax(0, 1.5fr) minmax(0, 1.3fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: calc(14 * var(--u));
+}
+.tale-row > .fork-side {
+  align-self: center;
+  margin: 0;
+}
+.tale-row-end {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+.tale-on {
+  color: var(--text-muted);
+}
+.tale-row-box {
+  overflow: hidden;
+  min-width: 0;
+  max-width: 100%;
+  padding: calc(5 * var(--u)) calc(10 * var(--u));
+  border: 1.5px solid transparent;
+  border-radius: calc(9 * var(--u));
+  background: none;
+  font: inherit;
+  font-size: max(12.5px, calc(17 * var(--u)));
+  text-align: start;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.tale-row-box .tale-sign {
+  margin-inline-end: 5px;
+  vertical-align: -0.12em;
+  translate: none;
+}
+.tale-row > .tale-row-box {
+  padding: calc(8 * var(--u)) calc(15 * var(--u));
+  border-color: var(--border);
+}
+.tale-row.is-now > .tale-row-box {
+  border-color: var(--glow-ink);
+  border-width: 2.5px;
+}
+.tale-row-box:not(.is-good, .is-bad) {
+  color: var(--text);
+}
+.tale-row-box[aria-pressed='true'] {
+  background: var(--surface-alt);
+}
+.tale-below {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  margin: calc(16 * var(--u)) calc(-1 * var(--edge)) 0;
+  padding: calc(13 * var(--u)) var(--edge) calc(16 * var(--u));
+  border-top: 1.5px solid var(--border);
+  --ground: var(--surface);
+  background: var(--surface);
+}
+.tale-below > header {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.tale-below > header > h3 {
+  flex: 1;
+  min-width: 0;
+  font-size: calc(18 * var(--u));
+}
+.tale-path,
+.tale-count,
+.tale-quiet {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+.tale-count .is-good {
+  color: var(--good-ink);
+}
+:is(.tale-below, .tale-count) .is-bad {
+  color: var(--bad-ink);
+}
+.tale-by {
+  padding: 1px 7px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 400;
+  white-space: nowrap;
+}
+.tale-middle {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr);
+  gap: calc(28 * var(--u));
+  min-height: 90px;
+  margin-top: calc(10 * var(--u));
+}
+/* Path, code, words */
+.tale-middle.has-path {
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.4fr) minmax(0, 0.8fr);
+}
+.tale-trail {
+  min-height: 0;
+  overflow-y: auto;
+}
+/* The path of a case, small in the band and beside the code: number, name and place, before, now */
+.tale-trail > header,
+.trail-heads,
+.trail-step {
+  display: grid;
+  grid-template-columns: 1.4em minmax(0, 1fr) 3.6em 2.6em;
+  align-items: baseline;
+}
+.tale-trail > header {
+  padding-inline: 8px;
+}
+.tale-trail > header > h3 {
+  grid-column: 1 / 3;
+}
+:is(.tale-trail > header, .trail-heads) > span {
+  color: var(--text-muted);
+  text-align: center;
+}
+.trail-heads {
+  /* In the line of the title. */
+  margin-top: calc(-1.36em - 5 * var(--u));
+  margin-bottom: calc(3 * var(--u));
+  padding-inline: 8px;
+  pointer-events: none;
+}
+.trail-heads > :first-child {
+  grid-column: 3;
+}
+.trail-step {
+  box-sizing: border-box;
+  width: 100%;
+  padding: calc(2.5 * var(--u)) 6.5px;
+  border: 1.5px solid transparent;
+  border-radius: calc(8 * var(--u));
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.trail-step:hover {
+  background: var(--surface-alt);
+}
+.trail-number {
+  color: var(--end-note);
+  font-size: max(12px, 0.92em);
+}
+.trail-name {
+  display: flex;
+  align-items: baseline;
+  min-width: 0;
+  white-space: nowrap;
+}
+/* Without room the name of the file gives way first, and before its end; then what the step is. */
+.trail-name code {
+  display: contents;
+}
+:is(.trail-what, .place-head) {
+  overflow: hidden;
+  min-width: 3ch;
+  text-overflow: ellipsis;
+}
+.trail-what {
+  flex: 0 1 auto;
+  margin-inline-end: 0.6ch;
+}
+.place-head {
+  flex: 0 1000 auto;
+}
+.trail-ours {
+  margin-inline-start: 0.8ch;
+}
+.trail-name code {
+  color: var(--end-note);
+  font-family: var(--font-code);
+  font-size: max(12px, calc(13.2 * var(--u)));
+  font-variant-ligatures: none;
+}
+.trail-ours,
+.trail-passed,
+.trail-legend,
+.trail-off {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+.trail-passed {
+  display: block;
+  padding-inline-start: calc(8px + 1.4em);
+  font-size: max(12px, 0.92em);
+  line-height: 1.2;
+}
+.trail-step.is-changed {
+  background: var(--end-new);
+  font-weight: 650;
+}
+.trail-step.is-changed > .trail-number {
+  color: var(--text);
+}
+.band-path .trail-step {
+  padding-block: 0;
+}
+.band-path .trail-passed {
+  margin-block: 0 1px;
+  font-size: 12px;
+  line-height: 1.15;
+}
+.band-path .trail-step.is-changed {
+  border-color: var(--glow-ink);
+}
+.band-path .trail-band {
+  margin-top: calc(8 * var(--u));
+  padding-bottom: 0;
+}
+/* Which one is chosen says a frame in the ink of the page: the accent says which one changed. */
+.trail-step[aria-selected='true'] {
+  border-color: var(--text);
+}
+.trail-step[aria-selected='true']:not(.is-changed) {
+  background: var(--surface-alt);
+}
+.trail-band {
+  margin-top: calc(9 * var(--u));
+  padding-bottom: 2px;
+  border: 1.5px solid var(--border);
+  border-radius: calc(9 * var(--u));
+}
+.trail-library {
+  display: block;
+  width: fit-content;
+  max-width: calc(100% - 24px);
+  overflow: hidden;
+  margin: -0.72em 0 0 10px;
+  padding-inline: 7px;
+  background: var(--ground);
+  color: var(--text-muted);
+  font-size: max(12px, 0.92em);
+  font-weight: 600;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.trail-mark {
+  align-self: center;
+  justify-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.trail-mark > i {
+  width: 0.5em;
+  height: 0.5em;
+  border: 1.5px solid var(--text);
+  border-radius: 50%;
+  background: var(--text);
+}
+.trail-mark.is-skipped > i {
+  border-color: var(--text-muted);
+  background: none;
+}
+.trail-mark.is-absent > i {
+  width: 0.6em;
+  height: 0;
+  border-width: 1.5px 0 0;
+  border-color: var(--text-muted);
+  border-radius: 0;
+}
+.trail-mark.is-stopped {
+  color: var(--bad-ink);
+}
+.trail-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  margin-top: calc(8 * var(--u));
+  padding-inline: 8px;
+}
+.trail-legend .icon {
+  color: var(--bad-ink);
+  vertical-align: -2px;
+}
+.trail-off {
+  margin-top: calc(4 * var(--u));
+  padding-inline: 8px;
+}
+.trail-uses {
+  margin-top: calc(9 * var(--u));
+}
+.trail-uses > summary {
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.trail-uses > summary:hover {
+  color: var(--text);
+}
+.tale-line.is-key {
+  border-color: var(--text-muted);
+  background: var(--surface-alt);
+}
+.tale-line.is-key > :is(.tale-number, .tale-sign-of) {
+  color: var(--end-note);
+}
+.tale-file {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.tale-middle h3 {
+  flex: none;
+  margin-bottom: calc(7 * var(--u));
+}
+.tale-lines {
+  flex: 0 1 auto;
+  min-height: 0;
+  padding-block: 5px;
+  border-radius: calc(9 * var(--u));
+  background: var(--bg);
+  overflow-y: auto;
+}
+.tale-line {
+  display: grid;
+  grid-template-columns: 4ch 1.2ch minmax(0, 1fr);
+  gap: 1ch;
+  border-inline-start: 4px solid transparent;
+  padding-inline-end: 10px;
+  font-family: var(--font-code);
+  font-variant-ligatures: none;
+  font-size: max(12px, calc(13.2 * var(--u)));
+  line-height: 1.6;
+}
+.tale-line.is-added {
+  border-color: var(--good-ink);
+  background: var(--diff-added);
+}
+.tale-line.is-removed {
+  border-color: var(--bad-ink);
+  background: var(--diff-removed);
+}
+.tale-line code {
+  color: var(--text);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.tale-number,
+.tale-sign-of {
+  color: var(--diff-number);
+  text-align: end;
+  user-select: none;
+}
+.tale-gap {
+  padding-inline-start: 4ch;
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.tale-gap button {
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.tale-gap button:hover {
+  color: var(--text);
+}
+.tale-no-code {
+  color: var(--text-muted);
+}
+.tale-does {
+  min-height: 0;
+  padding-top: 1px;
+  overflow-y: auto;
+}
+.tale-does ul {
+  display: grid;
+  gap: calc(10 * var(--u));
+}
+.tale-does li {
+  padding-inline-start: calc(13 * var(--u));
+  border-inline-start: 2.5px solid var(--border);
+}
+.tale-does b {
+  font-weight: 650;
+}
+.tale-three {
+  flex: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: calc(32 * var(--u));
+  margin-top: calc(14 * var(--u));
+  padding-top: calc(11 * var(--u));
+  border-top: 1.5px solid var(--border);
+}
+.tale-three h3 {
+  margin-bottom: 3px;
+}
+.tale-three h3 > .icon {
+  margin-inline-end: 5px;
+  vertical-align: -2px;
+}
+.tale-three p + h3 {
+  margin-top: calc(9 * var(--u));
+}
+.tale-three li + li {
+  margin-top: 2px;
+}
+.tale-three .tale-chip {
+  display: inline-block;
+  padding-block: 0;
+}
+.tale-values .is-now {
+  font-weight: 600;
+}
+.tale-values .icon {
+  margin-inline-end: 2px;
+  vertical-align: -1px;
+}
+.tale-three .board-place {
+  font-size: 12px;
+}
+.tale-none {
+  margin-top: 24px !important;
+  color: var(--text-muted);
+}
+/* Where even what always stands there has no room: smaller letters, and then the end of a long sentence. Its box has all of it, once it is opened, and a
+   screen reader hears it. */
+.is-small {
+  --u: 0.64px;
+}
+.is-cut .fork :is(.tale-text, .tale-chip) {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.is-cut .tale-foot p {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.is-cut .fork .tale-chip {
+  -webkit-line-clamp: 1;
+}
+/* The start keeps its chips. */
+.is-cut .fork-lane .tale-chip {
+  display: none;
+}
+
+/* In a narrow page the boxes stand one below the other, in the order in which one reads them, and it scrolls */
+@container tale (max-width: 719px) {
+  .tale-in {
+    --edge: 16px;
+  }
+  .tale-top {
+    flex-wrap: wrap;
+  }
+  .tale-top h2 {
+    flex-basis: 100%;
+    font-size: 20px;
+  }
+  .tale-state > .tale-views {
+    margin-inline-start: 0;
+  }
+  .fork,
+  .fork.has-1,
+  .fork.has-0 {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .fork-lane {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .fork-side,
+  .fork-lane.is-now > .fork-side,
+  .fork > .is-start,
+  .fork-end.is-1 {
+    margin: 0;
+  }
+  .fork > .is-start {
+    align-self: stretch;
+  }
+  .fork-who,
+  .fork:not(.is-new, .has-no-before) .is-now .fork-who {
+    display: block;
+    position: static;
+    margin-bottom: 3px;
+  }
+  .fork-lines {
+    display: none;
+  }
+  .tale-band,
+  .tale-foot {
+    flex-direction: column;
+    gap: 14px;
+  }
+  .band-part:has(> .is-in) {
+    flex: none;
+    width: 100%;
+  }
+  .tale-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+  .tale-row-box {
+    white-space: normal;
+  }
+  /* The code, then its words, then the path. */
+  .tale-in.is-open {
+    height: auto;
+  }
+  .tale-middle,
+  .tale-middle.has-path,
+  .tale-three {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tale-trail,
+  .tale-does {
+    overflow: visible;
+  }
+  .tale-lines {
+    max-height: 60cqb;
+  }
+}
+
+/* The name of who does it counts more than the way to its code, which the whole box is. */
+@container tale (max-width: 1299px) {
+  .tale-code {
+    display: none;
+  }
+}
+/* A low page, as above a terminal */
+@container tale (max-height: 559px) {
+  .tale-in {
+    padding-block: 9px 8px;
+  }
+  .tale-facts {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px 18px;
+    margin-top: 3px;
+  }
+  .tale-facts > * + * {
+    margin-top: 0;
+  }
+  .fork {
+    padding-top: 0;
+  }
+  .fork .fork-side {
+    margin-bottom: 4px;
+    padding: 1px 10px;
+  }
+  .fork-lane.is-now > .fork-side {
+    margin-top: 8px;
+  }
+  .fork-who {
+    bottom: calc(100% + 4px);
+  }
+  .tale-box {
+    gap: 3px;
+    padding: 7px 12px;
+  }
+  .tale-box .tale-chip {
+    padding-block: 2px;
+  }
+  .tale-foot {
+    padding-top: 6px;
+  }
+}
+
+.tale-says {
+  flex: none;
+}
+.tale-says > * {
+  margin-top: 10px;
+}

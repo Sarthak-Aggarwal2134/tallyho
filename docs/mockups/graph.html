@@ -1,0 +1,113 @@
+<style>
+  .pane { border:1px solid var(--border); border-radius:8px; background:var(--bg-primary); padding:10px; font-size:11px; color:var(--text-primary); min-height:330px; overflow:hidden; }
+  .hdr { display:flex; gap:5px; margin-bottom:6px; }
+  .tab { padding:2px 7px; border:1px solid var(--border); border-radius:4px; font-size:10px; }
+  .tab.on { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .ctl { display:flex; gap:6px; flex-wrap:wrap; font-size:9.5px; color:var(--text-secondary); margin-bottom:8px; }
+  .ctl span { border:1px solid var(--border); border-radius:10px; padding:1px 6px; background:var(--bg-secondary); }
+  .muted { color:var(--text-tertiary); }
+  .n { display:inline-block; border:1px solid var(--border); border-radius:10px; padding:2px 7px; background:var(--bg-secondary); font-size:10px; white-space:nowrap; }
+  .n.chg { border:2px solid var(--accent); font-weight:600; }
+  .n.up { border-color:var(--warning); }
+  .n.hub { border-style:dashed; color:var(--text-secondary); }
+  .legend { font-size:9.5px; color:var(--text-tertiary); margin-top:8px; }
+  .sw { display:inline-block; width:9px; height:9px; border-radius:50%; vertical-align:middle; margin:0 3px 0 8px; }
+  /* layered */
+  .cols { display:flex; gap:6px; align-items:stretch; }
+  .colm { flex:1; display:flex; flex-direction:column; gap:5px; align-items:center; padding:5px 2px; border-radius:6px; background:var(--bg-secondary); }
+  .colm.mid { background:color-mix(in srgb, var(--accent) 10%, transparent); }
+  .colm .h { font-size:9px; text-transform:uppercase; letter-spacing:.05em; color:var(--text-tertiary); text-align:center; }
+  .colm .n { background:var(--bg-primary); }
+  .arrowcol { display:flex; align-items:center; color:var(--text-tertiary); }
+  /* clusters */
+  .cl { border:1px solid var(--border); border-radius:8px; padding:5px; background:var(--bg-secondary); position:absolute; }
+  .cl .h { font-size:9px; text-transform:uppercase; letter-spacing:.05em; color:var(--text-tertiary); margin-bottom:3px; }
+  .cl .n { margin:2px; background:var(--bg-primary); }
+</style>
+
+<h2>Graph: how should "what this change touches" be drawn?</h2>
+<p class="subtitle">All three start from what this ticket changed (<b>backoff()</b> and <b>Client.request</b>) and never draw the whole repo. Your repo's graph has 12,234 nodes. From a typical function, depth 3 already reaches ~300, and a busy one like a logger reaches 400+ at depth 1. So every option shares the same controls: a depth slider, only code links (calls, imports, inherits), a cap of 60 nodes, and busy nodes folded into one bubble you can click open.</p>
+
+<div class="cards">
+
+  <div class="card" data-choice="radial" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div class="pane">
+        <div class="hdr"><span class="tab">Agents</span><span class="tab on">Graph</span><span class="tab">Why/Impact</span></div>
+        <div class="ctl"><span>Depth ● 2</span><span>calls · imports</span><span>max 60</span></div>
+        <svg viewBox="0 0 300 220" width="100%" height="230" style="display:block">
+          <circle cx="150" cy="110" r="45" fill="none" stroke="var(--border)" stroke-dasharray="3 3"/>
+          <circle cx="150" cy="110" r="95" fill="none" stroke="var(--border)" stroke-dasharray="3 3"/>
+          <g stroke="var(--text-tertiary)" stroke-width="1" opacity=".6">
+            <line x1="150" y1="110" x2="150" y2="62"/><line x1="150" y1="110" x2="108" y2="128"/><line x1="150" y1="110" x2="192" y2="130"/>
+            <line x1="150" y1="62" x2="150" y2="16"/><line x1="108" y1="128" x2="58" y2="160"/><line x1="192" y1="130" x2="245" y2="165"/><line x1="150" y1="110" x2="196" y2="80"/>
+          </g>
+          <g font-size="9" text-anchor="middle" fill="var(--text-primary)">
+            <rect x="112" y="100" width="76" height="20" rx="10" fill="var(--bg-secondary)" stroke="var(--accent)" stroke-width="2"/><text x="150" y="114" font-weight="600">backoff()</text>
+            <rect x="112" y="52" width="76" height="18" rx="9" fill="var(--bg-secondary)" stroke="var(--warning)"/><text x="150" y="65">Client.request</text>
+            <rect x="66" y="120" width="70" height="18" rx="9" fill="var(--bg-secondary)" stroke="var(--warning)"/><text x="101" y="133">create_order</text>
+            <rect x="160" y="122" width="64" height="18" rx="9" fill="var(--bg-secondary)" stroke="var(--warning)"/><text x="192" y="135">charge</text>
+            <rect x="170" y="72" width="54" height="18" rx="9" fill="var(--bg-secondary)" stroke="var(--border)"/><text x="197" y="85">config</text>
+            <rect x="112" y="6" width="76" height="18" rx="9" fill="var(--bg-secondary)" stroke="var(--warning)"/><text x="150" y="19">sync_all</text>
+            <rect x="20" y="152" width="76" height="18" rx="9" fill="var(--bg-secondary)" stroke="var(--warning)"/><text x="58" y="165">routes/orders</text>
+            <rect x="205" y="157" width="80" height="18" rx="9" fill="var(--bg-secondary)" stroke="var(--border)" stroke-dasharray="3 2"/><text x="245" y="170">logger +212</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>A · Rings</h3>
+      <p>The change sits in the middle, with each ring one step further out. Good for "how far does this spread?", but you can't easily tell what calls it from what it uses.</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="layered" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div class="pane">
+        <div class="hdr"><span class="tab">Agents</span><span class="tab on">Graph</span><span class="tab">Why/Impact</span></div>
+        <div class="ctl"><span>Depth ● 2</span><span>calls · imports</span><span>max 60</span></div>
+        <div class="cols">
+          <div class="colm"><div class="h">2 steps up<br>(indirect impact)</div><span class="n up">routes/orders</span><span class="n up">jobs/nightly</span><span class="n hub">+9 more</span></div>
+          <div class="arrowcol">→</div>
+          <div class="colm"><div class="h">calls it<br>(direct impact)</div><span class="n up">create_order</span><span class="n up">charge</span><span class="n up">sync_all</span></div>
+          <div class="arrowcol">→</div>
+          <div class="colm mid"><div class="h">changed</div><span class="n chg">Client.request</span><span class="n chg">backoff()</span></div>
+          <div class="arrowcol">→</div>
+          <div class="colm"><div class="h">it uses</div><span class="n">config.RETRY_MAX</span><span class="n">time.sleep</span><span class="n hub">logger +212</span></div>
+        </div>
+        <div class="legend">Left of the change = what could break. Right = what the change relies on.</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>B · Left to right</h3>
+      <p>Columns by direction: what calls the change on the left (what could break), what it uses on the right. Easiest way to answer "what's the impact?", but it looks less like a map.</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="clusters" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div class="pane">
+        <div class="hdr"><span class="tab">Agents</span><span class="tab on">Graph</span><span class="tab">Why/Impact</span></div>
+        <div class="ctl"><span>Depth ● 2</span><span>calls · imports</span><span>max 60</span></div>
+        <div style="position:relative; height:240px">
+          <svg viewBox="0 0 300 240" width="100%" height="240" style="position:absolute; inset:0" preserveAspectRatio="none">
+            <g stroke="var(--text-tertiary)" stroke-width="1.2" opacity=".6" fill="none">
+              <path d="M95 60 C130 70, 140 110, 160 120"/><path d="M95 150 C130 140, 140 130, 160 125"/><path d="M240 160 C230 150, 220 140, 215 132"/><path d="M75 205 C90 190, 90 170, 85 160"/>
+            </g>
+          </svg>
+          <div class="cl" style="left:0; top:10px; width:42%"><div class="h">api/</div><span class="n up">create_order</span><span class="n up">charge</span></div>
+          <div class="cl" style="left:52%; top:85px; width:44%; border-color:var(--accent)"><div class="h">client/ (changed)</div><span class="n chg">Client.request</span><span class="n chg">backoff()</span></div>
+          <div class="cl" style="left:0; top:120px; width:42%"><div class="h">workers/</div><span class="n up">sync_all</span></div>
+          <div class="cl" style="left:62%; top:170px; width:34%"><div class="h">shared/</div><span class="n">config</span><span class="n hub">logger +212</span></div>
+          <div class="cl" style="left:0; top:195px; width:42%"><div class="h">routes/</div><span class="n up">orders</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>C · Grouped by folder</h3>
+      <p>Functions sit inside boxes for their folder or module, so you see which parts of the system the change reaches. Closest to an architecture view, but busier.</p>
+    </div>
+  </div>
+
+</div>
+<p class="legend"><span class="sw" style="border:2px solid var(--accent)"></span>changed <span class="sw" style="border:1px solid var(--warning)"></span>depends on the change <span class="sw" style="border:1px dashed var(--text-tertiary)"></span>busy node, folded</p>

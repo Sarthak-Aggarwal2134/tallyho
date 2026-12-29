@@ -1,0 +1,77 @@
+/* "Create a Jira ticket first" (tickets/JiraFirst.tsx): the form of "New ticket" for Jira, inside the Start dialog or alone. */
+.dialog:has(.jira-first) {
+  max-width: 560px;
+  scroll-padding-bottom: 110px;
+}
+/* It takes the place of the one on the page, or of the one before "Start", and is the same dialog to whoever looks at it. */
+.dialog:has(.jira-first.is-carried) {
+  animation: none;
+}
+.jira-first .dialog-actions {
+  position: sticky;
+  bottom: -24px;
+  flex-wrap: wrap;
+  margin: 0 -24px -24px;
+  padding: 12px 24px 24px;
+  background: var(--bg-raised);
+}
+.jira-first-part,
+.jira-first-part > .jira-new {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.jira-first-part p,
+.jira-first .note {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+/* Close to the field that it is about. */
+.jira-first-hint {
+  align-self: flex-start;
+  margin-top: -8px !important;
+}
+/* In some themes the accent is the colour of the text. */
+.jira-first .why-link {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.jira-first .btn[aria-disabled='true'] {
+  opacity: 0.55;
+  cursor: default;
+}
+.jira-first .dialog-actions > .inline-error {
+  flex: 1 0 100%;
+}
+.jira-first kbd {
+  margin-left: 4px;
+  font-size: 11px;
+}
+.create-jira {
+  gap: 1px;
+}
+/* Below the tick while it is out: how branches begin here, and the keys that the thread names (ThreadKeys.tsx). */
+.jira-first .jira-first-about {
+  margin: -4px 0 0;
+}
+.thread-keys {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.thread-key {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  column-gap: 12px;
+}
+.thread-key p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.thread-key p:last-child {
+  grid-column: 1 / -1;
+}
+.thread-key .btn[aria-pressed='true'] {
+  border-color: var(--accent);
+}

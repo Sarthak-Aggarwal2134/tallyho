@@ -1,0 +1,169 @@
+/*
+ * The onboarding tour (spec §5.12): one fixed layer over the window, holding the scrim (one neutral dark in every
+ * theme, cut out round the step's element by an inline clip-path), an accent ring per element, and the card. Every
+ * colour is a variable. It moves only when motion is allowed: from step to step the ring and the card glide by
+ * transform, and one scrim fades into the next. A cut-out never moves.
+ */
+.tour {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+}
+
+.tour-scrim {
+  position: fixed;
+  inset: 0;
+  background: var(--scrim);
+  pointer-events: none;
+}
+/* Once it has faded, until Tour.tsx takes it away. */
+.tour-scrim.is-leaving {
+  opacity: 0;
+}
+
+/* The ring and the card stand in the corner; Tour.tsx puts them in place with an inline transform. */
+.tour-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  border-radius: 10px;
+  box-shadow: 0 0 0 2px var(--accent), 0 0 18px 2px var(--accent-glow);
+  pointer-events: none;
+}
+
+.tour-card {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: min(320px, calc(100vw - 32px));
+  box-sizing: border-box;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-raised);
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+
+.tour-picture {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  margin-bottom: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+/* The tour's own: large enough to read. In a low window the card is narrower, so that all of the picture and the buttons are there. */
+.tour-card.is-wide {
+  width: clamp(288px, min(594px, calc(100vw - 32px), calc((100vh - 258px) * 1.6)), 594px);
+}
+.tour-picture.is-large {
+  aspect-ratio: 8 / 5;
+  box-sizing: border-box;
+}
+.is-wide .tour-body {
+  font-size: 13.5px;
+}
+.is-wide .tour-title {
+  font-size: 16px;
+}
+
+/* On the first page: whose tour it is. */
+.tour-text > .app-name {
+  display: flex;
+  margin-bottom: 10px;
+}
+
+.tour-count {
+  margin: 0 0 6px;
+  font-family: var(--font-code);
+  font-variant-ligatures: none;
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.tour-title {
+  margin: 0 0 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.tour-keys {
+  margin: 0 0 6px;
+}
+
+.tour-body {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+/* How to get to a place that is not on screen. */
+.tour-away {
+  margin: 8px 0 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.tour-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.tour-spacer {
+  flex: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tour {
+    animation: tour-in 160ms ease-out;
+  }
+  /* Layers of their own for as long as the tour shows, so that nothing is painted again when one starts or stops moving. */
+  .tour-scrim {
+    will-change: opacity;
+  }
+  .tour-ring,
+  .tour-card {
+    will-change: transform;
+  }
+  .tour.is-gliding .tour-ring,
+  .tour.is-gliding .tour-card {
+    transition: transform var(--spring-soft-ms) var(--spring-soft);
+  }
+  .tour-scrim.is-entering {
+    animation: tour-in 180ms linear;
+  }
+  .tour-scrim.is-leaving {
+    animation: scrim-out 180ms linear;
+  }
+}
+@keyframes tour-in {
+  from {
+    opacity: 0;
+  }
+}
+/* Two scrims at half strength dim less than one at full strength, and the whole page would flash on every step. The old
+   one goes just slowly enough to make up for it, worked out for the 45 % of --scrim. */
+@keyframes scrim-out {
+  from {
+    opacity: 1;
+  }
+  25% {
+    opacity: 0.845;
+  }
+  50% {
+    opacity: 0.645;
+  }
+  75% {
+    opacity: 0.377;
+  }
+  to {
+    opacity: 0;
+  }
+}

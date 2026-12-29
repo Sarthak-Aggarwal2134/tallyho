@@ -1,0 +1,171 @@
+/*
+ * The search in all of Slack or Jira (search/OutsidePanel.tsx): its lines at the end of the list, the panel in the list's place, and
+ * the button in the field while the panel is away. The list itself is in shell.css.
+ */
+.search-result.is-outside.is-first {
+  margin-top: 5px;
+  position: relative;
+}
+.search-result.is-outside.is-first:not(:first-child)::before {
+  content: '';
+  position: absolute;
+  inset: -3px 4px auto;
+  height: 1px;
+  background: var(--border);
+}
+/* The pointer does not make it what Enter opens, as it does with a hit: so a line, and not the fill. */
+.search-result.is-outside:not([aria-disabled='true']):hover {
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.search-result[aria-disabled='true'] {
+  color: var(--text-muted);
+  cursor: default;
+}
+.search-result.is-active[aria-disabled='true'] {
+  color: var(--text);
+}
+.search-result.is-outside > .search-why {
+  display: block;
+}
+
+.search-outside {
+  flex: none;
+  max-width: 50%;
+  padding: 1px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: var(--text);
+  font: inherit;
+  font-size: 11.5px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* The field shows its ring for its own keyboard alone, and not for that of the panel or the button in it. */
+.search:focus-within:not(:has(> .search-input:focus)) {
+  background: color-mix(in srgb, var(--text) 6%, color-mix(in srgb, var(--bg-raised) 50%, transparent));
+  box-shadow: none;
+}
+.outside-panel {
+  color: var(--text);
+}
+.outside-panel:focus-visible {
+  outline-offset: -2px;
+}
+.outside-top {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 8px 8px 12px;
+  border-bottom: 1px solid var(--border);
+}
+.outside-top > h2 {
+  min-width: 0;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.outside-top > h2 > span {
+  font-weight: 400;
+  color: var(--text-muted);
+}
+.outside-site {
+  flex: none;
+  margin-left: auto;
+  color: var(--text-muted);
+}
+.outside-top > .btn {
+  flex: none;
+}
+.outside-body {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  user-select: text;
+}
+.outside-note {
+  margin: 0;
+  padding: 12px;
+  color: var(--text-muted);
+}
+.outside-note .t-chip-time {
+  font-variant-numeric: tabular-nums;
+}
+.outside-failed {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 12px;
+}
+.outside-failed > p {
+  margin: 0;
+}
+.outside-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.outside-hit {
+  padding: 10px 12px;
+}
+.outside-hit + .outside-hit {
+  border-top: 1px solid var(--border);
+}
+.outside-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 8px;
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+.outside-who {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+.outside-text {
+  margin: 3px 0 0;
+  max-width: 66ch;
+  font-size: 13px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.outside-text.is-empty {
+  color: var(--text-muted);
+}
+.outside-more {
+  all: unset;
+  font-size: 12px;
+  color: var(--text-muted);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.outside-more:hover {
+  color: var(--text);
+}
+.outside-more:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+.outside-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin-top: 8px;
+}
+.outside-none {
+  margin-right: 4px;
+  color: var(--text-muted);
+}

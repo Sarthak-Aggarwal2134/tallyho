@@ -1,0 +1,10 @@
+node_modules/
+out/
+dist/
+.superpowers/
+*.log
+.DS_Store
+coverage/
+
+# What a tool that built code graphs has left behind here
+graphify-out/

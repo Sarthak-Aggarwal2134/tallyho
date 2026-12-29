@@ -1,0 +1,48 @@
+/*
+ * Keyboard focus (spec §5.0 "States"), never shown for a mouse click (:focus-visible).
+ * Rows, rail items, tiles and buttons get "target corners": four 10 px accent L-brackets that the focused element
+ * draws itself, as its own ::after, so they move with it whatever the layout does. shell/useFocusCorners.ts marks the
+ * element on keyboard focus, and the browser's :focus-visible must agree. Every other element keeps a 2 px accent
+ * outline; the outline goes only on the element that draws the corners.
+ */
+:focus-visible {
+  outline-width: 2px;
+  outline-style: solid;
+  outline-color: var(--accent);
+  outline-offset: 2px;
+}
+
+[data-focus-corners]:focus-visible {
+  position: relative;
+  outline: none;
+}
+[data-focus-corners]:focus-visible::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--accent), var(--accent)), linear-gradient(var(--accent), var(--accent)),
+    linear-gradient(var(--accent), var(--accent)), linear-gradient(var(--accent), var(--accent)),
+    linear-gradient(var(--accent), var(--accent)), linear-gradient(var(--accent), var(--accent)),
+    linear-gradient(var(--accent), var(--accent)), linear-gradient(var(--accent), var(--accent));
+  background-position:
+    left top, left top, right top, right top,
+    left bottom, left bottom, right bottom, right bottom;
+  background-size:
+    10px 1.5px, 1.5px 10px, 10px 1.5px, 1.5px 10px,
+    10px 1.5px, 1.5px 10px, 10px 1.5px, 1.5px 10px;
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 0 3px var(--accent-glow));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-focus-corners]:focus-visible::after {
+    animation: focus-corners-in 120ms ease-out;
+  }
+}
+@keyframes focus-corners-in {
+  from {
+    opacity: 0;
+  }
+}

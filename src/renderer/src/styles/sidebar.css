@@ -1,0 +1,110 @@
+/*
+ * The sidebar as a whole, the rail and the list (shell/Sidebar.tsx): beside the page, or hidden and then over it for a moment. Hidden it
+ * takes no room, and what it does over the page changes the size of nothing behind it. Also its button in the title bar.
+ */
+.side {
+  flex: none;
+  display: flex;
+  min-height: 0;
+}
+.body {
+  position: relative;
+}
+/* As on the right: the backdrop shows around the panel. */
+.has-no-sidebar .panel {
+  margin-left: 8px;
+}
+
+/* Over the page and what lies in it (at most 8), under dialogs (10). At rest without a transform, or the card of a row, which is fixed
+   to the window, would be fixed to this. */
+.side.is-over,
+.side.is-away {
+  position: absolute;
+  inset: 0 auto 4px 0;
+  z-index: 9;
+  background: var(--backdrop);
+  border-radius: 0 12px 12px 0;
+  box-shadow: 0 0 0 1px var(--border), var(--shadow);
+}
+/* Its shadow too is out of the window. */
+.side.is-away {
+  transform: translateX(calc(-100% - 60px));
+  --endless: paused;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .side.is-over {
+    transition: transform 180ms ease-out;
+  }
+  .side.is-away {
+    transition: transform 140ms ease-in;
+  }
+  /* The guide measures the place that it points at. */
+  .side.is-pointed-at {
+    transition: none;
+  }
+}
+/* In the margin beside the panel, so it takes no click from anything. */
+.side-edge {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 8px;
+}
+
+.titlebar-start {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+/* Beside the traffic lights, which end at 72 px: with the bar's own 12 px the button begins at 80. */
+.has-traffic-lights > .titlebar-start {
+  padding-left: 68px;
+}
+.sidebar-toggle {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 28px;
+  height: 26px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 11.5px;
+  cursor: pointer;
+}
+.sidebar-toggle:hover {
+  color: var(--text);
+  background: color-mix(in srgb, var(--text) 6%, color-mix(in srgb, var(--bg-raised) 50%, transparent));
+}
+.sidebar-toggle:active {
+  background: var(--bg-raised);
+}
+/* As on Settings in the rail: at the corner of the icon. */
+.sidebar-icon {
+  position: relative;
+  display: inline-flex;
+}
+.sidebar-icon .unsaved-dot {
+  top: -3px;
+  right: -4px;
+}
+.sidebar-needs {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--text);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.sidebar-news {
+  display: inline-flex;
+}
+
+@media (max-width: 899px) {
+  .side {
+    display: contents;
+  }
+}

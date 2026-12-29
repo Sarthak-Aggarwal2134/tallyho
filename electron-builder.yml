@@ -1,0 +1,37 @@
+# The app to download (docs/development.md, "The app to download"). Not signed with an account of Apple's: "-" is a signature without a name,
+# and without any an Apple Silicon Mac calls a downloaded app damaged and offers no way to open it.
+appId: io.github.sarthak-aggarwal2134.tallyho
+productName: Tallyho
+copyright: Copyright (c) 2026 the authors of Tallyho
+directories:
+  output: dist
+files:
+  - out/**
+  - package.json
+  # What only the window uses is in its bundle already.
+  - '!node_modules/{@xterm,@xyflow,elkjs,lucide-react,react-diff-view,refractor,zustand}/**'
+  - '!node_modules/node-pty/{deps,src,scripts,third_party,binding.gyp}'
+  - '!node_modules/node-pty/prebuilds/win32-*/**'
+  - '!**/*.{map,md,ts,mts,cts}'
+extraResources:
+  - LICENSE
+  - THIRD_PARTY_NOTICES.md
+# Its prebuilt files are for every Electron, so nothing is compiled. They have to be real files: a program is started from there.
+npmRebuild: false
+asarUnpack:
+  - node_modules/node-pty/**
+electronLanguages: [en]
+publish: null
+mac:
+  category: public.app-category.developer-tools
+  icon: resources/icon.png
+  identity: '-'
+  hardenedRuntime: false
+  gatekeeperAssess: false
+  target: dmg
+dmg:
+  title: Tallyho
+  artifactName: Tallyho-${version}-${arch}.dmg
+  contents:
+    - { x: 150, y: 190, type: file }
+    - { x: 390, y: 190, type: link, path: /Applications }

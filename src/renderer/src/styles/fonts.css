@@ -1,0 +1,76 @@
+/* The fonts that ship with the app (THIRD_PARTY_NOTICES.md), and the two variables that every place takes its font from. Settings changes
+   them on :root (theme/fonts.ts). A file is only read when something is drawn in it, and until then the text is not drawn in another
+   font first: it comes from the disk beside the page. */
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('../assets/fonts/JetBrainsMono.ttf') format('truetype');
+  font-weight: 100 800;
+  font-display: block;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('../assets/fonts/JetBrainsMono-Italic.ttf') format('truetype');
+  font-weight: 100 800;
+  font-style: italic;
+  font-display: block;
+}
+@font-face {
+  font-family: 'Geist Mono';
+  src: url('../assets/fonts/GeistMono.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: block;
+}
+@font-face {
+  font-family: 'Geist Mono';
+  src: url('../assets/fonts/GeistMono-Italic.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: block;
+}
+/* Fira Code has no italics of its own: the browser slants it. */
+@font-face {
+  font-family: 'Fira Code';
+  src: url('../assets/fonts/FiraCode.woff2') format('woff2');
+  font-weight: 300 700;
+  font-display: block;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('../assets/fonts/InterVariable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: block;
+}
+@font-face {
+  font-family: 'Geist';
+  src: url('../assets/fonts/Geist.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: block;
+}
+
+/* Until the settings are read: the defaults (tests/fonts.test.ts). */
+:root {
+  --font-code: 'JetBrains Mono', Menlo, Consolas, monospace;
+  --font-text: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* The space between the letters of a ticket's title, on top of its own. */
+  --font-text-title: 0em;
+}
+
+/* A browser has fonts of its own for these. Ligatures are off wherever the code font is, so that each character is seen as it was
+   typed. `font` turns them on again, so the line stands after each of them. */
+code,
+kbd,
+pre,
+samp {
+  font-family: var(--font-code);
+  font-variant-ligatures: none;
+}
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+/* xterm sets the font on its rows itself. */
+.term-host {
+  font-variant-ligatures: none;
+}

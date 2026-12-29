@@ -1,0 +1,489 @@
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+<symbol id="i-ticket" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4z"/><path d="M14 5v2M14 11v2M14 17v2"/></symbol>
+<symbol id="i-branch" viewBox="0 0 24 24"><path d="M6 3v12"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></symbol>
+<symbol id="i-radar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="m12 12 6-6"/></symbol>
+<symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h9M19 6h1M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="16" cy="6" r="2.2"/><circle cx="9" cy="12" r="2.2"/><circle cx="17" cy="18" r="2.2"/></symbol>
+<symbol id="i-flow" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="6" rx="1.5"/><rect x="14" y="15" width="7" height="6" rx="1.5"/><path d="M6.5 9v3a3 3 0 0 0 3 3H14"/></symbol>
+<symbol id="i-graph" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="m8.3 10.9 7.4-3.7M8.3 13.1l7.4 3.7"/></symbol>
+<symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></symbol>
+<symbol id="i-bot" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 13v1.5M15 13v1.5"/></symbol>
+<symbol id="i-term" viewBox="0 0 24 24"><path d="m5 8 4 4-4 4M12 17h7"/></symbol>
+<symbol id="i-pencil" viewBox="0 0 24 24"><path d="M16 3.5a2.1 2.1 0 0 1 3 3L8 17.5 4 19l1.5-4z"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-hash" viewBox="0 0 24 24"><path d="M5 9h14M5 15h14M10 4 8 20M16 4l-2 16"/></symbol>
+<symbol id="i-jira" viewBox="0 0 24 24"><path d="M12 3 21 12 12 21 3 12z"/><path d="M12 8.5 15.5 12 12 15.5 8.5 12z"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 1 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></symbol>
+<symbol id="i-inbox" viewBox="0 0 24 24"><path d="M3 13h5l1.5 2.5h5L16 13h5"/><path d="M5.5 5h13L21 13v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5z"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v5M12 16v5M3 12h5M16 12h5M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></symbol>
+</defs></svg>
+
+<style>
+.vd .card-image{aspect-ratio:auto;display:block;padding:14px;background:var(--bg-tertiary);overflow-x:auto}
+.vd .cards{grid-template-columns:1fr;gap:28px}
+.vd-win{min-width:1040px;height:620px;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;font:12.5px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;text-align:left;box-shadow:0 1px 2px rgba(0,0,0,.1),0 12px 40px rgba(0,0,0,.18)}
+.vd-win *{box-sizing:border-box}
+.vd-win h1{margin:0}
+.mono{font-family:ui-monospace,"SF Mono","JetBrains Mono",Menlo,monospace}
+.tl{display:flex;gap:7px;flex:none}.tl i{width:11px;height:11px;border-radius:50%;display:block}
+.tl i:nth-child(1){background:#ff5f57}.tl i:nth-child(2){background:#febc2e}.tl i:nth-child(3){background:#28c840}
+svg.ic{width:14px;height:14px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.dot{width:7px;height:7px;border-radius:50%;display:inline-block;flex:none}
+.pulse{animation:vdp 1.8s ease-out infinite}
+@keyframes vdp{0%{box-shadow:0 0 0 0 var(--pc)}100%{box-shadow:0 0 0 6px transparent}}
+.caret{display:inline-block;width:7px;height:13px;vertical-align:-2px;animation:vdb 1s steps(1) infinite}
+@keyframes vdb{50%{opacity:0}}
+.edge-run{stroke-dasharray:4 4;animation:vdd 1s linear infinite}
+@keyframes vdd{to{stroke-dashoffset:-8}}
+.vd-edges{width:64px;height:192px;flex:none;overflow:visible}
+.vd-edges path{fill:none;stroke-width:1.5}
+.vd-col{display:flex;flex-direction:column;gap:12px}
+.vd-flow{flex:1;display:flex;align-items:center;justify-content:center}
+
+/* ---------- A · Studio (Amp × VS Code) ---------- */
+.a{background:#0a0a0b;color:#ececef;--bd:#1e1e23;--bd2:#2b2b32;--mu:#8d8d97;--fa:#5f5f6a;--mint:#9be2b0;--amber:#f0c36a;--violet:#b3a6ff;--pc:rgba(155,226,176,.55)}
+.a-top{height:38px;display:flex;align-items:center;gap:12px;padding:0 12px;border-bottom:1px solid var(--bd);background:#0e0e10}
+.a-search{flex:1;max-width:420px;margin:0 auto;height:24px;border:1px solid var(--bd2);border-radius:6px;display:flex;align-items:center;gap:8px;padding:0 8px;color:var(--fa);font-size:12px;background:#121215}
+.a-search span{flex:1}
+.a kbd{font:10.5px ui-monospace,"SF Mono",Menlo,monospace;color:var(--mu);border:1px solid var(--bd2);border-radius:4px;padding:0 4px;background:none}
+.a-chip{font-size:11px;color:var(--mu);border:1px solid var(--bd2);border-radius:5px;padding:2px 7px}
+.a-body{flex:1;display:flex;min-height:0}
+.a-act{width:44px;border-right:1px solid var(--bd);display:flex;flex-direction:column;align-items:center;padding:8px 0;gap:4px;background:#0e0e10}
+.a-act b{width:32px;height:32px;display:grid;place-items:center;border-radius:7px;color:var(--fa);position:relative}
+.a-act b.on{color:#ececef;background:#18181c}
+.a-act b.on:before{content:"";position:absolute;left:-6px;top:8px;bottom:8px;width:2px;border-radius:2px;background:var(--mint)}
+.a-act b.dn{margin-top:auto}
+.a-act .ic{width:17px;height:17px}
+.a-side{width:236px;border-right:1px solid var(--bd);background:#0e0e10;padding:10px 8px;overflow:hidden}
+.a-side-h{display:flex;align-items:center;justify-content:space-between;padding:2px 6px 8px;font-weight:600;font-size:12.5px}
+.a-new{display:flex;align-items:center;gap:4px;font-size:11px;color:#0a0a0b;background:var(--mint);border-radius:5px;padding:2px 8px 2px 6px;font-weight:600}
+.a-new .ic{width:12px;height:12px;stroke-width:2.4}
+.a-filters{display:flex;gap:4px;padding:0 4px 4px}
+.a-filters span{font-size:11px;color:var(--mu);padding:2px 8px;border-radius:999px;border:1px solid var(--bd)}
+.a-filters span.on{color:#ececef;border-color:var(--bd2);background:#18181c}
+.a-grp{font:600 10px/1 ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--fa);padding:12px 8px 6px;display:flex;gap:6px}
+.a-grp em{font-style:normal;color:var(--mu)}
+.a-row{display:flex;gap:9px;align-items:flex-start;padding:7px 8px;border-radius:7px;margin-bottom:1px}
+.a-row.sel{background:#17171b;box-shadow:inset 0 0 0 1px var(--bd2)}
+.a-row .dot{margin-top:5px}
+.a-row>div{flex:1;min-width:0}
+.a-r1{display:flex;align-items:center;gap:6px;color:var(--mu);font-size:11px}
+.a-r1 .ic{width:12px;height:12px}
+.a-r1 .t{margin-left:auto;color:var(--fa)}
+.a-r2{color:#dcdce0;font-size:12.5px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.a .dot.mint{background:var(--mint)}.a .dot.amber{background:var(--amber)}.a .dot.violet{background:var(--violet)}
+.a-main{flex:1;display:flex;flex-direction:column;min-width:0}
+.a-head{padding:12px 18px 10px}
+.a-crumb{font-size:11px;color:var(--fa);display:flex;align-items:center;gap:6px}
+.a-crumb>i{color:var(--bd2);font-style:normal}
+.a-br{display:inline-flex;align-items:center;gap:4px;color:var(--mu);border:1px solid var(--bd2);border-radius:5px;padding:1px 6px;margin-left:6px}
+.a-br .ic{width:11px;height:11px}
+.a-titlerow{display:flex;align-items:center;gap:12px;margin-top:6px}
+.a-titlerow h1{font-size:17px;font-weight:600;letter-spacing:-.01em;color:#f3f3f5}
+.a-st{margin-left:auto;display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--mint);border:1px solid rgba(155,226,176,.25);background:rgba(155,226,176,.07);border-radius:999px;padding:3px 10px}
+.a-tabs{display:flex;gap:2px;padding:0 14px;border-bottom:1px solid var(--bd)}
+.a-tabs span{display:flex;align-items:center;gap:6px;padding:8px 10px;color:var(--mu);font-size:12px;border-bottom:1.5px solid transparent;margin-bottom:-1px}
+.a-tabs span.on{color:#f3f3f5;border-color:var(--mint)}
+.a-tabs em{font-style:normal;font-size:10.5px;color:var(--mu);background:#1a1a1f;border-radius:4px;padding:0 5px}
+.a-tabs .r{margin-left:auto;font-size:10.5px;color:var(--fa);border:0}
+.a-canvas{flex:1;position:relative;display:flex;gap:16px;padding:16px 18px;background-image:radial-gradient(#1d1d22 1px,transparent 1px);background-size:16px 16px;min-height:0;align-items:center}
+.a-node{background:#111114;border:1px solid var(--bd2);border-radius:8px;padding:8px 11px;width:196px;height:56px}
+.a-node.mn{width:156px;border-color:#3a3a42}
+.a-n1{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:#ececef}
+.a-n2{font-size:11.5px;color:var(--mu);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.a-tag{font:500 10px ui-monospace,"SF Mono",Menlo,monospace;color:var(--mu);border:1px solid var(--bd2);border-radius:4px;padding:0 5px}
+.a-n1 .ok,.a-n1 .live,.a-n1 .q{margin-left:auto;font-weight:400;font-size:11px;display:flex;align-items:center;gap:5px}
+.a-n1 .ok{color:var(--fa)}.a-n1 .live{color:var(--mint)}.a-n1 .q{color:var(--fa)}
+.a-node.sel{border-color:var(--mint);box-shadow:0 0 0 3px rgba(155,226,176,.08)}
+.a-detail{width:200px;background:#0e0e10;border:1px solid var(--bd);border-radius:9px;padding:12px}
+.a-d-h{font-weight:600;font-size:12.5px;color:#f3f3f5}
+.a-dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:10px 0 12px;font-size:11.5px}
+.a-dl dt{color:var(--fa)}.a-dl dd{margin:0;color:#d8d8dc}
+.a-d-l{font:600 10px ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--fa);margin-bottom:6px}
+.a-ar{display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--mu);padding:3px 0;white-space:nowrap}
+.a-ar .ic{width:12px;height:12px}
+.a-ar .mono{color:#cfcfd4;font-size:10.5px;overflow:hidden;text-overflow:ellipsis}
+.a-zoom{position:absolute;left:18px;bottom:12px;display:flex;border:1px solid var(--bd2);border-radius:6px;overflow:hidden;background:#0e0e10}
+.a-zoom span{width:24px;height:22px;display:grid;place-items:center;color:var(--mu);font-size:12px;border-right:1px solid var(--bd)}
+.a-zoom span:last-child{border:0}
+.a-term{height:196px;border-top:1px solid var(--bd);background:#0c0c0e;display:flex;flex-direction:column}
+.a-term-h{height:30px;flex:none;display:flex;align-items:center;gap:12px;padding:0 14px;border-bottom:1px solid var(--bd);font-size:11.5px;color:var(--mu)}
+.a-term-h .on{color:#ececef;display:flex;gap:6px;align-items:center}
+.a-live{display:flex;align-items:center;gap:5px;color:var(--mint);font-size:10.5px}
+.a-term-h .r{margin-left:auto;font-size:10.5px;color:var(--fa)}
+.a-term-b{padding:8px 16px;font-size:11.5px;line-height:1.6;color:#d6d6db;overflow:hidden}
+.a-term-b .w{color:#ececef}.a-term-b .g{color:var(--mint)}.a-term-b .sub{color:var(--mu);padding-left:14px}
+.a-term-b .spin{color:#e7a76b}.a-term-b .spin span{color:var(--fa)}
+.a-prompt{margin-top:6px;border:1px solid var(--bd2);border-radius:6px;padding:3px 8px;color:var(--mu)}
+.a .caret{background:#ececef}
+.a-sb{height:24px;flex:none;display:flex;align-items:center;gap:16px;padding:0 12px;border-top:1px solid var(--bd);background:#0e0e10;font-size:10.5px;color:var(--mu)}
+.a-sb span{display:flex;align-items:center;gap:6px}.a-sb .r{margin-left:auto}
+.a-sb .ic{width:11px;height:11px}
+
+/* ---------- B · Workspace (Slack) ---------- */
+.b{background:#3f1b4e;color:#1d1c1d;--pl:#3f1b4e;--pl2:#4f2862;--sel:#1164a3;--mu2:rgba(246,238,249,.74);--pc:rgba(17,100,163,.5)}
+.b-top{height:40px;flex:none;display:flex;align-items:center;gap:12px;padding:0 12px}
+.b-search{flex:1;max-width:460px;margin:0 auto;height:26px;border-radius:7px;background:rgba(255,255,255,.16);color:rgba(255,255,255,.85);display:flex;align-items:center;gap:8px;padding:0 10px;font-size:12px}
+.b-me{width:26px;height:26px;border-radius:7px;background:#e8912d;color:#fff;display:grid;place-items:center;font-weight:700;font-size:12px}
+.b-body{flex:1;display:flex;min-height:0;padding:0 6px 6px 0}
+.b-rail{width:66px;flex:none;display:flex;flex-direction:column;align-items:center;gap:12px;padding-top:4px}
+.b-ws{width:36px;height:36px;border-radius:9px;background:#fff;color:var(--pl);font-weight:800;display:grid;place-items:center;font-size:13px;margin-bottom:4px}
+.b-rl{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:var(--mu2);position:relative}
+.b-rl b{width:34px;height:34px;border-radius:9px;display:grid;place-items:center}
+.b-rl.on b{background:rgba(255,255,255,.2)}.b-rl.on{color:#fff}
+.b-rl .ic{width:18px;height:18px;color:#fff}
+.b-rl em{position:absolute;top:-4px;right:-2px;font-style:normal;background:#e01e5a;color:#fff;font-size:9.5px;font-weight:700;border-radius:8px;padding:0 5px;border:2px solid var(--pl)}
+.b-side{width:244px;flex:none;background:var(--pl2);border-radius:10px 0 0 10px;padding:10px 8px;color:var(--mu2);overflow:hidden}
+.b-wsn{display:flex;align-items:center;gap:4px;color:#fff;font-weight:800;font-size:15px;padding:4px 8px 12px}
+.b-wsn .ic{width:13px;height:13px}
+.b-item{display:flex;align-items:center;gap:9px;padding:5px 10px;border-radius:6px;font-size:13px;white-space:nowrap;margin-bottom:1px}
+.b-item .t{overflow:hidden;text-overflow:ellipsis;flex:1}
+.b-item.unread{color:#fff;font-weight:700}
+.b-item.sel{background:var(--sel);color:#fff;font-weight:600}
+.b-item.dim{opacity:.55}
+.b-badge{margin-left:auto;font-style:normal;background:#e01e5a;color:#fff;font-size:10.5px;font-weight:700;border-radius:9px;padding:0 6px}
+.b-cnt{margin-left:auto;font-size:11px}
+.b-sec{display:flex;align-items:center;gap:6px;padding:12px 10px 4px;font-size:13px;color:var(--mu2)}
+.b-sec .ic{width:12px;height:12px}
+.b-newt{display:flex;gap:9px;align-items:center;padding:8px 10px;font-size:13px;color:var(--mu2);margin-top:4px}
+.b-newt b{width:20px;height:20px;border-radius:5px;background:rgba(255,255,255,.14);display:grid;place-items:center}
+.b-newt .ic{width:12px;height:12px}
+.b-main{flex:1;background:#fff;border-radius:0 10px 10px 0;display:flex;flex-direction:column;min-width:0;overflow:hidden}
+.b-head{display:flex;align-items:center;gap:12px;padding:12px 18px 10px;border-bottom:1px solid #ebebeb}
+.b-head h1{font-size:16px;font-weight:800;display:flex;align-items:center;gap:7px;color:#1d1c1d}
+.b-head h1 .ic{width:15px;height:15px;color:#616061}
+.b-sub{font-size:12px;color:#616061;margin-top:3px}
+.b-hr{margin-left:auto;display:flex;align-items:center;gap:10px}
+.b-stack{display:flex;padding-left:6px}
+.b-stack span{width:24px;height:24px;border-radius:7px;border:2px solid #fff;margin-left:-6px;display:grid;place-items:center;font-size:10.5px;font-weight:800;color:#fff}
+.b-hc{font-size:12px;color:#616061}
+.b-pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px}
+.b-pill.green{background:#e3f4ec;color:#007a5a}.b-pill.green .dot{background:#007a5a;--pc:rgba(0,122,90,.45)}
+.b-pill.sm{font-size:10.5px;padding:1px 8px}
+.b-tabs{display:flex;gap:20px;padding:0 18px;border-bottom:1px solid #ebebeb}
+.b-tabs span{display:flex;align-items:center;gap:6px;padding:9px 0;font-size:13px;color:#616061;border-bottom:2px solid transparent;margin-bottom:-1px}
+.b-tabs span.on{color:#1d1c1d;font-weight:700;border-color:var(--pl)}
+.b-canvas{flex:1;display:flex;align-items:center;background:#f8f8f8;min-height:0}
+.b-node{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #e1e1e1;border-radius:10px;padding:8px 12px;width:250px;height:56px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.b-node b{display:block;font-size:13px;color:#1d1c1d}
+.b-node small{display:block;font-size:11.5px;color:#616061;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.b-node>div{flex:1;min-width:0}
+.b-node.sel{border-color:var(--sel);box-shadow:0 0 0 3px rgba(17,100,163,.12)}
+.b-node.mn{width:196px}
+.b-av{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:13px;flex:none}
+.b-done{color:#007a5a}.b-done .ic{width:16px;height:16px;stroke-width:2.4}
+.b-q{font-size:11px;color:#616061;background:#f0f0f0;border-radius:5px;padding:1px 6px}
+.b-run{width:14px;height:14px;border-radius:50%;border:2px solid #cfe3f2;border-top-color:var(--sel);animation:vds 1s linear infinite;flex:none}
+@keyframes vds{to{transform:rotate(360deg)}}
+.b-term{margin:10px 14px 14px;border:1px solid #dcdcdc;border-radius:10px;overflow:hidden;height:186px;flex:none;display:flex;flex-direction:column;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.b-term-h{display:flex;align-items:center;gap:8px;padding:6px 12px;background:#f8f8f8;border-bottom:1px solid #ebebeb;font-size:12px}
+.b-term-h .r{margin-left:auto;color:#868686;font-size:11px}
+.b-term-b{padding:8px 14px;font-size:11.5px;line-height:1.6;color:#1d1c1d;background:#fff;flex:1}
+.b-term-b .g{color:#007a5a}.b-term-b .sub{color:#868686;padding-left:14px}.b-term-b .spin{color:#b85a0c}.b-term-b .spin span{color:#868686}
+.b-prompt{margin-top:6px;border:1px solid #d0d0d0;border-radius:6px;padding:3px 8px;color:#868686}
+.b .caret{background:#1d1c1d}
+
+/* ---------- C · Calm (Arc) ---------- */
+.c{background:linear-gradient(140deg,#c8d3ff 0%,#dccbf6 42%,#f8d5c8 100%);color:#29233b;flex-direction:row;--pc:rgba(47,179,107,.5)}
+.c-side{width:244px;flex:none;padding:14px 10px 12px;display:flex;flex-direction:column}
+.c .tl{padding:0 6px 14px}
+.c-search{display:flex;align-items:center;gap:8px;height:30px;border-radius:10px;background:rgba(255,255,255,.45);padding:0 10px;color:#5b5370;font-size:12.5px;margin-bottom:12px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.55)}
+.c-search span{flex:1}
+.c kbd{font:10.5px ui-monospace,"SF Mono",Menlo,monospace;color:#6d6585;background:none;border:0}
+.c-pins{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px}
+.c-pins span{height:52px;border-radius:11px;background:rgba(255,255,255,.4);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-weight:700;font-size:14px;color:#3d3456}
+.c-pins span.on{background:rgba(255,255,255,.85);box-shadow:0 1px 3px rgba(60,40,90,.12)}
+.c-pins small{font-size:9.5px;font-weight:500;color:#6d6585}
+.c-lab{font-size:11px;font-weight:600;color:#6d6585;padding:10px 8px 4px}
+.c-row{display:flex;align-items:center;gap:9px;padding:6px 8px;border-radius:9px;font-size:13px;color:#2f2843;white-space:nowrap}
+.c-row .t{flex:1;overflow:hidden;text-overflow:ellipsis}
+.c-row.sel{background:rgba(255,255,255,.88);box-shadow:0 1px 3px rgba(60,40,90,.1);font-weight:600}
+.c-fav{width:20px;height:20px;border-radius:6px;display:grid;place-items:center;flex:none}
+.c-fav .ic{width:12px;height:12px}
+.c-fav.slack{background:#fde7d6;color:#b4541a}.c-fav.jira{background:#dfe8ff;color:#2f55d4}.c-fav.man{background:#ece4ff;color:#6a4fd1}
+.c .dot.green{background:#2fb36b}.c .dot.amber{background:#f0a030}.c .dot.violet{background:#8f7cf0}
+.c-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;padding:8px 4px 0}
+.c-newbtn{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:#3d3456;background:rgba(255,255,255,.5);border-radius:9px;padding:6px 10px}
+.c-newbtn .ic{width:13px;height:13px;stroke-width:2.2}
+.c-spaces{display:flex;gap:6px}.c-spaces i{width:7px;height:7px;border-radius:50%;background:rgba(61,52,86,.25)}.c-spaces i.on{background:#3d3456}
+.c-panel{flex:1;margin:8px 8px 8px 0;background:#fff;border-radius:12px;box-shadow:0 1px 2px rgba(40,30,70,.06),0 10px 30px rgba(60,40,90,.12);display:flex;flex-direction:column;min-width:0;overflow:hidden}
+.c-head{padding:18px 22px 10px}
+.c-crumb{font-size:12px;color:#8a83a0}.c-crumb i{margin:0 4px;font-style:normal}
+.c-head h1{font-size:21px;font-weight:650;letter-spacing:-.015em;margin:4px 0 10px;color:#221c33}
+.c-chips{display:flex;gap:6px;flex-wrap:wrap}
+.c-chip{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:#5b5370;background:#f4f2f8;border-radius:999px;padding:3px 10px}
+.c-chip .ic{width:11px;height:11px}
+.c-chip.green{background:#e2f6ea;color:#1d7a47}
+.c-seg{display:inline-flex;margin:4px 22px 0;background:#f2f0f6;border-radius:10px;padding:3px;align-self:flex-start}
+.c-seg span{font-size:12.5px;color:#6d6585;padding:5px 14px;border-radius:8px;display:flex;align-items:center;gap:6px}
+.c-seg span.on{background:#fff;color:#221c33;font-weight:600;box-shadow:0 1px 2px rgba(40,30,70,.12)}
+.c-seg .ic{width:13px;height:13px}
+.c-canvas{flex:1;display:flex;align-items:center;min-height:0}
+.c-node{width:226px;height:56px;border-radius:14px;padding:9px 14px;display:flex;flex-direction:column;justify-content:center}
+.c-node b{font-size:13px;font-weight:600;color:#221c33;display:flex;align-items:center;gap:6px}
+.c-node b span{margin-left:auto;font-weight:500;font-size:11px;color:#6d6585}
+.c-node small{font-size:11.5px;color:#6d6585;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c-node.mn{background:#efeaff;width:180px}
+.c-node.done{background:#e6f6ec}.c-node.run{background:#fff1e6;box-shadow:0 0 0 2px #ffd3b0}.c-node.q{background:#f4f2f8}
+.c-term{margin:0 14px 14px;border-radius:12px;background:#1f1b2e;color:#e6e1f2;height:186px;flex:none;display:flex;flex-direction:column;overflow:hidden}
+.c-term-h{display:flex;align-items:center;gap:8px;padding:8px 14px 4px;font-size:12px;color:#b9b1d0}
+.c-term-h b{color:#efeaff;font-weight:600}
+.c-term-h .r{margin-left:auto;font-size:11px;color:#8f87a8}
+.c-term-b{padding:2px 16px 10px;font-size:11.5px;line-height:1.6}
+.c-term-b .g{color:#9fe0b8}.c-term-b .sub{color:#8f87a8;padding-left:14px}.c-term-b .spin{color:#ffc29a}.c-term-b .spin span{color:#8f87a8}
+.c-prompt{margin-top:6px;border:1px solid #3a3450;border-radius:8px;padding:3px 8px;color:#8f87a8}
+.c .caret{background:#efeaff}
+
+.vd-extras{margin-top:28px;border:1px solid var(--border);border-radius:12px;padding:18px 22px}
+.vd-extras h3{margin:0 0 8px}
+.vd-extras ul{margin:0;padding-left:18px;line-height:1.7}
+</style>
+
+<div class="vd">
+<h2>Pick a look for v1.1</h2>
+<p class="subtitle">Same screen, same data, three directions. The direction sets the shape and feel (density, sidebar, corners, type). Colours become themes either way, so Dracula, Nord and the rest apply to whichever you pick. Mixing is fine: say something like "A, but with C's floating panel". Click one to mark it.</p>
+
+<div class="cards">
+
+<!-- ================= A ================= -->
+<div class="card" data-choice="a-studio" onclick="toggleSelect(this)">
+<div class="card-image">
+<div class="vd-win a">
+  <div class="a-top">
+    <div class="tl"><i></i><i></i><i></i></div>
+    <div class="a-search"><svg class="ic"><use href="#i-search"/></svg><span>Search tickets, files, commands</span><kbd>⌘K</kbd></div>
+    <span class="a-chip mono">Opus 5.5 · high</span>
+  </div>
+  <div class="a-body">
+    <nav class="a-act">
+      <b class="on"><svg class="ic"><use href="#i-ticket"/></svg></b>
+      <b><svg class="ic"><use href="#i-branch"/></svg></b>
+      <b><svg class="ic"><use href="#i-radar"/></svg></b>
+      <b class="dn"><svg class="ic"><use href="#i-sliders"/></svg></b>
+    </nav>
+    <aside class="a-side">
+      <div class="a-side-h"><span>Tickets</span><span class="a-new"><svg class="ic"><use href="#i-plus"/></svg>New</span></div>
+      <div class="a-filters"><span class="on">All</span><span>Slack</span><span>Jira</span><span>Manual</span></div>
+      <div class="a-grp">Needs you <em>1</em></div>
+      <div class="a-row"><i class="dot amber"></i><div><div class="a-r1"><svg class="ic"><use href="#i-hash"/></svg><span class="mono">payments-oncall</span><span class="t">4m</span></div><div class="a-r2">Checkout 500s after deploy</div></div></div>
+      <div class="a-grp">Working <em>2</em></div>
+      <div class="a-row sel"><i class="dot mint pulse"></i><div><div class="a-r1"><svg class="ic"><use href="#i-jira"/></svg><span class="mono">PAY-412</span><span class="t">12m</span></div><div class="a-r2">Upgrade the payments SDK</div></div></div>
+      <div class="a-row"><i class="dot mint"></i><div><div class="a-r1"><svg class="ic"><use href="#i-pencil"/></svg><span class="mono">TD-7</span><span class="t">31m</span></div><div class="a-r2">Add retry to the export job</div></div></div>
+      <div class="a-grp">Your turn <em>1</em></div>
+      <div class="a-row"><i class="dot violet"></i><div><div class="a-r1"><svg class="ic"><use href="#i-jira"/></svg><span class="mono">WEB-88</span><span class="t">1h</span></div><div class="a-r2">Dark mode for order history</div></div></div>
+      <div class="a-grp">Done <em>3</em></div>
+    </aside>
+    <main class="a-main">
+      <header class="a-head">
+        <div class="a-crumb mono">payments-api <i>/</i> PAY-412 <span class="a-br"><svg class="ic"><use href="#i-branch"/></svg>td/PAY-412</span></div>
+        <div class="a-titlerow"><h1>Upgrade the payments SDK to v5</h1><span class="a-st"><i class="dot mint pulse"></i>Working · 2 helpers</span></div>
+      </header>
+      <div class="a-tabs">
+        <span class="on"><svg class="ic"><use href="#i-flow"/></svg>Agents <em>3</em></span>
+        <span><svg class="ic"><use href="#i-graph"/></svg>Graph</span>
+        <span><svg class="ic"><use href="#i-bulb"/></svg>Why / Impact</span>
+        <span class="r mono">updated 4s ago</span>
+      </div>
+      <div class="a-canvas">
+        <div class="vd-flow">
+          <div class="a-node mn"><div class="a-n1"><svg class="ic"><use href="#i-bot"/></svg>Main session</div><div class="a-n2 mono">Opus 5.5 · 41 tools</div></div>
+          <svg class="vd-edges" viewBox="0 0 64 192"><path d="M0 96C32 96 32 28 64 28" stroke="#34343c"/><path class="edge-run" d="M0 96H64" stroke="#9be2b0"/><path class="edge-run" d="M0 96C32 96 32 164 64 164" stroke="#9be2b0"/></svg>
+          <div class="vd-col">
+            <div class="a-node"><div class="a-n1"><span class="a-tag">Explore</span><span class="ok"><svg class="ic"><use href="#i-check"/></svg>2m 10s</span></div><div class="a-n2">Find every SDK call site</div></div>
+            <div class="a-node sel"><div class="a-n1"><span class="a-tag">general</span><span class="live"><i class="dot mint pulse"></i>1m 40s</span></div><div class="a-n2">Update the webhook handler</div></div>
+            <div class="a-node"><div class="a-n1"><span class="a-tag">Plan</span><span class="live"><i class="dot mint pulse"></i>0m 22s</span></div><div class="a-n2">Write the migration steps</div></div>
+          </div>
+        </div>
+        <div class="a-detail">
+          <div class="a-d-h">Update the webhook handler</div>
+          <dl class="a-dl"><dt>Type</dt><dd>general-purpose</dd><dt>Running</dt><dd>1m 40s</dd><dt>Tools</dt><dd>8 used</dd></dl>
+          <div class="a-d-l">Latest</div>
+          <div class="a-ar"><svg class="ic"><use href="#i-pencil"/></svg>Edit <span class="mono">src/payments/webhook.ts</span></div>
+          <div class="a-ar"><svg class="ic"><use href="#i-file"/></svg>Read <span class="mono">sdk/v5/events.ts</span></div>
+          <div class="a-ar"><svg class="ic"><use href="#i-term"/></svg>Ran <span class="mono">npm test webhook</span></div>
+        </div>
+        <div class="a-zoom"><span>+</span><span>−</span><span>⤢</span></div>
+      </div>
+      <section class="a-term">
+        <div class="a-term-h"><span class="on"><svg class="ic"><use href="#i-term"/></svg>Claude Code</span><span class="a-live"><i class="dot mint pulse"></i>live</span><span class="r mono">⌘J hide</span></div>
+        <div class="a-term-b mono">
+          <div><b class="w">⏺</b> Upgrading the payments SDK from v4 to v5. Two helpers are on it.</div>
+          <div><b class="g">⏺</b> <b class="w">Explore</b>(Find every SDK call site)</div>
+          <div class="sub">⎿  Done · 14 tool uses · 2m 10s</div>
+          <div><b class="g">⏺</b> <b class="w">Update</b>(src/payments/webhook.ts)</div>
+          <div class="sub">⎿  6 additions, 3 removals</div>
+          <div class="spin">✻ Working… <span>(esc to interrupt · 2 helpers running)</span></div>
+          <div class="a-prompt">›&nbsp;<span class="caret"></span></div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <footer class="a-sb mono"><span><i class="dot mint" style="width:6px;height:6px"></i>Watcher · next check 14:30</span><span>3 sessions</span><span class="r"><svg class="ic"><use href="#i-branch"/></svg>td/PAY-412 ↑2</span><span>Claude Code 2.1.352</span></footer>
+</div>
+</div>
+<div class="card-body"><h3>A · Studio (like Amp and VS Code)</h3><p>Dark first and dense: hairline borders, one mint accent, mono labels, an icon bar on the left and a status bar at the bottom. The selected helper opens a detail panel next to the diagram. Shows the most at once, and feels like a pro tool.</p></div>
+</div>
+
+<!-- ================= B ================= -->
+<div class="card" data-choice="b-workspace" onclick="toggleSelect(this)">
+<div class="card-image">
+<div class="vd-win b">
+  <div class="b-top">
+    <div class="tl"><i></i><i></i><i></i></div>
+    <div class="b-search"><svg class="ic"><use href="#i-search"/></svg>Search payments team</div>
+    <span class="b-me">S</span>
+  </div>
+  <div class="b-body">
+    <nav class="b-rail">
+      <div class="b-ws">TD</div>
+      <div class="b-rl on"><b><svg class="ic"><use href="#i-home"/></svg></b>Home</div>
+      <div class="b-rl"><b><svg class="ic"><use href="#i-inbox"/></svg></b>Inbox<em>2</em></div>
+      <div class="b-rl"><b><svg class="ic"><use href="#i-branch"/></svg></b>Worktrees</div>
+      <div class="b-rl"><b><svg class="ic"><use href="#i-radar"/></svg></b>Watcher</div>
+    </nav>
+    <aside class="b-side">
+      <div class="b-wsn">payments team <svg class="ic"><use href="#i-chev"/></svg></div>
+      <div class="b-item unread"><svg class="ic"><use href="#i-bell"/></svg><span class="t">Needs you</span><em class="b-badge">1</em></div>
+      <div class="b-item"><svg class="ic"><use href="#i-spark"/></svg><span class="t">Working</span><span class="b-cnt">2</span></div>
+      <div class="b-sec"><svg class="ic"><use href="#i-chev"/></svg>Inbox</div>
+      <div class="b-item unread"><svg class="ic"><use href="#i-hash"/></svg><span class="t">payments-oncall · Checkout 500s</span><em class="b-badge">1</em></div>
+      <div class="b-item"><svg class="ic"><use href="#i-pencil"/></svg><span class="t">Add retry to the export job</span></div>
+      <div class="b-sec"><svg class="ic"><use href="#i-chev"/></svg>Jira</div>
+      <div class="b-item sel"><svg class="ic"><use href="#i-jira"/></svg><span class="t">PAY-412 Upgrade the payments SDK</span></div>
+      <div class="b-item"><svg class="ic"><use href="#i-jira"/></svg><span class="t">WEB-88 Dark mode for order history</span></div>
+      <div class="b-item dim"><svg class="ic"><use href="#i-check"/></svg><span class="t">PAY-398 Fix the login redirect</span></div>
+      <div class="b-newt"><b><svg class="ic"><use href="#i-plus"/></svg></b>New ticket</div>
+    </aside>
+    <main class="b-main">
+      <header class="b-head">
+        <div>
+          <h1><svg class="ic"><use href="#i-jira"/></svg>PAY-412 · Upgrade the payments SDK <svg class="ic"><use href="#i-star"/></svg></h1>
+          <div class="b-sub">From Jira · assigned to you · High priority · <span class="mono">td/PAY-412</span></div>
+        </div>
+        <div class="b-hr">
+          <div class="b-stack"><span style="background:#2bac76">E</span><span style="background:#1264a3">G</span><span style="background:#e8912d">P</span></div>
+          <span class="b-hc">3 helpers</span>
+          <span class="b-pill green"><i class="dot pulse"></i>Working</span>
+        </div>
+      </header>
+      <div class="b-tabs">
+        <span class="on"><svg class="ic"><use href="#i-flow"/></svg>Agents</span>
+        <span><svg class="ic"><use href="#i-graph"/></svg>Graph</span>
+        <span><svg class="ic"><use href="#i-bulb"/></svg>Why / Impact</span>
+      </div>
+      <div class="b-canvas">
+        <div class="vd-flow">
+          <div class="b-node mn"><span class="b-av" style="background:#611f69">C</span><div><b>Main session</b><small>Opus 5.5 · working</small></div></div>
+          <svg class="vd-edges" viewBox="0 0 64 192"><path d="M0 96C32 96 32 28 64 28" stroke="#cfcfcf"/><path class="edge-run" d="M0 96H64" stroke="#1164a3"/><path class="edge-run" d="M0 96C32 96 32 164 64 164" stroke="#1164a3"/></svg>
+          <div class="vd-col">
+            <div class="b-node"><span class="b-av" style="background:#2bac76">E</span><div><b>Explore</b><small>Found 23 call sites in 9 files</small></div><span class="b-done"><svg class="ic"><use href="#i-check"/></svg></span></div>
+            <div class="b-node sel"><span class="b-av" style="background:#1264a3">G</span><div><b>Update the webhook</b><small>Editing src/payments/webhook.ts</small></div><span class="b-run"></span></div>
+            <div class="b-node"><span class="b-av" style="background:#e8912d">P</span><div><b>Plan the migration</b><small>Reading the v5 changelog</small></div><span class="b-run"></span></div>
+          </div>
+        </div>
+      </div>
+      <section class="b-term">
+        <div class="b-term-h"><b>Claude Code</b><span class="b-pill green sm">live</span><span class="r">Enter sends · Esc interrupts</span></div>
+        <div class="b-term-b mono">
+          <div><b>⏺</b> Upgrading the payments SDK from v4 to v5. Two helpers are on it.</div>
+          <div><b class="g">⏺</b> <b>Explore</b>(Find every SDK call site)</div>
+          <div class="sub">⎿  Done · 14 tool uses · 2m 10s</div>
+          <div><b class="g">⏺</b> <b>Update</b>(src/payments/webhook.ts)</div>
+          <div class="sub">⎿  6 additions, 3 removals</div>
+          <div class="spin">✻ Working… <span>(esc to interrupt · 2 helpers running)</span></div>
+          <div class="b-prompt">›&nbsp;<span class="caret"></span></div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+</div>
+<div class="card-body"><h3>B · Workspace (like Slack)</h3><p>A coloured sidebar with sections, bold unread items and red badges, a white main area, helpers as friendly coloured avatars, and a light terminal in a rounded box. The easiest to scan, and familiar to anyone who lives in Slack.</p></div>
+</div>
+
+<!-- ================= C ================= -->
+<div class="card" data-choice="c-calm" onclick="toggleSelect(this)">
+<div class="card-image">
+<div class="vd-win c">
+  <aside class="c-side">
+    <div class="tl"><i></i><i></i><i></i></div>
+    <div class="c-search"><svg class="ic"><use href="#i-search"/></svg><span>Search or jump to…</span><kbd>⌘K</kbd></div>
+    <div class="c-pins"><span class="on">P<small>payments-api</small></span><span>W<small>web-app</small></span><span>D<small>docs-site</small></span></div>
+    <div class="c-lab">Needs you</div>
+    <div class="c-row"><span class="c-fav slack"><svg class="ic"><use href="#i-hash"/></svg></span><span class="t">Checkout 500s after deploy</span><i class="dot amber"></i></div>
+    <div class="c-lab">In progress</div>
+    <div class="c-row sel"><span class="c-fav jira"><svg class="ic"><use href="#i-jira"/></svg></span><span class="t">Upgrade the payments SDK</span><i class="dot green pulse"></i></div>
+    <div class="c-row"><span class="c-fav man"><svg class="ic"><use href="#i-pencil"/></svg></span><span class="t">Add retry to the export job</span><i class="dot green"></i></div>
+    <div class="c-row"><span class="c-fav jira"><svg class="ic"><use href="#i-jira"/></svg></span><span class="t">Dark mode for order history</span><i class="dot violet"></i></div>
+    <div class="c-lab">Done today</div>
+    <div class="c-row" style="opacity:.55"><span class="c-fav jira"><svg class="ic"><use href="#i-jira"/></svg></span><span class="t">Fix the login redirect loop</span></div>
+    <div class="c-foot"><span class="c-newbtn"><svg class="ic"><use href="#i-plus"/></svg>New ticket</span><div class="c-spaces"><i class="on"></i><i></i><i></i></div></div>
+  </aside>
+  <main class="c-panel">
+    <header class="c-head">
+      <div class="c-crumb">payments-api<i>›</i>PAY-412</div>
+      <h1>Upgrade the payments SDK</h1>
+      <div class="c-chips">
+        <span class="c-chip green"><i class="dot green pulse"></i>Working</span>
+        <span class="c-chip">2 helpers</span>
+        <span class="c-chip mono"><svg class="ic"><use href="#i-branch"/></svg>td/PAY-412</span>
+        <span class="c-chip"><svg class="ic"><use href="#i-jira"/></svg>Jira · High</span>
+        <span class="c-chip">Opus 5.5</span>
+      </div>
+    </header>
+    <div class="c-seg">
+      <span class="on"><svg class="ic"><use href="#i-flow"/></svg>Agents</span>
+      <span><svg class="ic"><use href="#i-graph"/></svg>Graph</span>
+      <span><svg class="ic"><use href="#i-bulb"/></svg>Why / Impact</span>
+    </div>
+    <div class="c-canvas">
+      <div class="vd-flow">
+        <div class="c-node mn"><b><svg class="ic"><use href="#i-bot"/></svg>Main session</b><small>Opus 5.5 · working</small></div>
+        <svg class="vd-edges" viewBox="0 0 64 192"><path d="M0 96C32 96 32 28 64 28" stroke="#cdc6e0"/><path class="edge-run" d="M0 96H64" stroke="#f29a5c"/><path class="edge-run" d="M0 96C32 96 32 164 64 164" stroke="#f29a5c"/></svg>
+        <div class="vd-col">
+          <div class="c-node done"><b>Explore<span>done · 2m 10s</span></b><small>Found 23 call sites in 9 files</small></div>
+          <div class="c-node run"><b>Update the webhook<span>1m 40s</span></b><small>Editing src/payments/webhook.ts</small></div>
+          <div class="c-node run"><b>Plan the migration<span>0m 22s</span></b><small>Reading the v5 changelog</small></div>
+        </div>
+      </div>
+    </div>
+    <section class="c-term">
+      <div class="c-term-h"><b>Claude Code</b><i class="dot green pulse"></i><span class="r">⌘J to hide</span></div>
+      <div class="c-term-b mono">
+        <div><b>⏺</b> Upgrading the payments SDK from v4 to v5. Two helpers are on it.</div>
+        <div><b class="g">⏺</b> <b>Explore</b>(Find every SDK call site)</div>
+        <div class="sub">⎿  Done · 14 tool uses · 2m 10s</div>
+        <div><b class="g">⏺</b> <b>Update</b>(src/payments/webhook.ts)</div>
+        <div class="sub">⎿  6 additions, 3 removals</div>
+        <div class="spin">✻ Working… <span>(esc to interrupt · 2 helpers running)</span></div>
+        <div class="c-prompt">›&nbsp;<span class="caret"></span></div>
+      </div>
+    </section>
+  </main>
+</div>
+</div>
+<div class="card-body"><h3>C · Calm (like Arc)</h3><p>The sidebar sits on a soft gradient and the work floats on a rounded white panel. Pastel status colours, a segmented tab switch, repos pinned as tiles, and a soft dark terminal. The most welcoming of the three, though it fits a little less on screen.</p></div>
+</div>
+
+</div>
+
+<div class="vd-extras">
+<h3>Comes with whichever you pick</h3>
+<ul>
+<li>A real app identity: a name, an icon and a proper window title, so the Dock no longer says "Electron".</li>
+<li>One icon set across the app, plus a type scale and spacing scale so titles, labels and body text have a clear rhythm.</li>
+<li>Status chips that mean the same thing everywhere, with a gentle live pulse while Claude is working.</li>
+<li>Hover, selected and keyboard-focus states on everything you can click.</li>
+<li>Designed empty states, and a first-run welcome: check Claude Code, add a repo, make a first ticket.</li>
+<li>The Claude Code terminal framed as part of the app, using the theme's own colours.</li>
+<li>Tidy diagrams: helper details on click, running edges that move, no default-looking controls.</li>
+<li>Quick motion (120–180 ms) that switches off when macOS "Reduce motion" is on.</li>
+<li><em>Proposal:</em> search and quick switch with ⌘K across tickets.</li>
+</ul>
+</div>
+</div>

@@ -1,0 +1,434 @@
+/*
+ * The Claude Code terminal (spec §5.0 "Terminal" and "Session start"). On the desktop it is a rounded inset, at the foot
+ * of the panel in Dashboard first (the column or the face in the other layouts, placed by shell.css), with a header
+ * (TerminalFrame) or, folded, a 40 px bar (CollapsedBar). TerminalDrawer sets the theme
+ * variables on the drawer itself, from the theme its terminal is painted in, so everything here matches the xterm
+ * palette, under "Keep the terminal dark" too. Below 900 px the stacked v1 bar is kept: those rules are in theme.css.
+ */
+.drawer {
+  position: relative;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  margin: 0 12px 12px;
+  border: 1px solid color-mix(in srgb, var(--terminal-fg) 9%, transparent);
+  border-radius: 11px;
+  overflow: hidden;
+  background: var(--terminal-bg);
+  color: var(--terminal-fg);
+}
+
+/* Drag the inset's top edge to resize it; the accent line shows on hover and keyboard focus. */
+.drawer-handle {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 6px;
+  z-index: 3;
+  cursor: row-resize;
+}
+.drawer-handle:focus-visible {
+  outline: none;
+}
+.drawer-handle:hover::after,
+.drawer-handle:focus-visible::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: var(--accent);
+}
+.drawer-handle:hover::after {
+  opacity: 0.6;
+}
+
+/* Header and bar share the title, the status dot and the ⌘J button. */
+.term-head,
+.term-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  min-width: 0;
+  color: var(--terminal-muted);
+}
+.term-head {
+  padding: 8px 12px 4px 16px;
+  font-size: 11.5px;
+}
+.term-bar {
+  height: 100%;
+  padding: 0 12px 0 16px;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+.term-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  font-weight: 600;
+  color: var(--terminal-fg);
+}
+.term-key,
+.term-toggle {
+  font-family: var(--font-code);
+  font-variant-ligatures: none;
+  font-size: 10.5px;
+}
+.term-live {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10.5px;
+}
+.term-dot {
+  width: 7px;
+  height: 7px;
+  flex: none;
+}
+.term-dot:not(.dot-needs-you) {
+  border-radius: 50%;
+}
+.term-activity {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.term-toggle {
+  margin-left: auto;
+  flex: none;
+  padding: 2px 6px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  transition:
+    color 150ms ease-out,
+    box-shadow 150ms ease-out;
+}
+/* A line around it and no fill: on a fill the terminal's own text would fall under 4.5:1 in some themes. */
+.term-toggle:hover {
+  color: var(--terminal-fg);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--terminal-fg) 24%, transparent);
+}
+
+/* While Claude works: a 1 px accent sweep along the top edge. TerminalDrawer leaves it out under Reduce motion. */
+.term-sweep {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 2;
+}
+.term-sweep::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -38%;
+  width: 38%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+}
+/* From just before the edge to just past the other end: 138 % of the edge, as a share of the sweep's own 38 %. */
+@keyframes term-sweep {
+  to {
+    transform: translateX(calc(100% * 138 / 38));
+  }
+}
+
+.drawer-body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+.drawer.is-collapsed .drawer-body {
+  display: none;
+}
+.term-host {
+  position: absolute;
+  inset: 0 8px 8px 16px;
+}
+.term-pane {
+  width: 100%;
+  height: 100%;
+}
+.drawer-empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--terminal-muted);
+}
+
+/* From Start until Claude Code first writes: the words, an indeterminate 150 px accent line, elapsed seconds. */
+.term-starting {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--terminal-bg);
+}
+.term-starting-label {
+  font-size: 11.5px;
+  color: var(--terminal-muted);
+}
+.term-starting-line {
+  position: relative;
+  width: 150px;
+  height: 1px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--terminal-fg) 12%, transparent);
+}
+.term-starting-line::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -40%;
+  width: 40%;
+  height: 1px;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+}
+/* The same for a line of 40 %. */
+@keyframes term-starting {
+  to {
+    transform: translateX(calc(100% * 140 / 40));
+  }
+}
+.term-starting-count {
+  font-family: var(--font-code);
+  font-variant-ligatures: none;
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Session ended: the overlay offers Resume. */
+.drawer-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: color-mix(in srgb, var(--terminal-bg) 88%, transparent);
+  z-index: 2;
+}
+
+/* Beside each other, and below each other in a narrow column. */
+.cover-ways {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* A failed Start or Resume, over whatever is below: what failed, the reason (a setup command's output scrolls), what to do. */
+.term-problem {
+  justify-content: safe center;
+  padding: 16px;
+  overflow: auto;
+  background: var(--terminal-bg);
+}
+.term-problem-said {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-height: 64px;
+  max-width: 100%;
+}
+.term-problem-title {
+  flex: none;
+  font-weight: 600;
+  text-wrap: balance;
+}
+.term-problem-reason {
+  min-height: 0;
+  max-width: 80ch;
+  overflow: auto;
+  padding: 4px 8px;
+  font: 12px/1.5 var(--font-code);
+  font-variant-ligatures: none;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--terminal-muted);
+  /* A shade at an edge with more text beyond it. It lies behind the text, so it covers no line. The first two layers have
+     the terminal's own colour and scroll with the text: at the very top and end they hide the shade. */
+  background:
+    linear-gradient(var(--terminal-bg) 50%, transparent) top / 100% 40px no-repeat local,
+    linear-gradient(transparent, var(--terminal-bg) 50%) bottom / 100% 40px no-repeat local,
+    linear-gradient(color-mix(in srgb, var(--terminal-fg) 16%, var(--terminal-bg)), transparent) top / 100% 14px no-repeat scroll,
+    linear-gradient(transparent, color-mix(in srgb, var(--terminal-fg) 16%, var(--terminal-bg))) bottom / 100% 14px no-repeat scroll;
+}
+/* What became of the folder is prose, in the window's own font. */
+.term-problem-reason.is-folder {
+  max-width: 72ch;
+  font: inherit;
+  white-space: normal;
+  color: var(--terminal-fg);
+}
+.term-problem-reason.is-folder p {
+  margin: 0;
+}
+.term-problem-reason.is-folder p + p {
+  margin-top: 8px;
+}
+/* Lines to copy: one that is too long is scrolled, as a break in it would not be seen to be none. */
+.term-problem-reason.is-folder pre {
+  margin: 8px 0 0;
+  padding: 8px 10px;
+  overflow-x: auto;
+  font: 12px/1.7 var(--font-code);
+  font-variant-ligatures: none;
+  white-space: pre;
+  text-align: left;
+  border: 1px solid color-mix(in srgb, var(--terminal-fg) 24%, var(--terminal-bg));
+  border-radius: 6px;
+}
+.term-problem-reason.is-folder ul {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding-left: 18px;
+}
+.term-problem code {
+  font: 12px/1.5 var(--font-code);
+  font-variant-ligatures: none;
+  overflow-wrap: anywhere;
+}
+.term-problem-actions {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.term-activity.is-problem,
+.drawer-problem {
+  font-weight: 600;
+  color: var(--terminal-fg);
+}
+.drawer-problem {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Files over the terminal: where a drop goes. The pointer passes through it, so it never covers what it is about. */
+.term-drop {
+  position: absolute;
+  inset: 0 4px 4px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px dashed var(--accent);
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--terminal-bg) 82%, transparent);
+  font-weight: 600;
+  text-wrap: balance;
+  pointer-events: none;
+}
+/* The terminal's own message, for a few seconds: at the top, away from where Claude Code asks and the person types. */
+.term-note {
+  position: absolute;
+  inset: 8px 16px auto;
+  z-index: 3;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+.term-note > span {
+  padding: 6px 12px;
+  border: 1px solid color-mix(in srgb, var(--terminal-fg) 36%, var(--terminal-bg));
+  border-radius: 7px;
+  background: var(--terminal-bg);
+  box-shadow: var(--shadow);
+  color: var(--terminal-fg);
+  font-size: 12px;
+  text-wrap: balance;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .term-drop {
+    animation: term-drop-in 120ms ease-out;
+  }
+  .term-note > span {
+    animation: term-note-in 160ms ease-out;
+  }
+  @keyframes term-drop-in {
+    from {
+      opacity: 0;
+      transform: scale(0.99);
+    }
+  }
+  @keyframes term-note-in {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+  }
+}
+
+/* The phone's bar: tap to open the terminal over 60 % of the screen. */
+.drawer-header {
+  display: flex;
+  gap: 12px;
+  padding: 4px 16px 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--terminal-fg);
+}
+.drawer-toggle {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  cursor: pointer;
+}
+.drawer-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.drawer-toggle .muted {
+  color: var(--terminal-muted);
+  font-weight: 500;
+}
+.drawer-chevron {
+  margin-left: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .term-sweep::before {
+    animation: term-sweep 2.6s ease-in-out infinite var(--endless);
+  }
+  .term-starting-line::before {
+    animation: term-starting 1.6s ease-in-out infinite var(--endless);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .term-sweep {
+    display: none;
+  }
+  .term-starting-line::before {
+    left: 0;
+    width: 100%;
+    opacity: 0.6;
+  }
+  .term-toggle {
+    transition: none;
+  }
+}

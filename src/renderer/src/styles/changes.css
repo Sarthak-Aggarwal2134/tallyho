@@ -1,0 +1,884 @@
+/* The Changes tab (dashboard/changes/): the files on the left, the lines of the open one on the right. Each scrolls by itself. The lines
+   have grounds and colours of their own (--diff-*, --code-*), which read in every theme (tests/themeContrast.test.ts). */
+.tab-panel.is-fill.is-changes {
+  padding: 0;
+  overflow: hidden;
+}
+/* Two columns of code take all the room there is. The ticket's header stays where it is in every tab. */
+.dashboard:has(> .is-changes) {
+  max-width: none;
+}
+.dashboard:has(> .is-changes) > :not(.tabs, .tab-panel) {
+  width: 100%;
+  max-width: 1100px;
+}
+/* The lines under the header have a margin of 22 px on each side, which that width would push out of the page. */
+.dashboard:has(> .is-changes) > .head-lines {
+  width: auto;
+  max-width: 1056px;
+}
+.changes {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+.changes p,
+.changes h2 {
+  margin: 0;
+}
+.changes-problem {
+  padding: 8px 22px;
+}
+.changes-body {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  flex: 1;
+  min-height: 0;
+}
+.changes-body.is-narrow {
+  grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
+}
+
+/* Comments whose file is not in the list */
+.changes-lost {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-height: 36%;
+  padding-top: 6px;
+  border-bottom: 1px solid var(--border);
+}
+.changes-lost > .btn {
+  margin: 0 0 6px 12px;
+}
+.changes-lost > .line-comments.is-lost {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0 22px 12px;
+  border: 0;
+  background: none;
+}
+
+/* The files */
+.changes-side {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-right: 1px solid var(--border);
+}
+.changes-sum {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 10px;
+  padding: 14px 12px 10px 22px;
+  font-size: 13px;
+}
+.changes-viewed,
+.changes-hint {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.changes-files {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+.changes-search {
+  margin: 0 12px 8px 22px;
+  padding: 5px 9px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 12.5px;
+}
+.changes-list {
+  flex: 1;
+  position: relative;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0 8px 16px 14px;
+}
+.changes-list > [role='group'] + [role='group'] {
+  margin-top: 10px;
+}
+/* Cut at its beginning: the last folder says most. */
+.changes-folder {
+  padding: 2px 8px;
+  overflow: hidden;
+  direction: rtl;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 11px var(--font-code);
+  font-variant-ligatures: none;
+  color: var(--text-muted);
+}
+.changes-list .changes-hint {
+  padding: 6px 8px;
+}
+.changes-file {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 30px;
+  padding: 3px 8px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+  content-visibility: auto;
+  contain-intrinsic-height: auto 30px;
+}
+.changes-file:hover {
+  background: var(--surface);
+}
+.changes-file[aria-current='true'] {
+  background: var(--surface-alt);
+  font-weight: 500;
+}
+.changes-file:focus-visible {
+  outline-offset: -2px;
+}
+.changes-state {
+  flex: none;
+  width: 1.2em;
+  font: 600 11px var(--font-code);
+  font-variant-ligatures: none;
+  text-align: center;
+  color: var(--text-muted);
+}
+.changes-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.changes-file.is-viewed .changes-name {
+  color: var(--text-muted);
+}
+.changes-comments {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+}
+.file-counts {
+  font: 11.5px var(--font-code);
+  font-variant-ligatures: none;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.changes-file .file-counts > span,
+.changes-file .file-counts .is-added,
+.changes-file .file-counts .is-removed {
+  color: var(--text-muted);
+}
+.changes-tick {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 14px;
+  color: var(--text-muted);
+}
+.changes-older {
+  width: 7px;
+  height: 7px;
+  border: 1.5px solid var(--status-needs);
+  border-radius: 50%;
+}
+
+/* The open file */
+.changes-open {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+.changes-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 16px;
+  padding: 10px 22px 10px 18px;
+  border-bottom: 1px solid var(--border);
+}
+.changes-head > .inline-error {
+  flex-basis: 100%;
+}
+.changes-title {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+.changes-title h2 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 600 13.5px/1.4 var(--font-code);
+  font-variant-ligatures: none;
+}
+.changes-path {
+  font-weight: 400;
+  color: var(--text-muted);
+}
+.changes-title p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 12px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.changes-word.is-new,
+.changes-title .is-added,
+.changes-sum .is-added {
+  color: var(--success);
+}
+.changes-word.is-deleted,
+.changes-title .is-removed,
+.changes-sum .is-removed {
+  color: var(--danger);
+}
+.changes-tools,
+.changes-steps {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.changes-steps {
+  gap: 2px;
+}
+.changes-steps > .btn {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 28px;
+  padding: 0;
+}
+.changes-steps > .btn > .icon {
+  margin: 0;
+}
+.changes .icon.is-up,
+.diff-gap .is-up .icon {
+  transform: rotate(180deg);
+}
+.changes-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 2px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.changes-check > input {
+  margin: 0;
+}
+.changes-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  /* The words for a screen reader are laid out from here. From further out they would make the page itself scroll. */
+  position: relative;
+}
+.diff-none {
+  padding: 40px 22px;
+  text-align: center;
+  font-size: 13.5px;
+  color: var(--text-muted);
+}
+.diff-none > .btn {
+  margin-top: 12px;
+}
+
+/* The lines. The names of the variables on the left are those of react-diff-view. */
+.diff-lines {
+  --diff-background-color: transparent;
+  --diff-text-color: var(--text);
+  --diff-font-family: var(--font-code);
+  --diff-selection-background-color: color-mix(in srgb, var(--accent) 30%, transparent);
+  --diff-selection-text-color: inherit;
+  --diff-gutter-insert-background-color: var(--diff-added);
+  --diff-gutter-insert-text-color: var(--diff-number);
+  --diff-gutter-delete-background-color: var(--diff-removed);
+  --diff-gutter-delete-text-color: var(--diff-number);
+  --diff-code-insert-background-color: var(--diff-added);
+  --diff-code-insert-text-color: var(--text);
+  --diff-code-delete-background-color: var(--diff-removed);
+  --diff-code-delete-text-color: var(--text);
+  --diff-code-insert-edit-background-color: var(--diff-added-part);
+  --diff-code-insert-edit-text-color: inherit;
+  --diff-code-delete-edit-background-color: var(--diff-removed-part);
+  --diff-code-delete-edit-text-color: inherit;
+  --diff-omit-gutter-line-color: transparent;
+  min-width: 0;
+  padding-bottom: 24px;
+}
+.diff-lines:focus-visible {
+  outline-offset: -2px;
+}
+.diff-lines .diff {
+  tab-size: 4;
+}
+.diff-lines .diff-line {
+  font-size: 12.5px;
+  font-variant-ligatures: none;
+  line-height: 1.6;
+}
+.diff-lines .diff-gutter-col {
+  width: calc((var(--digits) + 2) * 1ch + 4px);
+  font: 12.5px var(--font-code);
+  font-variant-ligatures: none;
+}
+.diff-lines .diff-gutter {
+  padding: 0 1ch 0 0;
+  color: var(--diff-number);
+}
+/* Its sign stands before each line, so that no colour has to say it alone. */
+.diff-lines .diff-code {
+  position: relative;
+  padding: 0 14px 0 2.2ch;
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+.diff-lines .diff-code-insert::before,
+.diff-lines .diff-code-delete::before {
+  position: absolute;
+  left: 0.6ch;
+  color: var(--diff-number);
+}
+.diff-lines .diff-code-insert::before {
+  content: '+';
+}
+.diff-lines .diff-code-delete::before {
+  content: '−';
+}
+.diff-lines.is-two .diff-split .diff-code:nth-child(2) {
+  border-right: 1px solid var(--border);
+}
+/* Nothing stands on this side. */
+.diff-lines .diff-code-omit,
+.diff-lines .diff-gutter-omit {
+  background: var(--surface);
+}
+/* The lines that the keyboard is at, or that are being commented on: their numbers are filled, and the lines keep their ground. */
+.diff-lines .diff-gutter-selected {
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font-weight: 600;
+}
+.diff-lines .diff-code-selected {
+  background: transparent;
+}
+.diff-lines .diff-code-insert.diff-code-selected {
+  background: var(--diff-added);
+}
+.diff-lines .diff-code-delete.diff-code-selected {
+  background: var(--diff-removed);
+}
+.unseen-char {
+  padding: 0 2px;
+  border-radius: 3px;
+  background: var(--danger);
+  color: var(--danger-text);
+  font-weight: 600;
+}
+.diff-gap-row td {
+  padding: 0;
+}
+.diff-gap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 14px;
+  min-height: 30px;
+  padding: 2px 14px 2px calc((var(--digits) + 2) * 1ch + 4px);
+  background: var(--surface);
+  font: 12px var(--font-text);
+  color: var(--text-muted);
+}
+.diff-gap button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 26px;
+  padding: 0 4px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+.diff-gap button:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.diff-gap code {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 11.5px var(--font-code);
+  font-variant-ligatures: none;
+}
+.diff-end {
+  padding: 8px 14px 0 calc((var(--digits) + 2) * 1ch + 4px);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* The colours of a language */
+.diff-lines .token:is(.keyword, .boolean, .important, .atrule, .rule, .directive) {
+  color: var(--code-keyword);
+}
+.diff-lines .token:is(.string, .char, .template-string, .attr-value, .url) {
+  color: var(--code-string);
+}
+.diff-lines .token:is(.number, .constant, .symbol, .regex, .unit, .hexcode) {
+  color: var(--code-value);
+}
+.diff-lines .token:is(.function, .selector, .tag, .title, .method, .key) {
+  color: var(--code-name);
+}
+.diff-lines .token:is(.class-name, .builtin, .attr-name, .namespace, .decorator, .annotation, .property) {
+  color: var(--code-type);
+}
+.diff-lines .token:is(.comment, .prolog, .doctype, .cdata) {
+  color: var(--code-note);
+  font-style: italic;
+}
+.diff-lines .token:is(.punctuation, .operator, .interpolation, .plain-text, .template-punctuation) {
+  color: inherit;
+}
+.diff-lines .token.template-punctuation {
+  color: var(--code-string);
+}
+
+/* Before anything is there */
+.changes-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  overflow-y: auto;
+  padding: 56px 22px;
+  text-align: center;
+  color: var(--text-muted);
+}
+.changes-empty h2 {
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--text);
+}
+.changes-empty p {
+  max-width: 56ch;
+  font-size: 14px;
+  text-wrap: pretty;
+}
+
+/* Beside the terminal, or in a narrow window: the files open over the lines, from one row. */
+.changes-body.is-narrow > .changes-side {
+  position: relative;
+  border-right: 0;
+  border-bottom: 1px solid var(--border);
+}
+.is-narrow .changes-sum {
+  align-items: center;
+  padding: 6px 14px 6px 12px;
+}
+.is-narrow .changes-files {
+  position: absolute;
+  inset: 100% 0 auto;
+  z-index: 3;
+  max-height: min(60vh, 420px);
+  padding-top: 8px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+  box-shadow: var(--shadow);
+}
+.is-narrow .changes-head {
+  padding: 8px 14px;
+}
+.is-narrow .changes-title {
+  flex-basis: 100%;
+}
+.is-narrow .changes-tools {
+  flex: 1;
+}
+.is-narrow .changes-check {
+  margin-left: auto;
+}
+
+/* Comments, under their last line */
+.diff-lines .diff-gutter {
+  cursor: pointer;
+}
+.diff-lines .diff-gutter-normal:hover,
+.diff-lines .diff-gutter-insert:hover,
+.diff-lines .diff-gutter-delete:hover {
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+.diff-lines .diff-widget-content {
+  padding: 0;
+}
+.diff-lines .diff-widget > td {
+  background: var(--surface);
+}
+.line-comments {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px 14px 10px calc((var(--digits, 2) + 2) * 1ch + 4px);
+  border-block: 1px solid var(--border);
+  background: var(--surface);
+  font: 13px/1.5 var(--font-text);
+}
+.line-comments.is-lost {
+  padding-left: 14px;
+}
+.line-comment {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 78ch;
+  padding: 10px 12px 8px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+}
+.line-comment.is-open {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+/* Its height is set (useHeight() in Comments.tsx), so that a letter in it lays out none of the thousands of rows around it. */
+.line-comment-frame {
+  contain: size layout style;
+}
+.line-comment.is-open .line-comment-foot {
+  margin-top: 6px;
+}
+.line-comment textarea {
+  display: block;
+  width: 100%;
+  min-height: 68px;
+  max-height: 40vh;
+  padding: 8px 10px;
+  resize: none;
+  field-sizing: content;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+.line-comment-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.line-comment-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2px 6px;
+}
+.line-comment-foot > .inline-error {
+  flex-basis: 100%;
+}
+.line-comment-state {
+  flex: 1;
+  min-width: 0;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.line-comment-lost {
+  font-size: 12px;
+  color: var(--status-needs);
+}
+.line-comment-lost > pre {
+  margin: 4px 0 0;
+  padding: 6px 8px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  font: 12px/1.5 var(--font-code);
+  font-variant-ligatures: none;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.changes-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px 12px;
+  padding: 8px 22px;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+}
+.changes-foot > p {
+  flex: 1 1 200px;
+  min-width: 0;
+  color: var(--text-muted);
+}
+.changes-foot > .inline-error {
+  color: var(--danger);
+}
+
+/* A pull request: what it says of itself, above its files */
+.pull-head {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px 22px;
+  border-bottom: 1px solid var(--border);
+}
+.pull-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 16px;
+}
+.pull-title {
+  flex: 1 1 280px;
+  min-width: 0;
+}
+.pull-title h2 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 15px;
+  font-weight: 600;
+}
+.pull-title p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 12px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.pull-state {
+  font-weight: 600;
+  color: var(--text);
+}
+.pull-state.is-open {
+  color: var(--success);
+}
+.pull-state.is-closed {
+  color: var(--danger);
+}
+.pull-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.pull-tools > .btn,
+.changes-sum > .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.pull-tools .icon,
+.changes-sum .icon {
+  margin: 0;
+}
+.pull-body {
+  max-width: 90ch;
+  max-height: 200px;
+  overflow-y: auto;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--surface);
+  font-size: 13px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.pull-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  max-width: 560px;
+  font-size: 13px;
+  text-align: left;
+}
+.pull-field > label {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.pull-row {
+  display: flex;
+  gap: 8px;
+}
+.pull-row > input {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+.pull-named {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.changes-empty > .pull-field {
+  margin-top: 12px;
+}
+.changes-empty > .pull-refusal {
+  color: var(--text);
+}
+
+/* "Send your review" */
+.dialog:has(.review) {
+  width: min(680px, calc(100vw - 32px));
+}
+.review {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 13.5px;
+}
+.review p {
+  margin: 0;
+}
+.review-of {
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+.review-label {
+  padding: 0;
+  font-size: 12px;
+  font-weight: 600;
+}
+.review > textarea {
+  width: 100%;
+  min-height: 74px;
+  max-height: 30vh;
+  margin-top: -6px;
+  padding: 8px 10px;
+  resize: none;
+  field-sizing: content;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+.review fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.review legend {
+  margin-bottom: 6px;
+}
+.review fieldset > label {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  cursor: pointer;
+}
+.review fieldset > label > input {
+  flex: none;
+  margin: 0;
+  translate: 0 2px;
+}
+.review-events span {
+  color: var(--text-muted);
+}
+.review-events strong {
+  margin-right: 4px;
+  font-weight: 500;
+  color: var(--text);
+}
+.review .review-comments {
+  max-height: 34vh;
+  overflow-y: auto;
+}
+.review-comments > label {
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--surface);
+}
+.review-comments > label > span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.review-comments code {
+  font: 12px var(--font-code);
+  font-variant-ligatures: none;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+.review .review-comments .review-line {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text);
+}
+.review-comments small.is-lost {
+  color: var(--status-needs);
+}
+.review-words {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.review-comments small,
+.review-goes,
+.review-hint {
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+.review-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  padding: 8px 22px;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+.review-note.is-unsure {
+  background: var(--status-needs-bg);
+}
+.review-note > p {
+  flex: 1 1 260px;
+}
+.review-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}

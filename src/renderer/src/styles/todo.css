@@ -1,0 +1,251 @@
+/*
+ * To do (tickets/TodoButton.tsx, tickets/AddTodo.tsx): a filled bookmark is there all the time on what is tagged; the buttons come
+ * only to the row or the message under the pointer or with the keyboard's focus, and move nothing there. Text colours only.
+ */
+.is-tagged > .icon,
+.row-mark > .icon {
+  fill: currentColor;
+}
+
+/* ---------- a row of the list ---------- */
+/* The mark is a part of the row, before the dot and the age: also on a screen without these buttons, and it is spoken. */
+.row-mark {
+  display: inline-flex;
+  flex: none;
+  margin-left: auto;
+}
+.row-mark ~ .unread-dot,
+.row-mark ~ .row-age {
+  margin-left: 0;
+}
+
+/* Beside the row's own button and not in it, so over it. */
+.ticket-row {
+  position: relative;
+  anchor-scope: --row-end;
+}
+.row-todo,
+.row-tick {
+  position: absolute;
+  top: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+}
+.ticket-row:hover > :is(.row-todo, .row-tick),
+.ticket-row:has(:focus-visible) > :is(.row-todo, .row-tick) {
+  opacity: 1;
+  pointer-events: auto;
+}
+.row-todo:hover,
+.row-tick:hover {
+  color: var(--text);
+}
+
+/* It lies over the mark, or before the first thing at the line's end where there is none, so nothing makes room for it. As wide as
+   leaves the age beside it alone; on the free side it takes a press from a little further off. */
+.row-todo {
+  right: 44px;
+  width: 20px;
+  background: var(--bg-raised);
+}
+.row-todo::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 0 -8px;
+}
+.row-todo:focus-visible {
+  outline-offset: -2px;
+}
+.row-meta > :is(.row-mark, .unread-dot, .row-age) {
+  anchor-name: --row-end;
+}
+.row-meta > :is(.row-mark, .unread-dot) ~ :is(.unread-dot, .row-age) {
+  anchor-name: none;
+}
+@supports (right: anchor(--row-end left)) {
+  .row-todo {
+    top: calc(anchor(--row-end center) - 12px);
+    right: calc(anchor(--row-end left) + 2px);
+  }
+  .row-todo.is-tagged {
+    right: calc(anchor(--row-end center) - 10px);
+  }
+}
+
+/* What stands before the button keeps out of its place, so that a long name ends in its "…" beside it and not under it. The dot and
+   the age are held by the other end of the line and stay where they are. A tagged row has the mark there already. */
+@media (hover: hover) and (min-width: 900px) {
+  .ticket-row:is(:hover, :has(:focus-visible)) .row-meta:not(:has(> .row-mark)) > :is(.row-key:not(:has(~ .row-jira)), .row-jira) {
+    margin-right: 18px;
+  }
+}
+
+/* It takes the place of the status dot, which in To do is always the one of "not started". */
+.row-tick {
+  left: 0;
+}
+.row-tick > .icon {
+  box-sizing: content-box;
+  padding: 2px;
+  border-radius: 50%;
+  background: var(--bg-raised);
+  box-shadow: inset 0 0 0 1.5px currentColor;
+}
+.ticket-row:is(:hover, :has(:focus-visible)):has(> .row-tick) .row-dot {
+  opacity: 0;
+}
+
+/* No pointer to hover with, or no room: there the header and the messages have the button, and the header "Mark done". */
+@media (hover: none), (max-width: 899px) {
+  .row-todo,
+  .row-tick {
+    display: none;
+  }
+  .ticket-row:has(> .row-tick) .row-dot {
+    opacity: 1;
+  }
+}
+
+/* ---------- the line that adds one ---------- */
+.add-todo-line {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  margin-bottom: 2px;
+  /* The plus is in line with the dots of the rows, and the text with theirs. */
+  padding: 0 8px 0 5px;
+  border-radius: 10px;
+  color: var(--text-muted);
+  cursor: text;
+  transition: background-color 150ms ease-out, box-shadow 150ms ease-out;
+}
+.add-todo-line:hover {
+  background: color-mix(in srgb, var(--text) 6%, color-mix(in srgb, var(--bg-raised) 50%, transparent));
+}
+.add-todo-line:focus-within {
+  background: var(--bg-raised);
+  /* Inside: the list cuts off what is around it. */
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+}
+.add-todo-input {
+  all: unset;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  color: var(--text);
+  font-size: 12.5px;
+  user-select: text;
+}
+.add-todo-input::placeholder {
+  color: var(--text-muted);
+}
+.add-todo .inline-error {
+  overflow-wrap: anywhere;
+}
+.add-todo .inline-error > p {
+  margin: 0;
+}
+.add-todo-refused {
+  display: flex;
+  gap: 4px;
+  margin-top: 6px;
+}
+/* The line's own ring shows the focus. */
+.add-todo-input:focus-visible {
+  outline: none;
+}
+/* The strip has no headings and no room for a line to type in: "New ticket" adds a to-do there. */
+@media (max-width: 899px) {
+  .add-todo {
+    display: none;
+  }
+  /* Beside the bookmark they leave no room for the Jira status, and in To do they are always "not started". The dot says so, also
+     to a screen reader, which never hears these words. */
+  .ticket-row:has(> .row-tick) .row-status {
+    display: none;
+  }
+}
+
+/* ---------- a message of a conversation ---------- */
+/* The button has a margin of its own at the right, so it never lies over words, and no line breaks anew when it comes. */
+.slack-message:has(> .slack-todo) {
+  position: relative;
+  padding-right: 38px;
+}
+.slack-todo {
+  position: absolute;
+  top: 0;
+  right: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  opacity: 0;
+}
+.slack-item.is-apart > .slack-message > .slack-todo {
+  top: 3px;
+}
+.slack-todo:hover {
+  color: var(--text);
+}
+.slack-todo.is-tagged,
+.slack-message:hover > .slack-todo,
+.slack-message:has(:focus-visible) > .slack-todo {
+  opacity: 1;
+}
+/* Muted text is too faint on this card in some themes. */
+.is-asked > .slack-todo {
+  color: inherit;
+}
+.slack-todo:focus-visible {
+  outline-offset: -1px;
+}
+/* Without a pointer to hover with it is there all the time, and a finger can press anywhere in that margin. */
+@media (hover: none) {
+  .slack-todo,
+  .slack-item.is-apart > .slack-message > .slack-todo {
+    top: 0;
+    right: 0;
+    bottom: 0;
+    align-items: flex-start;
+    width: 38px;
+    height: auto;
+    padding-top: 6px;
+    opacity: 1;
+  }
+}
+
+/* ---------- the header ---------- */
+.btn-todo {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.btn-todo.is-tagged {
+  color: var(--text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .add-todo-line {
+    transition: none;
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "story": {
+    "headline": "A short storage error no longer ends the nightly export.",
+    "scenes": [
+      {
+        "when": "Storage fails once",
+        "steps": [
+          {
+            "side": "both",
+            "kind": "start",
+            "text": "The nightly export starts"
+          },
+          {
+            "side": "both",
+            "kind": "service",
+            "text": "Storage answers 500 or more"
+          },
+          {
+            "side": "before",
+            "kind": "stop",
+            "text": "The export ends",
+            "outcome": "bad"
+          },
+          {
+            "side": "after",
+            "kind": "wait",
+            "text": "It waits one second",
+            "file": "src/lib/upload.js"
+          },
+          {
+            "side": "after",
+            "kind": "again",
+            "text": "It sends the part again",
+            "file": "src/lib/upload.js"
+          },
+          {
+            "side": "after",
+            "kind": "done",
+            "text": "The export carries on",
+            "outcome": "good"
+          }
+        ]
+      },
+      {
+        "when": "Storage stays down at checkout",
+        "steps": [
+          {
+            "side": "both",
+            "kind": "person",
+            "text": "A customer is waiting"
+          },
+          {
+            "side": "both",
+            "kind": "service",
+            "text": "Storage keeps failing"
+          },
+          {
+            "side": "before",
+            "kind": "message",
+            "text": "An error comes at once"
+          },
+          {
+            "side": "after",
+            "kind": "wait",
+            "text": "Four waits, 15 seconds",
+            "file": "src/lib/upload.js"
+          },
+          {
+            "side": "after",
+            "kind": "message",
+            "text": "Then the error comes",
+            "outcome": "bad",
+            "file": "src/lib/upload.js"
+          }
+        ]
+      }
+    ]
+  },
+  "affected": [
+    {
+      "place": "Nightly export",
+      "effect": "changes",
+      "what": "Survives short storage errors. Waits can use 15 of its 20 seconds per part, so longer trouble ends as 'took too long' while sending may continue.",
+      "from": "src/lib/upload.js",
+      "file": "src/jobs/runner.js",
+      "line": 10,
+      "evidence": "Read runner.js, nightlyExport.js and config/jobs.json"
+    },
+    {
+      "place": "Invoice saving at checkout",
+      "effect": "changes",
+      "what": "Retries too; the customer can wait 15 seconds longer before an error.",
+      "from": "src/lib/upload.js",
+      "file": "src/clients/invoices.js",
+      "line": 4,
+      "evidence": "Read invoices.js"
+    },
+    {
+      "place": "Alert to the person on duty",
+      "effect": "changes",
+      "what": "Recovered errors no longer count. A final failure is counted once, about 15 seconds later than before.",
+      "from": "src/lib/upload.js",
+      "file": "src/alerts/storageAlert.js",
+      "line": 5,
+      "evidence": "Read storageAlert.js and upload.js"
+    },
+    {
+      "place": "Storage receiving the same part again",
+      "effect": "unclear",
+      "what": "Whether a repeated part is harmless depends on the storage service, which is not in this repository.",
+      "from": "src/lib/upload.js",
+      "evidence": "No storage code in git ls-files"
+    },
+    {
+      "place": "Export now button",
+      "effect": "safe",
+      "what": "Sends on its own and does not use the changed function.",
+      "file": "src/api/exportOnDemand.js",
+      "evidence": "Read the file; searched for uploadPart"
+    }
+  ],
+  "changes": [
+    {
+      "file": "src/lib/upload.js",
+      "what": "uploadPart retries on 500 or more, up to 5 tries, waiting 1, 2, 4, 8 s.",
+      "why": "One failed upload should not end the export.",
+      "sideEffects": "Applies to the invoice upload as well."
+    },
+    {
+      "file": "test/upload.test.js",
+      "what": "Three tests: recovery, giving up after 5 tries, no retry below 500.",
+      "why": "Covers the new behaviour."
+    }
+  ]
+}

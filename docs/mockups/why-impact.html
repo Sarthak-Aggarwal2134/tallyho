@@ -1,0 +1,107 @@
+<style>
+  .pane { border:1px solid var(--border); border-radius:8px; background:var(--bg-primary); padding:10px; font-size:10.5px; color:var(--text-primary); min-height:360px; overflow:hidden; line-height:1.4; }
+  .hdr { display:flex; gap:5px; margin-bottom:8px; }
+  .tab { padding:2px 7px; border:1px solid var(--border); border-radius:4px; font-size:10px; }
+  .tab.on { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .muted { color:var(--text-tertiary); }
+  .k { font-size:9px; text-transform:uppercase; letter-spacing:.05em; color:var(--text-tertiary); margin-bottom:2px; }
+  .chip { display:inline-block; border:1px solid var(--border); border-radius:9px; padding:0 6px; font-size:9.5px; background:var(--bg-secondary); margin:1px 2px 1px 0; }
+  .risk { display:inline-block; border-radius:9px; padding:0 6px; font-size:9.5px; }
+  .r-med { background:color-mix(in srgb, var(--warning) 35%, transparent); }
+  .r-low { background:color-mix(in srgb, var(--success) 30%, transparent); }
+  /* A cards */
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+  .c { border:1px solid var(--border); border-radius:6px; padding:6px; background:var(--bg-secondary); }
+  .c.wide { grid-column: span 2; }
+  /* B rows */
+  .strip { display:flex; gap:8px; padding:6px; border-radius:6px; background:var(--bg-secondary); margin-bottom:6px; }
+  .strip > div { flex:1; }
+  table.t { width:100%; border-collapse:collapse; font-size:10px; }
+  table.t th { text-align:left; font-weight:600; font-size:9px; text-transform:uppercase; letter-spacing:.04em; color:var(--text-tertiary); border-bottom:1px solid var(--border); padding:3px; }
+  table.t td { border-bottom:1px solid var(--border); padding:4px 3px; vertical-align:top; }
+  /* C before/after */
+  .ba { display:flex; gap:6px; align-items:center; margin-bottom:6px; }
+  .ba .side { flex:1; border:1px solid var(--border); border-radius:6px; padding:5px; background:var(--bg-secondary); }
+  .ba .box { border:1px solid var(--border); border-radius:5px; padding:2px 5px; margin:3px 0; background:var(--bg-primary); font-size:9.5px; }
+  .ba .new { border:2px solid var(--accent); }
+  .ba .gone { text-decoration:line-through; opacity:.6; }
+  ul.s { margin:3px 0 0 14px; padding:0; }
+  ul.s li { margin:1px 0; }
+</style>
+
+<h2>Why / Impact: how should the answers read?</h2>
+<p class="subtitle">Same ticket in all three (SHOP-123, the retry loop). Each answers your five questions: why it was needed, what changed, side effects, architecture changes and impact. Chips link to the file, the graph node or the moment in the session where Claude decided it.</p>
+
+<div class="cards">
+
+  <div class="card" data-choice="cards" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div class="pane">
+        <div class="hdr"><span class="tab">Agents</span><span class="tab">Graph</span><span class="tab on">Why/Impact</span></div>
+        <div class="grid">
+          <div class="c wide"><div class="k">Why it was needed</div>On 429 (rate limited) the client retried forever, so order sync hung for hours. <span class="chip">SHOP-123</span><span class="chip">Slack #payments</span></div>
+          <div class="c"><div class="k">What changed</div>Retries capped at 5, exponential backoff, 429 honours Retry-After. <span class="chip">client.py</span><span class="chip">retry.py</span></div>
+          <div class="c"><div class="k">Side effects</div>Orders API can now fail after ~30s instead of hanging. <span class="risk r-med">medium</span></div>
+          <div class="c"><div class="k">Architecture</div>Retry logic moved from each caller into one backoff() in client/. <span class="chip">see graph</span></div>
+          <div class="c"><div class="k">Impact</div>3 direct callers, 2 indirect. 1 test changed, 2 added. <span class="chip">create_order</span><span class="chip">charge</span><span class="chip">sync_all</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>A · Five cards</h3>
+      <p>One card per question, like your PR one-pager on a single screen. Quick to scan; detail sits behind the chips.</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="rows" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div class="pane">
+        <div class="hdr"><span class="tab">Agents</span><span class="tab">Graph</span><span class="tab on">Why/Impact</span></div>
+        <div class="strip">
+          <div><div class="k">Why</div>Retries never stopped on 429, order sync hung.</div>
+          <div><div class="k">Impact</div>3 callers · 2 indirect · <span class="risk r-med">medium risk</span></div>
+        </div>
+        <table class="t">
+          <tr><th>Change</th><th>What & why</th><th>Side effects</th></tr>
+          <tr><td><span class="chip">retry.py</span><br>backoff()</td><td>New: exponential backoff, stops after 5. One place for all retry rules.</td><td>Callers now get an error instead of waiting.</td></tr>
+          <tr><td><span class="chip">client.py</span><br>Client.request</td><td>Uses backoff(); honours Retry-After on 429.</td><td>Slower on 429s by design. <span class="risk r-low">low</span></td></tr>
+          <tr><td><span class="chip">api/orders.py</span></td><td>Removed its own retry loop (now in client).</td><td>Error message text changes for users.</td></tr>
+          <tr><td><span class="chip">tests/</span></td><td>1 test updated, 2 added for 429 handling.</td><td class="muted">none</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>B · Change by change</h3>
+      <p>The overall why and impact at the top, then one row per changed file with what, why and side effects. Best for reviewing; longer to read.</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="before-after" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div class="pane">
+        <div class="hdr"><span class="tab">Agents</span><span class="tab">Graph</span><span class="tab on">Why/Impact</span></div>
+        <div class="ba">
+          <div class="side"><div class="k">Before</div>
+            <div class="box">api/orders → own retry loop</div>
+            <div class="box">api/payments → own retry loop</div>
+            <div class="box">client.request (no backoff)</div>
+          </div>
+          <div class="muted" style="font-size:14px">→</div>
+          <div class="side"><div class="k">After</div>
+            <div class="box">api/orders</div>
+            <div class="box">api/payments</div>
+            <div class="box new">client.request → backoff()</div>
+          </div>
+        </div>
+        <div class="k">Why</div>Retries never stopped on 429, so order sync hung.
+        <div class="k" style="margin-top:5px">Side effects & impact</div>
+        <ul class="s"><li>Orders API can fail after ~30s instead of hanging <span class="risk r-med">medium</span></li><li>3 direct callers, 2 indirect, error text changes</li><li>1 test changed, 2 added</li></ul>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>C · Before / after</h3>
+      <p>Leads with a small before/after picture of the parts that moved (from the folder graph you picked), then the answers as short bullets. Most visual, but the picture only helps when the structure actually changed.</p>
+    </div>
+  </div>
+
+</div>

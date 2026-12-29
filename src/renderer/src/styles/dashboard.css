@@ -1,0 +1,865 @@
+/*
+ * The page of a ticket: header, numbered tabs and the tab bodies. Colours are theme variables only; type scale
+ * 10.5 / 11.5 / 12.5 / 14 / 19 / 27, spacing 4 / 6 / 8 / 12 / 16 / 20 / 24, radii 6 chips, 10 controls, 12 panels.
+ * Moved here from theme.css: "Dashboard".
+ */
+
+/* Dashboard */
+.dashboard {
+  padding: 0;
+  max-width: 1100px;
+  height: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+/* The ticket's link and its text (Slack or Jira text is other people's, shown as plain text). */
+.dash-source {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  margin-top: 4px;
+}
+/* Its words begin where those of the title do: the button has no edge to see until the mouse is on it. */
+.dash-source > .btn-ghost:first-child {
+  margin-inline-start: -11px;
+}
+.dash-description summary {
+  cursor: pointer;
+}
+.dash-description-text {
+  margin: 6px 0 0;
+  max-width: 72ch;
+  max-height: 12em;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.tab-panel {
+  padding: 48px 22px;
+  flex: 1;
+  min-height: 0;
+}
+.tab-panel.is-fill {
+  padding: 16px 22px 0;
+  display: flex;
+  flex-direction: column;
+}
+.agents-tab {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.agents-header {
+  display: flex;
+  gap: 24px;
+  margin: 0;
+}
+.agents-header dt {
+  font: 500 10.5px var(--font-code);
+  font-variant-ligatures: none;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.agents-header dd {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+/* The canvas, and the detail panel docked on its right from 1100 px. */
+.agents-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  gap: 16px;
+}
+.agents-stage {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 120px;
+  border-radius: 10px;
+  overflow: hidden;
+  container: agents-stage / size;
+}
+/*
+ * With only the card of the main session to show it may be lower than a diagram: beyond its box it would lie under the terminal.
+ * The note about helpers has a place of its own below the view, so it lies on no card and on no control.
+ */
+.agents-stage:has(> .agents-empty) {
+  /* What it takes when it stands beside the view: its one line. */
+  --note-w: 540px;
+  min-height: 48px;
+  display: flex;
+  flex-direction: column;
+}
+.agents-stage:has(> .agents-empty) > :first-child {
+  flex: 1;
+  min-height: 0;
+}
+.agents-empty {
+  flex: none;
+  display: flex;
+  justify-content: center;
+  padding: 8px 16px 24px;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+/* Agents Tree and Timeline views (agents/TreeView.tsx, TimelineView.tsx): theme tokens only. */
+.tree-view,
+.timeline-view {
+  box-sizing: border-box;
+  height: 100%;
+  overflow: auto;
+  padding: 8px;
+  background: var(--surface);
+}
+.tree-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 10px;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 12.5px;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 150ms ease-out;
+}
+.tree-row:hover {
+  background: var(--surface-alt);
+}
+.tree-row.is-selected {
+  background: var(--bg-raised);
+}
+.tree-dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px var(--status-idle);
+}
+.tree-dot.is-running {
+  background: var(--status-working);
+  box-shadow: none;
+}
+.tree-label {
+  flex: none;
+  max-width: 40%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+}
+.tree-type,
+.tree-time,
+.tree-activity {
+  color: var(--text-muted);
+  font: 10.5px var(--font-code);
+  font-variant-ligatures: none;
+  white-space: nowrap;
+}
+.tree-type {
+  flex: none;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: var(--surface-alt);
+}
+.tree-time {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+.tree-activity {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tl-lanes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.tl-canvas {
+  position: relative;
+  min-width: 100%;
+}
+.tl-lane {
+  display: flex;
+  align-items: center;
+  gap: var(--tl-gap);
+  padding: 6px 0;
+  border-radius: 10px;
+}
+.tl-lane.is-selected {
+  background: var(--bg-raised);
+}
+/* The lane-name column and the gap before the track are declared once; TimelineView reads both to size the canvas. */
+.timeline-view {
+  --tl-name-w: 160px;
+  --tl-gap: 12px;
+}
+.tl-name {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  flex: none;
+  width: var(--tl-name-w);
+  padding: 0 0 0 4px;
+  border: none;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 11.5px;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.tl-lane.is-selected .tl-name {
+  background: var(--bg-raised);
+}
+.tl-track {
+  position: relative;
+  flex: none;
+  height: 18px;
+  border-radius: 6px;
+  background: var(--surface-alt);
+}
+.tl-bar {
+  position: absolute;
+  top: 5px;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--text-muted);
+  opacity: 0.55;
+}
+.tl-bar.is-running {
+  background: var(--accent);
+  opacity: 1;
+}
+.tl-tick {
+  position: absolute;
+  top: 2px;
+  width: 2px;
+  height: 14px;
+  margin-left: -1px;
+  border-radius: 1px;
+  background: var(--text);
+  opacity: 0.7;
+}
+.tl-axis {
+  position: relative;
+  height: 18px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 4px;
+}
+.tl-mark {
+  position: absolute;
+  top: 0;
+  padding-left: 4px;
+  border-left: 1px solid var(--border);
+  color: var(--text-muted);
+  font: 10.5px var(--font-code);
+  font-variant-ligatures: none;
+  white-space: nowrap;
+}
+.helper-detail-more summary {
+  margin-top: 12px;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+@keyframes tl-pulse {
+  50% {
+    opacity: 0.55;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tl-bar.is-running {
+    animation: tl-pulse 1.8s ease-in-out infinite var(--endless);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tree-row {
+    transition: none;
+  }
+}
+/* Helper detail (agents/HelperDetail.tsx): docked beside the canvas, or over it below 1100 px as v1's card was. */
+.helper-detail {
+  box-sizing: border-box;
+  overflow: auto;
+  padding: 12px;
+  border-radius: 12px;
+  font-size: 11.5px;
+}
+.helper-detail.is-docked {
+  width: 220px;
+  flex: none;
+  align-self: flex-start;
+  max-height: 100%;
+  background: var(--surface);
+}
+.helper-detail.is-overlay {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  bottom: 12px;
+  width: 320px;
+  max-width: calc(100% - 24px);
+  padding: 12px 14px;
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  z-index: 30;
+}
+.helper-detail-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+.helper-detail-head h2 {
+  margin: 0;
+  min-width: 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.helper-detail-close {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin: -3px -4px 0 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  cursor: pointer;
+  transition:
+    color 150ms ease-out,
+    background-color 150ms ease-out;
+}
+.helper-detail-close:hover {
+  color: var(--text);
+  background: var(--surface-alt);
+}
+.helper-detail-facts {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 12px;
+  margin: 10px 0 12px;
+}
+.helper-detail-facts dt {
+  color: var(--text-muted);
+}
+.helper-detail-facts dd {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.helper-detail h3 {
+  margin: 12px 0 6px;
+  font: 600 10.5px var(--font-code);
+  font-variant-ligatures: none;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.helper-detail-facts + section h3 {
+  margin-top: 0;
+}
+.helper-detail-latest,
+.helper-detail-files {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.helper-detail-latest li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 3px 0;
+  color: var(--text-muted);
+  white-space: nowrap;
+  min-width: 0;
+}
+.helper-detail-latest .icon {
+  flex: none;
+}
+.helper-detail-arg {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--text);
+  font: 10.5px var(--font-code);
+  font-variant-ligatures: none;
+}
+.helper-detail-pre {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font: inherit;
+}
+.helper-detail-file {
+  word-break: break-all;
+}
+.helper-detail .link-btn {
+  font-size: 11.5px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .helper-detail-close {
+    transition: none;
+  }
+}
+.link-btn {
+  font: inherit;
+  font-size: 13px;
+  padding: 2px 0;
+  background: none;
+  border: none;
+  color: var(--accent-ink);
+  cursor: pointer;
+  text-align: left;
+  word-break: break-all;
+}
+.empty-note {
+  text-align: center;
+  color: var(--text-muted);
+  max-width: 420px;
+  margin: 0 auto;
+}
+.empty-state {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+  color: var(--text-muted);
+  padding: 32px;
+}
+.empty-state h2 {
+  color: var(--text);
+  font-size: 18px;
+}
+
+
+/* Header: eyebrow, title row, caption */
+.t-head {
+  padding: 16px 22px 8px;
+  min-width: 0;
+}
+.t-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  font: 500 10.5px var(--font-code);
+  font-variant-ligatures: none;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.t-key {
+  color: var(--text);
+  flex: none;
+  min-width: 0;
+  max-width: 50%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.t-eyebrow .rule {
+  flex: none;
+  width: 30px;
+  height: 1px;
+  background: var(--accent);
+  box-shadow: 0 0 6px var(--accent-glow);
+}
+.t-eyebrow-rest {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* In a narrow dashboard column (Side by side) the chip and the actions wrap under the title instead of squeezing it. */
+.t-titlerow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  margin-top: 8px;
+  min-width: 0;
+}
+.t-title {
+  flex: 1 1 280px;
+  min-width: 0;
+  margin: 0;
+  font-size: 27px;
+  font-weight: 300;
+  letter-spacing: calc(-0.02em + var(--font-text-title));
+  line-height: 1.15;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+.t-chip {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  white-space: nowrap;
+  color: var(--status-idle);
+  background: var(--status-idle-bg);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 30%, transparent);
+}
+.t-chip-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.chip-working,
+.chip-helpers-running {
+  color: var(--status-working);
+  background: var(--status-working-bg);
+}
+.chip-needs-you {
+  color: var(--status-needs);
+  background: var(--status-needs-bg);
+}
+.chip-needs-you .t-chip-dot {
+  border-radius: 1px;
+  transform: rotate(45deg);
+}
+.chip-your-turn {
+  color: var(--status-turn);
+  background: var(--status-turn-bg);
+}
+.chip-not-started .t-chip-dot,
+.chip-ended .t-chip-dot {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px currentColor;
+}
+/* It changes every second: digits of one width, so that nothing beside it moves. */
+.t-chip-time {
+  font-variant-numeric: tabular-nums;
+}
+/* "1 command running in the background", beside the chip: its box is the chip's, so the two texts stand on one line. */
+.t-background {
+  flex: none;
+  margin-bottom: 4px;
+  padding: 3px 0;
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+.dash-actions {
+  flex: none;
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  margin-bottom: 2px;
+}
+.t-cap {
+  margin: 6px 0 0;
+  max-width: 600px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+
+/* Tabs: 01 Agents, with the active one underlined by a glowing accent line. In a narrow column the right slot (view
+   switch, "updated …") wraps to a second line, still right-aligned, instead of drawing over the tabs. */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+  padding: 6px 22px 0;
+  border-bottom: 1px solid var(--border);
+}
+.tablist {
+  display: flex;
+  /* Beside the terminal the page can be too narrow for all of them. */
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 20px;
+  min-width: 0;
+}
+.tab {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 8px 0 9px;
+  font: inherit;
+  font-size: 12.5px;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 150ms ease-out;
+}
+.tab > .test-node {
+  align-self: center;
+}
+.tab-num {
+  font: 500 10px var(--font-code);
+  font-variant-ligatures: none;
+  color: var(--text-muted);
+  transition: color 150ms ease-out;
+}
+.tab:hover {
+  color: var(--text);
+}
+.tab.is-active {
+  color: var(--text);
+}
+.tab.is-active .tab-num {
+  color: var(--accent-ink);
+}
+.tab.is-active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent-glow);
+}
+.tabs-right {
+  flex-shrink: 0;
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 4px;
+  font: 10.5px var(--font-code);
+  font-variant-ligatures: none;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.preset-switch {
+  display: inline-flex;
+  padding: 2px;
+  gap: 2px;
+  border-radius: 10px;
+  background: var(--surface-alt);
+}
+.preset-opt {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: inherit;
+  padding: 2px 8px;
+  border: none;
+  border-radius: 6px;
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color 150ms ease-out, background-color 150ms ease-out;
+}
+.preset-opt:hover {
+  color: var(--text);
+}
+.preset-opt.is-on {
+  color: var(--text);
+  background: var(--bg-raised);
+}
+.preset-mark {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+/* Icon-only presets (the title bar's layout switcher): square, with the label as name and tooltip. */
+.preset-switch.is-icons .preset-opt {
+  padding: 4px 6px;
+}
+.preset-word {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tab,
+  .tab-num,
+  .preset-opt {
+    transition: none;
+  }
+}
+
+@media (max-width: 899px) {
+  .t-head {
+    padding: 4px 0;
+  }
+  .t-titlerow {
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .t-title {
+    flex-basis: 100%;
+    font-size: 19px;
+    overflow-wrap: anywhere;
+  }
+  .dash-actions {
+    display: flex;
+    margin-left: auto;
+  }
+  .dash-actions .btn-small {
+    min-height: 44px;
+    padding: 2px 14px;
+  }
+  .dashboard {
+    padding: 12px 16px;
+  }
+  .tab-panel,
+  .tab-panel.is-fill {
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .tabs {
+    padding: 0;
+    overflow-x: auto;
+  }
+  .tablist {
+    flex-wrap: nowrap;
+  }
+  .tab {
+    min-height: 44px;
+    align-items: center;
+    padding: 8px 4px;
+  }
+  .agents-header {
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .empty-state {
+    padding: 16px;
+  }
+}
+
+/* Empty states (spec §5.0): the header's eyebrow, title and caption, with a soft accent glow in the corner. */
+.t-empty {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+  max-width: 520px;
+  box-sizing: border-box;
+  padding: 24px;
+  border-radius: 12px;
+  background: var(--bg-raised);
+  box-shadow: 0 0 0 1px var(--border);
+}
+.t-empty::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--backdrop-glow);
+  opacity: 0.8;
+  pointer-events: none;
+}
+.t-empty-title {
+  margin: 4px 0 0;
+  font-size: 24px;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+.t-empty .t-cap {
+  margin: 0;
+}
+.t-empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  max-width: 100%;
+}
+.t-empty.is-compact {
+  padding: 16px 20px;
+}
+.t-empty.is-compact .t-empty-title {
+  font-size: 19px;
+}
+.agents-empty .t-empty {
+  width: auto;
+  align-items: center;
+  text-align: center;
+}
+/* Little room, as in an 800 px window with the terminal open: the note is one line, and the card above it whole. */
+@container agents-stage (max-height: 256px) {
+  .agents-empty {
+    padding: 4px 16px 8px;
+  }
+  .agents-empty .t-empty {
+    flex-flow: row wrap;
+    justify-content: center;
+    align-items: baseline;
+    gap: 0 8px;
+    padding: 6px 14px;
+  }
+  .agents-empty .t-empty .t-empty-title {
+    margin: 0;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+  .agents-empty .t-empty-actions {
+    margin: 0;
+  }
+}
+/* Hardly any: the line alone fits. */
+@container agents-stage (max-height: 64px) {
+  .agents-empty {
+    padding-block: 0;
+  }
+}
+/* Low but wide, as under a title of two lines: the note stands beside the card, which is in the middle of what is left. */
+@container agents-stage (max-height: 160px) and (min-width: 890px) {
+  .agents-stage:has(> .agents-empty) > :first-child {
+    width: calc(100% - var(--note-w));
+  }
+  .agents-empty {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: var(--note-w);
+    box-sizing: border-box;
+    align-items: center;
+    padding: 0 10px;
+  }
+}
+.graph-empty .t-empty {
+  align-items: center;
+  text-align: center;
+}
+.graph-empty .t-empty .t-eyebrow {
+  justify-content: center;
+}

@@ -1,0 +1,1350 @@
+@import './styles/tokens.css';
+@import './styles/fonts.css';
+@import './styles/motion.css';
+@import './styles/shell.css';
+@import './styles/sidebar.css';
+@import './styles/search.css';
+@import './styles/focus.css';
+@import './styles/dashboard.css';
+@import './styles/jira.css';
+@import './styles/model.css';
+@import './styles/port.css';
+@import './styles/headLines.css';
+@import './styles/plan.css';
+@import './styles/questions.css';
+@import './styles/slack.css';
+@import './styles/reply.css';
+@import './styles/newTicket.css';
+@import './styles/jiraFirst.css';
+@import './styles/card.css';
+@import './styles/why.css';
+@import './styles/talk.css';
+@import './styles/change.css';
+@import './styles/board.css';
+@import './styles/boardStory.css';
+@import './styles/boardViews.css';
+@import './styles/changes.css';
+@import './styles/testing.css';
+@import './styles/saw.css';
+@import './styles/exploration.css';
+@import './styles/terminal.css';
+@import './styles/columns.css';
+@import './styles/popout.css';
+@import './styles/appearance.css';
+@import './styles/prompts.css';
+@import './styles/tour.css';
+@import './styles/guide.css';
+@import './styles/setup.css';
+@import './styles/notices.css';
+@import './styles/todo.css';
+@import './styles/folders.css';
+@import './styles/folderPage.css';
+@import './styles/usage.css';
+@import './styles/memory.css';
+@import './styles/same.css';
+@import './styles/joined.css';
+@import './styles/matches.css';
+@import './styles/slackGroups.css';
+@import './styles/meetings.css';
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-text);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* The system's own ones, in the theme's accent. The browser takes a light or a dark tick for it. */
+input:is([type='checkbox'], [type='radio']) {
+  accent-color: var(--accent-ink);
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+.muted {
+  color: var(--text-muted);
+}
+.small {
+  font-size: 12px;
+}
+.block {
+  display: block;
+}
+
+/* Buttons */
+.btn {
+  font: inherit;
+  font-weight: 500;
+  padding: 6px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg-raised);
+  color: var(--text);
+  cursor: pointer;
+}
+.btn:hover:not(:disabled, [aria-disabled='true']) {
+  border-color: var(--text-muted);
+}
+.btn:disabled,
+.watcher-teams .btn[aria-disabled='true'] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-contrast);
+}
+.btn-primary:hover:not(:disabled) {
+  filter: brightness(1.08);
+  border-color: var(--accent);
+}
+.btn-danger {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: var(--danger-text);
+}
+.btn-danger:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+.btn-ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--text-muted);
+}
+.btn-ghost:hover:not(:disabled) {
+  color: var(--text);
+  border-color: transparent;
+  background: var(--accent-soft);
+}
+.btn-ghost.is-active {
+  color: var(--text);
+  background: var(--accent-soft);
+}
+.btn-small {
+  padding: 2px 10px;
+  font-size: 12px;
+}
+
+/* Status badges: tinted background, coloured text and a dot, never colour alone */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 10px 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--status-idle);
+  background: var(--status-idle-bg);
+}
+.badge-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.badge-working {
+  color: var(--status-working);
+  background: var(--status-working-bg);
+}
+.badge-helpers-running {
+  color: var(--status-helpers);
+  background: var(--status-helpers-bg);
+}
+.badge-needs-you {
+  color: var(--status-needs);
+  background: var(--status-needs-bg);
+}
+.badge-your-turn {
+  color: var(--status-turn);
+  background: var(--status-turn-bg);
+}
+/* A diamond, as in the list: no state is told by its colour alone. */
+.badge-needs-you .badge-dot {
+  border-radius: 1px;
+  transform: rotate(45deg);
+}
+.badge-not-started .badge-dot,
+.badge-ended .badge-dot {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px currentColor;
+}
+
+/* Dialogs, forms, toast */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 12, 16, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  z-index: 10;
+}
+.dialog {
+  width: 100%;
+  max-width: 480px;
+  max-height: 100%;
+  overflow-y: auto;
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: var(--shadow);
+}
+.dialog-title {
+  font-size: 18px;
+  font-weight: 650;
+  margin-bottom: 16px;
+}
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border: none;
+  padding: 0;
+  margin: 0;
+  font-weight: 500;
+}
+.field legend {
+  padding: 0;
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+.field input:not([type='radio']),
+.field select,
+.field textarea {
+  font: inherit;
+  font-weight: 400;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+}
+.radio {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-weight: 500;
+  padding: 6px 0;
+  cursor: pointer;
+}
+.radio input {
+  margin-top: 4px;
+}
+.note {
+  font-size: 13px;
+  color: var(--text-muted);
+  background: var(--surface);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+.inline-error {
+  color: var(--danger);
+  background: var(--danger-soft);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 13px;
+  margin: 4px 8px 6px;
+}
+.form .inline-error {
+  margin: 0;
+}
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+/* The one question about Slack. Its answers look alike: none of them is the right one. */
+.dialog:has(.slack-question) {
+  max-width: 560px;
+}
+.slack-question {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.slack-question-text {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.slack-question-text p,
+.slack-question-text ul,
+.slack-question-end p {
+  margin: 0;
+}
+.slack-question-text ul {
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.slack-answers {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.slack-answer {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.slack-answer:hover {
+  border-color: var(--text-muted);
+}
+.slack-answer-label {
+  font-weight: 600;
+}
+.slack-question-end {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.slack-question-end .btn {
+  flex: none;
+}
+.teams-field {
+  margin-top: 16px;
+}
+.teams-field > h3 {
+  margin: 0;
+  font-size: inherit;
+  font-weight: 600;
+}
+.teams-field > p {
+  margin: 4px 0 0;
+}
+.session-loads-plugins {
+  margin: 0;
+  padding: 0 0 0 16px;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  overflow-wrap: anywhere;
+}
+.teams-facts {
+  margin: 6px 0 10px;
+  padding-left: 18px;
+}
+.teams-facts > li + li {
+  margin-top: 4px;
+}
+.slack-scope {
+  border: none;
+  margin: 12px 0 0;
+  padding: 0;
+  min-width: 0;
+}
+.slack-scope legend {
+  padding: 0;
+  font-weight: 600;
+}
+.slack-scope-chosen {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.slack-scope-chosen .btn {
+  flex: none;
+}
+.slack-scope-chosen p {
+  margin: 0;
+}
+.slack-scope-chosen:has(.btn) {
+  margin: 8px 0;
+}
+.slack-scope-means {
+  display: block;
+  font-weight: 400;
+}
+/* Under every dialog and its overlay. App shows none while one is open; this is for the moment before that. */
+.toast {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 380px;
+  padding: 10px 12px 10px 16px;
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+}
+.toast-line {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+.toast-line > span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.toast-line > .btn {
+  flex: none;
+}
+.toast-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+.toast-actions > .group-toggle {
+  margin-right: auto;
+  min-height: 24px;
+}
+.toast-more {
+  max-height: min(280px, 40vh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.toast-merged {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
+}
+.toast-merged p {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.toast-merged p + p {
+  padding-left: 12px;
+}
+.toast-key {
+  font: 11px var(--font-code);
+  font-variant-ligatures: none;
+}
+
+/* The heading of a page that is no ticket: its name, and at the other end its state or its button. Settings has only the name. */
+.dash-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin-bottom: 12px;
+}
+.dash-title {
+  margin: 0;
+  font-size: 1.5em;
+}
+
+/* Watcher: pinned above the ticket lists, and its status panel. It stands where the other pages do. */
+.watcher-panel > * {
+  box-sizing: border-box;
+  max-width: 656px;
+  padding-inline: 32px;
+}
+.watcher-panel > .dash-header {
+  flex: none;
+  padding-top: 16px;
+}
+.watcher-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--status-idle);
+}
+.watcher-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.watcher-idle,
+.watcher-checking {
+  color: var(--status-turn);
+}
+.watcher-checking .watcher-dot {
+  border-radius: 2px;
+}
+.watcher-paused .watcher-dot {
+  background: transparent;
+  box-shadow: inset 0 0 0 2px currentColor;
+}
+.watcher-error,
+.watcher-stopped {
+  color: var(--status-needs);
+}
+.watcher-error .watcher-dot,
+.watcher-stopped .watcher-dot {
+  border-radius: 1px;
+  transform: rotate(45deg);
+}
+.watcher-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-bottom: 16px;
+  overflow: auto;
+}
+.watcher-buttons {
+  display: flex;
+  gap: 8px;
+}
+.watcher-alert {
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--status-needs-bg);
+  color: var(--status-needs);
+  font-weight: 600;
+}
+.watcher-facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 4px 16px;
+  margin: 0;
+}
+.watcher-facts dt {
+  color: var(--text-muted);
+}
+.watcher-facts dd {
+  margin: 0;
+}
+.watcher-teams {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+.watcher-teams > h2,
+.watcher-teams p {
+  margin: 0;
+}
+.watcher-teams p + p {
+  margin-top: 6px;
+}
+.teams-report {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+}
+.teams-report pre {
+  max-height: 260px;
+  margin: 8px 0 0;
+  padding: 10px 12px;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+/* The lines about the older days and about the model take no room while they say nothing, and stay in the page for a screen reader. */
+.watcher-older,
+.watcher-model {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+.watcher-older > p,
+.watcher-model > p {
+  margin: 0;
+}
+.watcher-older:has(> p:only-child:empty),
+.watcher-model:has(> p:only-child:empty) {
+  margin-bottom: -14px;
+}
+.watcher-older .watcher-buttons,
+.watcher-model .watcher-buttons {
+  flex-wrap: wrap;
+}
+.watcher-runs {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.watcher-run {
+  border: 1px solid var(--border);
+  border-left-width: 3px;
+  border-radius: 8px;
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow-wrap: anywhere;
+}
+.watcher-run p {
+  margin: 0;
+}
+.watcher-run-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+}
+.watcher-run-outcome {
+  font-weight: 600;
+}
+.watcher-run-success {
+  border-left-color: var(--status-turn);
+}
+.watcher-run-running {
+  border-left-color: var(--status-working);
+}
+.watcher-run-failed,
+.watcher-run-timeout {
+  border-left-color: var(--status-needs);
+}
+.watcher-run-ok-with-denials {
+  border-left-color: var(--status-helpers);
+}
+.watcher-run-error {
+  color: var(--status-needs);
+}
+.watcher-run-warning {
+  color: var(--text-muted);
+}
+
+/*
+ * Narrow screens (phones, small windows): everything stacks as header, ticket picker, dashboard, drawer.
+ * At 900 px and wider none of this applies, so the desktop layout is unchanged. The shell's own phone rules are in
+ * styles/shell.css.
+ */
+@media (max-width: 899px) {
+  .btn {
+    min-height: 44px;
+  }
+
+  /* The drawer: a 44 px bar, 60% of the screen when expanded. The inline height from dragging is ignored.
+     Stacked edge to edge, not the desktop's rounded inset. */
+  .drawer {
+    height: 44px !important;
+    min-height: 44px;
+    margin: 0;
+    border: 0;
+    border-top: 1px solid var(--border);
+    border-radius: 0;
+  }
+  .drawer.is-expanded {
+    height: 60dvh !important;
+  }
+  .drawer-handle {
+    display: none;
+  }
+  .drawer-header {
+    padding: 0 16px;
+    font-size: 13px;
+  }
+  .drawer:not(.is-expanded) .drawer-body {
+    display: none;
+  }
+  .term-host {
+    inset: 0 0 8px 12px;
+  }
+
+  .overlay {
+    padding: 16px;
+  }
+  .toast {
+    left: 16px;
+    right: 16px;
+    bottom: 60px;
+    max-width: none;
+  }
+  .toast-actions > .group-toggle {
+    min-height: 44px;
+  }
+}
+
+/* Graph tab */
+.graph-tab {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.graph-controls {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.graph-depth {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+.graph-depth-value {
+  font-weight: 600;
+  min-width: 1ch;
+}
+.graph-note {
+  margin: 0;
+}
+.graph-note.is-error {
+  color: var(--danger, #b91c1c);
+}
+.graph-stage {
+  position: relative;
+  flex: 1;
+  min-height: 160px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.graph-empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 24px;
+  text-align: center;
+}
+.graph-empty h2 {
+  margin: 0;
+  font-size: 16px;
+}
+.graph-empty p {
+  margin: 0;
+  max-width: 52ch;
+}
+.graph-command {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+}
+.graph-command code {
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  overflow-x: auto;
+  white-space: nowrap;
+}
+.graph-legend {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.graph-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.graph-legend .swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--tone);
+}
+.graph-legend .swatch.tone-changed {
+  --tone: var(--tone-changed);
+}
+.graph-legend .swatch.tone-impacted {
+  --tone: var(--tone-impacted);
+}
+.graph-legend .swatch.tone-neutral {
+  --tone: var(--tone-neutral);
+}
+.graph-legend .swatch.more {
+  width: auto;
+  height: auto;
+  padding: 0 5px;
+  border: 1px dashed var(--text-muted);
+  background: transparent;
+  font-size: 10px;
+}
+
+/* Worktrees view */
+.worktrees {
+  padding: 16px 32px;
+  max-width: 1100px;
+  box-sizing: border-box;
+  overflow-y: auto;
+  height: 100%;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.wt-done {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-bottom: 24px;
+}
+.wt-done > p {
+  margin: 0;
+}
+.wt-repo {
+  margin-bottom: 24px;
+}
+.wt-repo h2 {
+  font-size: 16px;
+  margin: 0 0 8px;
+}
+.wt-repo-path {
+  font-size: 12px;
+  font-weight: 400;
+  margin-left: 8px;
+  overflow-wrap: anywhere;
+}
+.wt-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.wt-table th {
+  text-align: left;
+  font-weight: 600;
+  color: var(--text-muted);
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--border);
+}
+.wt-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+.wt-chips {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.wt-chip {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  white-space: nowrap;
+  color: var(--status-idle);
+  background: var(--status-idle-bg);
+}
+.wt-chip.is-warn {
+  color: var(--status-needs);
+  background: var(--status-needs-bg);
+}
+.wt-actions {
+  white-space: nowrap;
+}
+.wt-actions .btn + .btn {
+  margin-left: 6px;
+}
+.wt-refusal {
+  margin: 6px 0 0;
+}
+.wt-output {
+  max-height: 240px;
+  margin: 8px 0 12px;
+  padding: 10px 12px;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-raised);
+  font: 12px/1.5 var(--font-code);
+  font-variant-ligatures: none;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.wt-output ~ .dialog-actions {
+  margin-top: 16px;
+}
+.wt-output:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+@media (max-width: 899px) {
+  .worktrees {
+    padding: 12px 16px;
+  }
+  .watcher-panel > * {
+    padding-inline: 0;
+  }
+  .watcher-panel > .dash-header {
+    padding-top: 0;
+  }
+  .wt-table,
+  .wt-table tbody,
+  .wt-table tr,
+  .wt-table td {
+    display: block;
+  }
+  .wt-table thead {
+    display: none;
+  }
+  .wt-table tr {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 6px 10px;
+    margin-bottom: 10px;
+    background: var(--surface);
+  }
+  .wt-table td {
+    border-bottom: none;
+    padding: 4px 0;
+  }
+  .wt-table td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+  .wt-actions .btn-small {
+    min-height: 44px;
+  }
+}
+.wt-table .btn-small {
+  white-space: nowrap;
+}
+
+/* Settings view */
+.settings {
+  /* The title and the two lines below it. What stands there changes and its height does not, or the page would move while somebody types. */
+  --settings-top: 84px;
+  padding: 0 32px 16px;
+  max-width: 720px;
+  box-sizing: border-box;
+  overflow-y: auto;
+  height: 100%;
+  /* Whoever goes to a field is not left with it behind the top. */
+  scroll-padding-top: calc(var(--settings-top) + 12px);
+}
+.settings-top {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  box-sizing: border-box;
+  height: var(--settings-top);
+  margin-bottom: 12px;
+  padding-top: 12px;
+  background: var(--bg);
+}
+.settings-top > .dash-title {
+  margin: 0;
+  line-height: 30px;
+}
+.settings-rule,
+.settings-names {
+  margin: 2px 0 0;
+  font-size: 13px;
+  line-height: 18px;
+}
+/* Where the page goes on behind it. In the accent it says too that this is no longer the rule. */
+.settings-top::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  border-bottom: 1px solid var(--border);
+}
+.settings-top:has(.settings-bar)::after {
+  border-color: var(--accent);
+}
+.settings-names {
+  font-weight: 500;
+}
+.settings-name {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--accent-ink);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+/* A very long name of a repo is cut, and said whole in the title of the button. */
+.settings-names .settings-name {
+  display: inline-block;
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+.settings-bar-actions {
+  position: absolute;
+  top: 12px;
+  right: 0;
+  display: flex;
+  gap: 8px;
+}
+.settings-bar-actions .btn[aria-disabled='true'] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+/* What comes with a press, or with a refusal, lies over the page. */
+.settings-others,
+.settings-refusal {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+}
+.settings-others {
+  margin: 4px 0 0;
+  padding: 8px 12px;
+  max-height: 50vh;
+  overflow-y: auto;
+  list-style: none;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-raised);
+  box-shadow: var(--shadow);
+  font-size: 13px;
+}
+.settings-others li {
+  padding: 4px 0;
+  overflow-wrap: anywhere;
+}
+.settings-others .settings-name {
+  text-align: left;
+}
+.settings-refusal {
+  background: var(--bg);
+}
+.settings-refusal .inline-error {
+  display: block;
+}
+/* Below 900 px a button is 44 px high, and what is not saved stands below it. */
+@media (max-width: 899px) {
+  .settings {
+    --settings-top: 98px;
+  }
+  .settings-top {
+    padding-top: 8px;
+  }
+  .settings-top > .dash-title {
+    line-height: 44px;
+  }
+  .settings-bar-actions {
+    top: 8px;
+  }
+}
+@media (max-width: 560px) {
+  .settings {
+    --settings-top: 116px;
+  }
+}
+.settings-section h2 {
+  font-size: 16px;
+  margin: 0 0 4px;
+}
+.settings-form {
+  margin-top: 12px;
+}
+.settings-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.settings-status {
+  margin: 12px 0 0;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.settings-ok {
+  margin: 6px 0 0;
+  font-size: 13px;
+}
+.settings-section {
+  margin-bottom: 28px;
+}
+.settings-repos {
+  list-style: none;
+  margin: 12px 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.settings-repos + p {
+  margin-bottom: 12px;
+}
+.settings-repo {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.settings-removed p {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+  font-size: 14px;
+}
+.settings-removed .btn {
+  margin-left: 6px;
+}
+.settings-repo-head,
+.settings-tool-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.settings-tool-row input {
+  flex: 1;
+  min-width: 0;
+}
+.settings-path {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+/* Below the answer about Slack, which is a group of its own. */
+.slack-scope + .field {
+  margin-block: 14px;
+}
+.left-out-chats {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.left-out-chats li {
+  margin-bottom: 6px;
+}
+.left-out-chats bdi {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.settings-tool {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 6px;
+}
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.settings-section > .field-group {
+  margin-top: 12px;
+}
+/* A field that says beside itself that it is not saved yet, or that it was. The room for it is always kept. */
+.save-field {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.save-field:has(> .save-mark) > label > span,
+.save-field:has(> .save-mark) > legend {
+  padding-right: 80px;
+}
+.save-mark {
+  position: absolute;
+  top: 0;
+  right: 0;
+  font-size: 12px;
+  line-height: 21px;
+}
+.radio + .save-mark {
+  top: 6px;
+}
+.not-saved::before {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.field-error {
+  margin: 0;
+}
+.settings-features {
+  list-style: none;
+  margin: 8px 0 12px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+}
+.section-note {
+  margin: 0 0 6px;
+}
+
+/* On/off switches (Ruling P28): a button with role="switch", whose track shows aria-checked. Keyboard focus keeps the
+   default accent outline (styles/focus.css). */
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+  border: none;
+  border-radius: 10px;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+.switch-track {
+  position: relative;
+  flex: none;
+  width: 30px;
+  height: 18px;
+  border-radius: 10px;
+  background: var(--surface-alt);
+  box-shadow: inset 0 0 0 1px var(--border);
+  transition: background-color 150ms ease-out;
+}
+.switch-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  transition:
+    transform 150ms ease-out,
+    background-color 150ms ease-out;
+}
+.switch[aria-checked='true'] .switch-track {
+  background: var(--accent);
+}
+.switch[aria-checked='true'] .switch-thumb {
+  transform: translateX(12px);
+  background: var(--accent-contrast);
+}
+.switch[aria-disabled='true'] {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+/* In a line of small text, as at the head of a conversation. */
+.switch.is-small {
+  padding: 0;
+  font-weight: 400;
+  color: inherit;
+  font-size: 11.5px;
+}
+.switch.is-small:hover,
+.switch.is-small[aria-checked='true'] {
+  color: var(--text);
+}
+.switch-field {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  margin: 8px 0 4px;
+}
+
+/* Settings → About (spec §5.10). */
+.about-block {
+  margin-top: 12px;
+}
+.about-block p {
+  margin: 6px 0 0;
+}
+.about-network {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.about-network li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.about-network code,
+.about-block .note code {
+  overflow-wrap: anywhere;
+}
+.about-choice {
+  border: none;
+  margin: 6px 0 0;
+  padding: 0;
+  min-width: 0;
+}
+.about-choice .radio {
+  padding: 2px 0;
+}
+.about-choice .radio:has(input:disabled) {
+  cursor: not-allowed;
+  color: var(--text-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .switch-track,
+  .switch-thumb {
+    transition: none;
+  }
+}

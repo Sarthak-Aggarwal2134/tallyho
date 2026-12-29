@@ -1,0 +1,121 @@
+/*
+ * The field for an answer under a Slack conversation (dashboard/SlackReply.tsx). It stands below what scrolls, in line with the
+ * messages' text, and grows with what is written, up to a few lines. What the user should read before he sends stands beside the button.
+ */
+.slack-reply {
+  flex: none;
+  /* As far to the right as the cards of the messages (styles/slack.css), which begin 10 px further to the left. */
+  max-width: calc(66ch - 10px);
+  padding: 8px 0 12px;
+}
+.t-head > .slack-reply {
+  padding: 0 0 6px;
+}
+.reply-where {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 12px;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+/* In the line itself, as wide as the name that it shows: in direct messages with threads he chooses there. */
+.reply-where > select {
+  field-sizing: content;
+  max-width: 100%;
+  padding: 1px 4px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  text-overflow: ellipsis;
+}
+.slack-reply > textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 52px;
+  max-height: min(220px, 28vh);
+  padding: 8px 10px;
+  resize: none;
+  field-sizing: content;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.5;
+}
+/* In the header of a started ticket it leaves the room to the messages until something is written. */
+.t-head > .slack-reply > textarea {
+  min-height: 38px;
+}
+.slack-reply > textarea:read-only {
+  color: var(--text-muted);
+}
+.reply-foot {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 4px 16px;
+  margin-top: 6px;
+}
+.reply-foot > .btn {
+  flex: none;
+}
+.reply-foot > .btn[aria-disabled='true'] {
+  opacity: 0.55;
+  cursor: default;
+}
+.reply-foot kbd {
+  margin-left: 4px;
+  font-size: 11px;
+}
+.reply-notes {
+  min-width: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+.reply-notes > p {
+  margin: 0;
+}
+.reply-notes > .is-warning {
+  font-weight: 600;
+  color: var(--status-needs);
+}
+/* What became of the last one, above the field: it is to be read before another goes. */
+.reply-mark {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin-bottom: 8px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: var(--surface);
+  font-size: 13px;
+}
+.reply-mark.is-unsure {
+  background: var(--status-needs-bg);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--status-needs) 30%, transparent);
+}
+.reply-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+/* Of several threads: folded under each. */
+.reply-fold {
+  padding: 6px 10px 0;
+}
+@media (max-width: 560px) {
+  .reply-foot {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .reply-foot > .btn {
+    align-self: flex-end;
+  }
+}

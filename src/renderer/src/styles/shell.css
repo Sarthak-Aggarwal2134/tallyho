@@ -1,0 +1,1263 @@
+/*
+ * The shell (spec §5.0): title bar, icon rail, sidebar on the window backdrop, floating panel, status bar.
+ * Reference: docs/mockups/v1.1/visual-direction-thread.html (.m-top, .m-rail, .m-side, .m-tiles, .m-row, .m-panel,
+ * .m-sb). Sizes snap to the type scale (10.5 / 11.5 / 12.5 / 14 px), the spacing scale and the radii (6 chips, 10 rows,
+ * tiles and controls, 12 panels). Every colour is a theme variable. Moved here from theme.css: "Shell", "Ticket list".
+ *
+ * Grounds for text on the backdrop: the backdrop itself, a tested surface (--bg-raised), or the "soft" fill
+ *   color-mix(in srgb, var(--text) 6%, color-mix(in srgb, var(--bg-raised) 50%, transparent))
+ * (half-way to --bg-raised, then a 6 % text tint), which keeps muted text at 4.5:1 or more in every built-in theme
+ * (tests/themeContrast.test.ts). A plain text tint on the backdrop does not in Light, so hovers on soft fields go to
+ * --bg-raised instead.
+ */
+
+/* Shell */
+.layout {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--backdrop-glow), var(--backdrop);
+  color: var(--text);
+}
+
+.banner {
+  margin: 0 8px 8px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--danger-soft);
+  color: var(--danger);
+  font-weight: 500;
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.workspace {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* The work area floats on the backdrop. */
+.panel {
+  margin: 0 8px 4px 0;
+  background: var(--bg);
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px var(--border), var(--shadow);
+  overflow: hidden;
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+/* TerminalHost: the terminal's one place in the panel. Each layout preset only places it (see the end of the file). */
+.term-slot {
+  position: relative;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+/* Side by side: drag the terminal column's right edge to resize it (TerminalHost renders it only there). Like the
+   drawer's top-edge handle it shows focus as a 2 px accent line, not an outline (an allow-listed indicator in
+   tests/renderer/shell.test.tsx). */
+.side-divider {
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  right: -6px;
+  width: 12px;
+  z-index: 3;
+  cursor: col-resize;
+}
+.side-divider:focus-visible,
+.list-divider:focus-visible {
+  outline: none;
+}
+/* The edge between the list and the page: in the room that the list leaves at its end, so it lies over no row and no scroll bar. */
+.list-divider {
+  position: relative;
+  flex: none;
+  width: 10px;
+  margin: 0 -1px 4px -9px;
+  z-index: 3;
+  cursor: col-resize;
+}
+/* Whoever drags one means the line, and no words beside it. */
+.divider {
+  touch-action: none;
+  user-select: none;
+}
+.side-divider:hover::after,
+.side-divider:focus-visible::after,
+.list-divider:hover::after,
+.list-divider:focus-visible::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 5px;
+  width: 2px;
+  border-radius: 1px;
+  background: var(--accent);
+}
+.list-divider:hover::after,
+.list-divider:focus-visible::after {
+  top: 12px;
+  bottom: 12px;
+}
+.side-divider:hover::after,
+.list-divider:hover::after {
+  opacity: 0.6;
+}
+
+/* Title bar: room for the traffic lights, a centred search, the model chip. The bar drags the window. */
+.titlebar {
+  height: 38px;
+  flex: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 420px) minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding: 0 12px;
+  font-size: 12.5px;
+  user-select: none;
+  -webkit-app-region: drag;
+  app-region: drag;
+}
+.titlebar.has-traffic-lights {
+  grid-template-columns: minmax(96px, 1fr) minmax(0, 420px) minmax(0, 1fr);
+}
+.titlebar-end {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  min-width: 0;
+}
+/* The layout switcher: icon-only presets on the same soft field as the search. */
+.titlebar .preset-switch {
+  flex: none;
+  background: color-mix(in srgb, var(--text) 6%, color-mix(in srgb, var(--bg-raised) 50%, transparent));
+}
+.search,
+.titlebar-chip,
+.titlebar button {
+  -webkit-app-region: no-drag;
+  app-region: no-drag;
+}
+
+.search {
+  position: relative;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--text) 6%, color-mix(in srgb, var(--bg-raised) 50%, transparent));
+  color: var(--text-muted);
+  transition: box-shadow 150ms ease-out, background-color 150ms ease-out;
+}
+.search:focus-within {
+  background: var(--bg-raised);
+  box-shadow: inset 0 0 0 1px var(--accent), 0 0 0 3px var(--accent-soft);
+}
+.search-input {
+  all: unset;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  color: var(--text);
+  font-size: 12.5px;
+  user-select: text;
+}
+.search-input::placeholder {
+  color: var(--text-muted);
+}
+/* The field's own ring shows focus. */
+.search-input:focus-visible {
+  outline: none;
+}
+.search-kbd {
+  flex: none;
+  font: 10.5px var(--font-code);
+  font-variant-ligatures: none;
+  color: var(--text-muted);
+}
+/* Wider than the field, as a line has to hold a sentence and who wrote it. */
+.search-results {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  width: min(640px, calc(100vw - 24px));
+  margin-left: calc(min(640px, 100vw - 24px) / -2);
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  max-height: min(70vh, 620px);
+  background: var(--bg-raised);
+  border-radius: 10px;
+  box-shadow: 0 0 0 1px var(--border), var(--shadow);
+}
+.search-filters {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px;
+  border-bottom: 1px solid var(--border);
+}
+.search-filter {
+  all: unset;
+  padding: 3px 9px;
+  border-radius: 6px;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.search-filter:hover {
+  color: var(--text);
+}
+.search-filter[aria-pressed='true'] {
+  background: var(--accent-soft);
+  color: var(--text);
+  font-weight: 600;
+}
+.search-count {
+  font-variant-numeric: tabular-nums;
+  font-weight: 400;
+}
+.search-hint {
+  margin-left: auto;
+  padding-right: 6px;
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+.search-hint kbd {
+  font: 10.5px var(--font-code);
+  font-variant-ligatures: none;
+}
+.search-list {
+  list-style: none;
+  margin: 0;
+  padding: 4px;
+  min-height: 0;
+  overflow-y: auto;
+}
+.search-result {
+  padding: 6px 8px;
+  border-radius: 6px;
+  color: var(--text);
+  cursor: pointer;
+}
+.search-result.is-active {
+  background: var(--accent-soft);
+}
+.search-line,
+.search-why {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.search-key {
+  flex: none;
+  max-width: 40%;
+  font: 11.5px var(--font-code);
+  font-variant-ligatures: none;
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.search-title,
+.search-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.search-tag {
+  flex: none;
+  margin-left: auto;
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+.search-why {
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.search-by {
+  flex: none;
+  max-width: 45%;
+  margin-left: auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* The line's soft fill leaves no room for muted words (tests/themeContrast.test.ts). */
+.search-result.is-active :is(.search-key, .search-why, .search-tag) {
+  color: var(--text);
+}
+/* A word that was found: heavier and underlined, so that it is not told by its colour alone. */
+.search mark {
+  background: none;
+  color: var(--text);
+  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 2.5px;
+}
+.search-empty {
+  padding: 6px 8px;
+  color: var(--text-muted);
+}
+
+.titlebar-chip {
+  max-width: 100%;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--text) 6%, color-mix(in srgb, var(--bg-raised) 50%, transparent));
+  color: var(--text-muted);
+  font: 11.5px var(--font-code);
+  font-variant-ligatures: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* The phone header (below 900 px): see the phone block at the end. */
+.app-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+/* The square that it is drawn in has air above and below: the line of the words stays as high as they are. */
+.app-mark {
+  flex: none;
+  width: 1.5em;
+  height: 1.5em;
+  margin: -0.25em 0;
+}
+.header-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* Icon rail */
+.rail {
+  width: 46px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 0 8px;
+}
+.rail-item {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color 150ms ease-out, background-color 150ms ease-out, box-shadow 150ms ease-out;
+}
+.rail-item:hover {
+  color: var(--text);
+  background: color-mix(in srgb, var(--text) 6%, color-mix(in srgb, var(--bg-raised) 50%, transparent));
+}
+.rail-item:active {
+  background: var(--bg-raised);
+}
+.rail-item.is-bottom {
+  margin-top: auto;
+}
+
+/* On the Settings button, in the rail and in the phone header, while something typed there is not saved. */
+.rail-item,
+.header-actions .btn {
+  position: relative;
+}
+.unsaved-dot {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* The selected style, shared by the rail, the repo tiles, the source pills and the ticket rows: the raised surface
+   with a thin ring and the 2 px accent bar (the thread) on its left edge. */
+.rail-item.is-active,
+.repo-tile.is-active,
+.filter-pill.is-active,
+.ticket-row.is-selected {
+  color: var(--text);
+  background: var(--bg-raised);
+  box-shadow: inset 2px 0 0 var(--accent), inset 0 0 0 1px var(--border);
+}
+
+.icon {
+  flex: none;
+}
+
+/* Sidebar, on the backdrop with no border. As wide as shell/Sidebar.tsx makes it. */
+.sidebar {
+  flex: none;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 2px 8px 8px 4px;
+  overflow: hidden;
+}
+
+/* Ticket list */
+.tickets {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  font-size: 12.5px;
+}
+
+.repo-tiles {
+  flex: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.repo-more {
+  position: relative;
+  min-width: 0;
+}
+.repo-more > .repo-tile {
+  width: 100%;
+}
+.repo-tile {
+  height: 46px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 0 4px;
+  border: 0;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--text) 6%, color-mix(in srgb, var(--bg-raised) 50%, transparent));
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 10.5px;
+  cursor: pointer;
+  transition: color 150ms ease-out, background-color 150ms ease-out, box-shadow 150ms ease-out;
+}
+.repo-tile:hover {
+  color: var(--text);
+  background: var(--bg-raised);
+}
+.repo-tile.is-more {
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.repo-name {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.repo-avatar {
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  border-radius: 6px;
+  /* Each repo wears one of the theme's six tints (--repo-tint-N, picked by a hash of its path); --accent-soft for the "+N" tile. */
+  background: var(--tint, var(--accent-soft));
+  color: var(--tint-ink, var(--accent));
+  font-size: 11.5px;
+  font-weight: 650;
+}
+.repo-tile.is-active .repo-avatar {
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+.repo-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: 40;
+  min-width: 160px;
+  max-width: 220px;
+  list-style: none;
+  margin: 0;
+  padding: 4px;
+  background: var(--bg-raised);
+  border-radius: 10px;
+  box-shadow: 0 0 0 1px var(--border), var(--shadow);
+}
+.repo-menu-item {
+  all: unset;
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  padding: 6px 8px;
+  border-radius: 6px;
+  color: var(--text);
+  font-size: 12.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.repo-menu-item:hover {
+  background: var(--accent-soft);
+}
+.repo-menu-item[aria-checked='true'] {
+  font-weight: 600;
+  box-shadow: inset 2px 0 0 var(--accent);
+}
+
+.side-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 6px 8px;
+}
+.side-title {
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.side-new {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 20px;
+  padding: 0 8px 0 6px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter 150ms ease-out;
+}
+.side-new:hover {
+  filter: brightness(1.08);
+}
+.side-new:active {
+  filter: brightness(0.95);
+}
+
+.filters {
+  flex: none;
+  display: flex;
+  gap: 4px;
+  padding: 0 4px 2px;
+  flex-wrap: wrap;
+}
+/* With Teams there are five: closer together they stand on one line of a list that has its first width. */
+.filters:has(> :nth-child(5)) {
+  gap: 0;
+}
+.filter-pill {
+  padding: 2px 8px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 11.5px;
+  cursor: pointer;
+  transition: color 150ms ease-out, background-color 150ms ease-out;
+}
+.filters:has(> :nth-child(5)) > .filter-pill {
+  padding-inline: 4px;
+  font-size: 11px;
+}
+.filter-pill:hover {
+  color: var(--text);
+}
+/* Not tried with the real thing yet: beside a name, and small enough not to shout. */
+.beta-tag {
+  flex: none;
+  padding: 1px 6px;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px var(--border);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+.beta-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.beta-head > :is(h2, h3) {
+  margin: 0;
+}
+.beta-head:has(> .section-title) {
+  padding-bottom: 8px;
+}
+.beta-head > .section-title {
+  padding: 0;
+}
+/* It takes no room: the five pills just fit into one line. */
+.beta-mark {
+  display: inline-block;
+  width: 0;
+  overflow: visible;
+  text-indent: 1px;
+  font-size: 9px;
+  vertical-align: super;
+  line-height: 0;
+}
+/* The colour that the tiles of this app have in the list. */
+.pill-from {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 5px;
+  border-radius: 2px;
+  vertical-align: 1px;
+  /* All of it in the colour itself: at this size a tint is no colour. */
+  box-shadow: inset 0 0 0 6px currentColor;
+}
+.filters:has(> :nth-child(5)) .pill-from {
+  margin-right: 3px;
+}
+.filter-note {
+  flex: none;
+  padding: 6px 8px 0;
+  color: var(--text-muted);
+  font-size: 11.5px;
+}
+
+/* The groups scroll on their own under the tiles, header and pills. */
+.ticket-groups {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding-bottom: 8px;
+}
+.group-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 12px 8px 6px;
+  color: var(--text-muted);
+  font: 600 10.5px/1 var(--font-code);
+  font-variant-ligatures: none;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+.group-count {
+  color: var(--text);
+  font-weight: 500;
+}
+/* "14 (bubble) 1 (dot)" stays on one line: the heading is as wide as the list, so its end and the gaps give a little. */
+.group-label:has(> .group-elsewhere) {
+  padding-right: 0;
+}
+.group-elsewhere {
+  all: unset;
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-left: -1px;
+  border-radius: 4px;
+  color: var(--text);
+  font-weight: 500;
+  letter-spacing: normal;
+  cursor: pointer;
+}
+.group-elsewhere > .icon {
+  color: var(--status-needs);
+  fill: currentColor;
+}
+/* At least 24 px for the pointer, which take no room: up to the number before it, and not over the dot after it. */
+.group-elsewhere::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -8px -2px -6px -5px;
+  border-radius: 6px;
+}
+.group-elsewhere:hover::before {
+  background: color-mix(in srgb, var(--text) 6%, color-mix(in srgb, var(--bg-raised) 50%, transparent));
+}
+.group-elsewhere:focus-visible {
+  outline-offset: 1px;
+}
+.group-elsewhere + .unread-dot {
+  margin-left: -2px;
+}
+.group-toggle {
+  all: unset;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+.group-toggle:hover {
+  color: var(--text);
+}
+.group-toggle::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  margin: 0 2px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform 150ms ease-out;
+}
+.group-toggle.is-open::before {
+  transform: rotate(45deg);
+}
+.groups-empty {
+  padding: 12px 8px;
+  color: var(--text-muted);
+}
+
+.ticket-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.ticket-row {
+  border-radius: 10px;
+  transition: background-color 150ms ease-out, box-shadow 150ms ease-out;
+}
+.ticket-row:hover {
+  background: color-mix(in srgb, var(--text) 6%, color-mix(in srgb, var(--bg-raised) 50%, transparent));
+}
+.ticket-main {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+  padding: 8px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.row-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+/* Positioned, so that the text for screen readers in it scrolls with the list. */
+.row-meta {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  color: var(--text-muted);
+  font-size: 11.5px;
+  /* One line of it, whichever fonts stand in there. */
+  height: 1.5em;
+}
+/* The key and the words of Jira stand on one line, whichever fonts the two are in: each sits at another height in its own line. */
+.row-key,
+.row-jira {
+  align-self: baseline;
+}
+.row-key {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-code);
+  font-variant-ligatures: none;
+}
+/* Who wrote in Slack, or the channel in that place: words, and not a key. */
+.row-key.is-person {
+  color: var(--text);
+  font-family: inherit;
+  font-weight: 600;
+}
+/* What Jira says of a ticket: in the space that the key and the age leave, so that the key beside it stays whole. */
+.row-jira {
+  /* A little nearer to the key than the rest of the line: "Not listed" has room beside a key of eleven characters. */
+  margin-left: -2px;
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* Where the ticket is from: a sign on a tile in the colour of that app, which each theme has of its own (sourceColors() in shared/theme.ts). */
+.row-source {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: -1px;
+  border-radius: 6px;
+}
+.row-source.is-slack,
+.pill-from.is-slack {
+  color: var(--source-slack);
+  background: var(--source-slack-bg);
+}
+.row-source.is-teams,
+.pill-from.is-teams {
+  color: var(--source-teams);
+  background: var(--source-teams-bg);
+}
+.row-source.is-jira,
+.pill-from.is-jira {
+  color: var(--source-jira);
+  background: var(--source-jira-bg);
+}
+.row-source.is-manual,
+.pill-from.is-manual {
+  color: var(--source-manual);
+  background: var(--source-manual-bg);
+}
+/* The title, and at its end the mark of the Slack threads attached to the ticket. */
+.row-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.row-line .ticket-title {
+  flex: 1;
+  min-width: 0;
+}
+.row-thread {
+  display: inline-flex;
+  flex: none;
+  color: var(--text-muted);
+}
+/* Somebody waits in there: filled, so that it is told by its shape as well as by its colour. On a tile the shape alone says it. */
+.row-thread.is-waiting {
+  color: var(--status-needs);
+}
+.is-waiting > .icon {
+  fill: currentColor;
+}
+/* Words for the status; only the phone strip shows them, where the group labels are hidden. */
+.row-status {
+  display: none;
+  flex: none;
+  font: 10.5px var(--font-code);
+  font-variant-ligatures: none;
+  color: var(--text-muted);
+}
+.row-age {
+  flex: none;
+  margin-left: auto;
+  font: 10.5px var(--font-code);
+  font-variant-ligatures: none;
+}
+.ticket-title {
+  display: block;
+  color: var(--text);
+  font-size: 12.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* A Slack message, in a row, as a title and in the Start window: two lines, then an ellipsis. */
+.two-lines {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+/* Not the message: bold words are wider, so it would wrap anew and move the rows below. */
+.ticket-row.is-selected .ticket-title:not(.two-lines) {
+  font-weight: 600;
+}
+
+/* Status dots: colour plus shape plus words (the dot's label and the group), never colour alone. */
+.row-dot {
+  width: 7px;
+  height: 7px;
+  flex: none;
+  margin-top: 5px;
+  border-radius: 50%;
+  background: var(--status-idle);
+}
+.dot-working,
+.dot-helpers-running {
+  background: var(--status-working);
+}
+.dot-needs-you {
+  border-radius: 1px;
+  background: var(--status-needs);
+  transform: rotate(45deg);
+}
+.dot-your-turn {
+  background: var(--status-turn);
+}
+.dot-not-started,
+.dot-ended {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--status-idle);
+}
+
+/* Older views still use these headings (Watcher panel). */
+.section-title {
+  font-size: 11px;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  padding: 0 0 8px;
+}
+
+/* Status bar, under the panel on the backdrop */
+.statusbar {
+  height: 24px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 12px;
+  color: var(--text-muted);
+  font: 10.5px/1 var(--font-code);
+  font-variant-ligatures: none;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.sb-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.sb-spacer {
+  flex: 1;
+}
+.sb-dot {
+  display: inline-flex;
+  flex: none;
+}
+.sb-dot .watcher-dot {
+  width: 6px;
+  height: 6px;
+}
+.sb-dot.is-needs {
+  width: 6px;
+  height: 6px;
+  border-radius: 1px;
+  background: var(--status-needs);
+  transform: rotate(45deg);
+}
+/* The watcher's on/off switch (Ruling P28): plain status bar text that takes a click. Its focus outline sits on its
+   edge, so the 24 px bar does not clip it. */
+.sb-switch {
+  height: 20px;
+  margin: 0 -4px;
+  padding: 0 4px;
+  border: none;
+  border-radius: 6px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  transition:
+    color 150ms ease-out,
+    background-color 150ms ease-out;
+}
+.sb-switch:hover:not([aria-disabled='true']) {
+  color: var(--text);
+  background: var(--surface);
+}
+.sb-switch[aria-disabled='true'] {
+  cursor: default;
+}
+.sb-switch:focus-visible {
+  outline-offset: 0;
+}
+.sb-text {
+  max-width: 240px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .search,
+  .rail-item,
+  .repo-tile,
+  .side-new,
+  .filter-pill,
+  .ticket-row,
+  .group-toggle::before,
+  .sb-switch {
+    transition: none;
+  }
+}
+
+/*
+ * Layout presets (spec §5.2), desktop only: App sets none of these classes below 900 px, and this block does not apply
+ * there either. The panel always holds `main` and then the terminal's slot (TerminalHost), plus Flip's switch first in
+ * Flip. A preset only places them with grid areas and hides one face in Flip, so the terminal is never moved in the
+ * DOM, which would remount xterm.
+ */
+@media (min-width: 900px) {
+  /* Dashboard first (v1): the dashboard, then the terminal inset at the height dragged on its top edge. */
+  .layout-dashboard-first .workspace {
+    display: grid;
+    grid-template: 'main' minmax(0, 1fr) 'term' auto / minmax(0, 1fr);
+  }
+  .layout-dashboard-first .main,
+  .layout-side-by-side .main {
+    grid-area: main;
+  }
+  .layout-dashboard-first .term-slot,
+  .layout-side-by-side .term-slot {
+    grid-area: term;
+  }
+
+  /* Side by side: ticket list | Claude Code | dashboard. The terminal column is as wide as TerminalHost makes it, and the
+     divider on its right edge resizes it. Folded (⌘J), the terminal is its bar under the dashboard, as in Dashboard first. */
+  .layout-side-by-side .workspace {
+    display: grid;
+    grid-template: 'term main' minmax(0, 1fr) / auto minmax(0, 1fr);
+  }
+  .layout-side-by-side.term-folded .workspace {
+    grid-template: 'main' minmax(0, 1fr) 'term' auto / minmax(0, 1fr);
+  }
+  .layout-side-by-side:not(.term-folded) .drawer {
+    flex: 1;
+    min-height: 0;
+    margin: 12px 0 12px 12px;
+  }
+
+  /* Flip: one face at a time under the switch. Both stay laid out at full size, so the terminal keeps its columns and the
+     diagrams their fit. The hidden one is invisible (opacity too: React Flow sets `visibility: visible` on its nodes),
+     and App and TerminalHost make it inert, so it takes no clicks and is out of the tab order. Its endless animations
+     (styles/motion.css) stand still. */
+  .layout-flip .workspace {
+    display: grid;
+    grid-template: 'flip' auto 'view' minmax(0, 1fr) / minmax(0, 1fr);
+  }
+  .layout-flip .main,
+  .layout-flip .term-slot {
+    grid-area: view;
+  }
+  .layout-flip .drawer {
+    flex: 1;
+    min-height: 0;
+  }
+  .layout-flip.flip-terminal .main,
+  .layout-flip.flip-dashboard .term-slot {
+    visibility: hidden;
+    opacity: 0;
+    --endless: paused;
+  }
+  .flip-bar {
+    grid-area: flip;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+  }
+  .flip-kbd {
+    font: 10.5px var(--font-code);
+    font-variant-ligatures: none;
+    color: var(--text-muted);
+  }
+}
+
+/*
+ * Narrow screens (phones, small windows): the stacked v1 layout with the same tokens. No rail, status bar, backdrop
+ * or floating panel (App renders neither the rail nor the status bar): header, ticket strip, dashboard, drawer.
+ */
+@media (max-width: 899px) {
+  .layout {
+    background: var(--bg);
+  }
+  .titlebar.is-phone {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px 8px;
+    height: auto;
+    padding: 8px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  /* In a narrow macOS window this header is still the only place to drag the window from, and the traffic lights
+     sit at its top left. The name alone makes room for them: a line below it has the whole width. */
+  .titlebar.is-phone.has-traffic-lights > .app-name {
+    margin-left: 68px;
+  }
+  /* Two rings with numbers are wider than a very narrow window: then a line more, and nothing is cut off. */
+  .header-actions {
+    flex-wrap: wrap;
+    gap: 0;
+  }
+  .header-actions .btn {
+    padding: 6px 5px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .app-name {
+    font-size: 14px;
+  }
+  .banner {
+    margin: 0;
+    border-radius: 0;
+    padding: 10px 16px;
+  }
+
+  .body {
+    flex-direction: column;
+  }
+  .sidebar {
+    width: 100%;
+    flex: none;
+    padding: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    border-bottom: 1px solid var(--border);
+    -webkit-overflow-scrolling: touch;
+  }
+  .tickets {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 8px 16px;
+    width: max-content;
+    min-width: 100%;
+  }
+  .repo-tiles,
+  .side-head,
+  .filters,
+  .filter-note,
+  .group-label {
+    display: none;
+  }
+  .ticket-groups {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 0;
+    overflow: visible;
+  }
+  .ticket-section {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 8px;
+  }
+  /* What folds stays reachable: its toggle shows in the strip. */
+  .ticket-section.is-mentions > .group-label,
+  .ticket-section.is-done > .group-label {
+    display: flex;
+    padding: 0;
+  }
+  /* The whole 44 px row is the tap target, not just the text. */
+  .ticket-section.is-mentions .group-toggle,
+  .ticket-section.is-done .group-toggle {
+    box-sizing: border-box;
+    min-height: 44px;
+    padding: 0 8px;
+  }
+  .row-status {
+    display: inline;
+  }
+  .ticket-list {
+    flex-direction: row;
+    gap: 8px;
+  }
+  .ticket-row {
+    width: 232px;
+    flex: none;
+    background: var(--bg-raised);
+    box-shadow: inset 0 0 0 1px var(--border);
+    scroll-margin-inline: 16px;
+  }
+  .ticket-row.is-selected {
+    box-shadow: inset 2px 0 0 var(--accent), inset 0 0 0 1px var(--accent);
+  }
+  .ticket-main {
+    min-height: 44px;
+  }
+  .groups-empty {
+    padding: 12px 0;
+  }
+
+  .panel {
+    margin: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .workspace {
+    flex: 1;
+    min-height: 0;
+  }
+}
+
+/* The Slack group that a row is there for, below its words; and the sign of one on any other row. */
+.row-group {
+  display: flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 5px;
+  max-width: 100%;
+  margin-top: 4px;
+  padding: 1px 8px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text-muted);
+  font-size: 11px;
+}
+.row-group > svg {
+  flex: none;
+}
+.row-group-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.row-group-sign {
+  display: inline-flex;
+  color: var(--text-muted);
+}

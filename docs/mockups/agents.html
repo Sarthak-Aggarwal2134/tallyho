@@ -1,0 +1,100 @@
+<style>
+  .pane { border:1px solid var(--border); border-radius:8px; background:var(--bg-primary); padding:10px; font-size:11px; color:var(--text-primary); min-height:290px; overflow:hidden; }
+  .pane .hdr { display:flex; gap:5px; margin-bottom:8px; }
+  .pane .tab { padding:2px 7px; border:1px solid var(--border); border-radius:4px; font-size:10px; }
+  .pane .tab.on { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .muted { color:var(--text-tertiary); }
+  .st { font-size:9px; padding:1px 5px; border-radius:8px; margin-left:4px; white-space:nowrap; }
+  .st.done { background:color-mix(in srgb, var(--success) 25%, transparent); }
+  .st.run { background:color-mix(in srgb, var(--warning) 30%, transparent); }
+  .st.wait { background:color-mix(in srgb, var(--text-tertiary) 25%, transparent); }
+  /* tree */
+  .tr { border-left:2px solid var(--border); margin-left:8px; padding-left:8px; }
+  .ag { padding:4px 6px; border-radius:5px; margin:3px 0; background:var(--bg-secondary); }
+  .ag .what { font-size:10px; color:var(--text-secondary); margin-top:2px; }
+  .ag .now { font-size:10px; font-family:ui-monospace,Menlo,monospace; color:var(--text-tertiary); }
+  /* timeline */
+  .lane { display:flex; align-items:center; margin:5px 0; }
+  .lane .nm { width:34%; font-size:10px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .lane .trk { flex:1; position:relative; height:14px; background:var(--bg-secondary); border-radius:3px; }
+  .lane .bar { position:absolute; top:2px; height:10px; border-radius:3px; }
+  .b-done { background:var(--success); } .b-run { background:var(--warning); }
+  .tick { position:absolute; top:0; width:2px; height:14px; background:var(--text-primary); opacity:.35; }
+  .axis { display:flex; justify-content:space-between; margin-left:34%; font-size:9px; color:var(--text-tertiary); }
+  /* flow */
+  .flow { display:flex; flex-direction:column; align-items:center; gap:4px; }
+  .box { border:1px solid var(--border); border-radius:6px; padding:4px 7px; background:var(--bg-secondary); font-size:10px; text-align:center; max-width:150px; }
+  .box.main { border-color:var(--accent); }
+  .lvl { display:flex; gap:6px; justify-content:center; flex-wrap:wrap; }
+  .arr { color:var(--text-tertiary); font-size:12px; line-height:1; }
+</style>
+
+<h2>Agent map: which view shows the orchestration best?</h2>
+<p class="subtitle">Same session in all three: the main Claude sent out three helpers, and one of them sent out a helper of its own. Each row or box shows what the helper was asked to do and what it is looking at right now (from its tool calls). Clicking a helper would open a short summary of what it found.</p>
+
+<div class="cards">
+
+  <div class="card" data-choice="tree" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div class="pane">
+        <div class="hdr"><span class="tab on">Agents</span><span class="tab">Graph</span><span class="tab">Why/Impact</span></div>
+        <div class="ag"><b>Main session</b><span class="st run">working</span><div class="now">⏺ Edit client.py</div></div>
+        <div class="tr">
+          <div class="ag">Explore<span class="st done">done · 1m 10s</span><div class="what">Find every caller of retry()</div><div class="now">read 14 files · found 3 callers</div></div>
+          <div class="ag">Plan<span class="st done">done · 40s</span><div class="what">Design a backoff that stops on 429</div></div>
+          <div class="ag">general-purpose<span class="st run">working · sonnet</span><div class="what">Run the retry tests and report failures</div><div class="now">⏺ Bash pytest tests/test_retry.py</div></div>
+          <div class="tr">
+            <div class="ag">Explore<span class="st wait">queued</span><div class="what">Check how orders API handles timeouts</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>A · Tree</h3>
+      <p>Who sent out whom, as an indented list. Easiest to read and works on narrow screens, but it doesn't show what ran at the same time.</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="timeline" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div class="pane">
+        <div class="hdr"><span class="tab on">Agents</span><span class="tab">Graph</span><span class="tab">Why/Impact</span></div>
+        <div class="lane"><div class="nm"><b>Main session</b></div><div class="trk"><div class="bar b-run" style="left:0;width:100%"></div><div class="tick" style="left:20%"></div><div class="tick" style="left:55%"></div><div class="tick" style="left:80%"></div></div></div>
+        <div class="lane"><div class="nm">Explore · callers of retry()</div><div class="trk"><div class="bar b-done" style="left:8%;width:30%"></div></div></div>
+        <div class="lane"><div class="nm">Plan · backoff design</div><div class="trk"><div class="bar b-done" style="left:10%;width:18%"></div></div></div>
+        <div class="lane"><div class="nm">general · run retry tests</div><div class="trk"><div class="bar b-run" style="left:45%;width:55%"></div></div></div>
+        <div class="lane"><div class="nm">&nbsp;&nbsp;└ Explore · orders timeouts</div><div class="trk"><div class="bar b-run" style="left:70%;width:30%"></div></div></div>
+        <div class="axis"><span>0m</span><span>1m</span><span>2m</span><span>3m now</span></div>
+        <p class="muted" style="font-size:10px;margin-top:10px">Hover a bar: task, model, files it read. Ticks on the main lane = when results came back.</p>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>B · Timeline</h3>
+      <p>One lane per helper over time, like a Gantt chart. Shows what ran in parallel and what's slow. The "what is it looking at" detail moves into hover.</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="flow" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div class="pane">
+        <div class="hdr"><span class="tab on">Agents</span><span class="tab">Graph</span><span class="tab">Why/Impact</span></div>
+        <div class="flow">
+          <div class="box main"><b>Main session</b><br><span class="muted">Edit client.py</span></div>
+          <div class="arr">↙ ↓ ↘</div>
+          <div class="lvl">
+            <div class="box">Explore ✓<br><span class="muted">callers of retry()</span></div>
+            <div class="box">Plan ✓<br><span class="muted">backoff design</span></div>
+            <div class="box" style="border-color:var(--warning)">general …<br><span class="muted">run retry tests</span></div>
+          </div>
+          <div class="arr" style="margin-left:110px">↓</div>
+          <div class="lvl" style="margin-left:110px"><div class="box" style="opacity:.7">Explore · queued<br><span class="muted">orders timeouts</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>C · Flow diagram</h3>
+      <p>Boxes and arrows, closest to an orchestration picture. Looks the best with a few helpers but gets messy with many, and takes the most room.</p>
+    </div>
+  </div>
+
+</div>

@@ -1,0 +1,326 @@
+/* The board in the Graph tab (dashboard/board/): the page around it, what is said of its drawing, and the card of a line. The board itself has its look in
+   boardStory.css and boardViews.css. */
+/* The five columns take more room than a page to read. What is above them keeps its width and its place, as over Why / Impact: "Story" is a
+   narrower page, and the switch must not move away under the pointer. The line below the tabs goes on over the wider page. */
+.dashboard:has(> .tab-panel > .board-page) {
+  max-width: 1480px;
+}
+.dashboard > .tab-panel.is-scroll:has(> .board-page) {
+  margin-top: -1px;
+  background: linear-gradient(var(--border), var(--border)) 1100px 0 / 100% 1px no-repeat;
+}
+.dashboard:has(> .tab-panel > .board-page) > :not(.tab-panel) {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1100px;
+}
+.dashboard:has(> .tab-panel > .board-page) > .head-lines {
+  width: auto;
+  max-width: 1056px;
+}
+.board-page {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: 0 6px 12px;
+}
+.board-page :is(p, h2, h3, h4, ul, ol, dl, dd) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.board-page.is-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding-top: 48px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* What there is to say about the drawing itself */
+.board-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  margin-top: 14px;
+  padding: 9px 12px 9px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-raised);
+  font-size: 14px;
+}
+.board-told {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.board-line .board-told {
+  flex: 1 1 300px;
+}
+.board-page .why-error {
+  font-size: inherit;
+  color: var(--danger-ink);
+}
+.board-doing .live-dot {
+  color: var(--text-muted);
+}
+.board-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+.board-line .board-buttons {
+  margin-left: auto;
+}
+.board-costs {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.board-doing {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 10px;
+  color: var(--text-muted);
+  font-size: 13.5px;
+  overflow-wrap: anywhere;
+}
+.board-none-yet {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 62ch;
+  padding: 28px 16px 24px;
+  font-size: 15px;
+}
+.board-none-yet > h2 {
+  font-size: 27px;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+}
+.board-status {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+/* Several services */
+.board-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 18px;
+}
+.board-tabs button {
+  min-height: 34px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: none;
+  font: inherit;
+  font-size: 14px;
+  color: var(--text-muted);
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.board-tabs button:hover {
+  color: var(--text);
+}
+.board-tabs button[aria-selected='true'] {
+  border-color: var(--border);
+  background: var(--bg-raised);
+  color: var(--text);
+  font-weight: 500;
+}
+.board-place,
+.board-type,
+.board-name code,
+.line-how {
+  font: 500 12.5px/1.42 var(--font-code);
+  font-variant-ligatures: none;
+}
+/* The name has the row, and the type what is left of it: it is cut first. The card has it whole. */
+.board-name {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.board-name code {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.board-type {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text-muted);
+  text-align: end;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.line-values .is-changed dd {
+  color: var(--glow-ink);
+  font-weight: 600;
+}
+.line-values .is-fails dd {
+  color: var(--danger-ink);
+  font-weight: 600;
+}
+/* The cross stays beside a word that takes a line of its own. */
+.line-values .is-fails dd {
+  display: flex;
+  align-items: baseline;
+}
+.line-values .is-fails svg {
+  flex: none;
+}
+.board-place {
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-muted);
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+button.board-place {
+  cursor: pointer;
+}
+button.board-place:hover {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.board-none {
+  color: var(--text-muted);
+}
+
+.board-example {
+  flex: none;
+  margin-inline-end: 6px;
+  padding: 2px 9px;
+  border: 1px solid currentcolor;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+/* All of one line */
+.dialog:has(.line-all) {
+  position: relative;
+  max-width: 640px;
+}
+.dialog:has(.line-all) > .dialog-title {
+  padding-right: 84px;
+  overflow-wrap: anywhere;
+}
+.line-close {
+  position: absolute;
+  top: 20px;
+  right: 16px;
+}
+.line-all {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.line-all :is(p, h3, ul, dl, dd, li) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.line-all h3 {
+  margin-bottom: 6px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.line-how {
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: var(--surface);
+}
+.line-values {
+  display: grid;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.line-values > li {
+  padding: 8px 12px;
+}
+.line-values > li + li {
+  border-top: 1px solid var(--border);
+}
+.line-values .board-type {
+  overflow: visible;
+  flex: none;
+  max-width: 50%;
+  margin-inline-start: auto;
+  white-space: normal;
+}
+.line-values dl {
+  margin-top: 3px;
+}
+.line-values.is-code dd {
+  font: 500 12.5px/1.5 var(--font-code);
+  font-variant-ligatures: none;
+}
+.line-values.is-code dl {
+  margin-top: 0;
+}
+.line-values dl > div {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  gap: 0 10px;
+}
+.line-values dt {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.line-values dd > svg {
+  margin-inline-end: 4px;
+  vertical-align: -2px;
+}
+.line-wrong {
+  display: grid;
+  gap: 5px;
+}
+.line-sample {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* The button beside "Board" and "Story", which leads to the drawing of every function and back */
+.graph-functions {
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  font: inherit;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.graph-functions:hover {
+  color: var(--text);
+}
+.graph-functions.is-on {
+  background: var(--surface-alt);
+  color: var(--text);
+}
+@media (max-width: 899px) {
+  .board-page {
+    padding: 0;
+  }
+  .board-tabs button {
+    min-height: 44px;
+  }
+}

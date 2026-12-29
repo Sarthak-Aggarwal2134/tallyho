@@ -1,0 +1,194 @@
+/*
+ * How full Claude's memory is (memory/): the meter at the end of the line above a ticket's title, its small bar in the header of a column, the
+ * line after a shortening, and what was kept. Amber and red never stand alone: the header has the number, a column a sign.
+ */
+.memory-meter {
+  all: unset;
+  box-sizing: border-box;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 24px;
+  /* The line is no higher for it, as with the chips before it. */
+  margin: -5px -6px -5px 0;
+  padding: 0 6px;
+  border-radius: 6px;
+  color: var(--text);
+  font: 500 11.5px/1 var(--font-text);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.memory-meter.is-unknown {
+  color: var(--text-muted);
+}
+.memory-meter:hover,
+.memory-meter[aria-expanded='true'] {
+  box-shadow: inset 0 0 0 1px var(--border);
+  background: var(--bg-raised);
+}
+/* `all: unset` takes the page's focus outline away too. */
+.memory-meter:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.memory-bar {
+  --memory-tone: var(--text-muted);
+  flex: none;
+  width: 34px;
+  height: 5px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: color-mix(in srgb, currentcolor 22%, transparent);
+}
+.memory-bar.is-high {
+  --memory-tone: var(--warning);
+}
+.memory-bar.is-full {
+  --memory-tone: var(--danger);
+}
+.memory-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--memory-tone);
+}
+/* Nothing is known: no line that could be read as an empty one. */
+.memory-bar.is-unknown {
+  height: 2px;
+  border-radius: 0;
+  background: repeating-linear-gradient(90deg, var(--memory-tone) 0 2px, transparent 2px 6px);
+}
+
+/* In the terminal's colours, as all of a column's header. */
+.column-memory {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--terminal-fg);
+  font-weight: 650;
+}
+.column-memory > .memory-bar {
+  width: 26px;
+}
+.column-memory > .memory-bar:not(.is-high, .is-full) {
+  --memory-tone: var(--terminal-muted);
+}
+
+.memory-card {
+  margin-top: 8px;
+}
+.memory-card > p + p {
+  margin-top: 8px;
+}
+.memory-card h3 {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.memory-card ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 6px 0 0 -8px;
+  padding: 0;
+  list-style: none;
+}
+
+/* The title and the button stay, and what was kept scrolls between them. */
+.dialog:has(.checkpoint) {
+  display: flex;
+  flex-direction: column;
+  max-width: 680px;
+  overflow: hidden;
+}
+.checkpoint {
+  min-height: 0;
+  margin: 0 -24px;
+  padding: 0 24px 4px;
+  overflow-y: auto;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.checkpoint h3 {
+  margin: 18px 0 8px;
+  font-size: 13px;
+  font-weight: 650;
+}
+.checkpoint :is(ol, dl) {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.checkpoint > ol + p {
+  margin-top: 8px;
+}
+.checkpoint dt {
+  font-weight: 600;
+}
+.checkpoint dd {
+  margin: 0;
+  white-space: pre-wrap;
+}
+.checkpoint > .fold {
+  margin-top: 14px;
+}
+.kept-command {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  gap: 1px 6px;
+}
+.kept-command > code {
+  font: 12px/1.5 var(--font-code);
+  font-variant-ligatures: none;
+  white-space: pre-wrap;
+}
+.kept-sign {
+  color: var(--text-muted);
+  font-weight: 650;
+}
+.is-well > .kept-sign {
+  color: var(--success);
+}
+:is(.is-failed, .is-cut-off) > .kept-sign {
+  color: var(--danger);
+}
+.kept-end {
+  grid-column: 2;
+  color: var(--text-muted);
+  font-size: 11.5px;
+}
+.kept-summary {
+  white-space: pre-wrap;
+}
+
+@media (max-width: 899px) {
+  /* What has no room beside the chips goes below them, whole. What stands before them gives way first. */
+  .t-eyebrow:has(> .memory-meter) {
+    flex-wrap: wrap;
+    row-gap: 10px;
+  }
+  .t-eyebrow:has(> .memory-meter) > .t-eyebrow-rest {
+    flex-basis: 0;
+  }
+  .memory-meter {
+    min-height: 32px;
+    margin-right: 0;
+  }
+  /* The number is in the words. */
+  .memory-meter > .memory-bar {
+    display: none;
+  }
+}
+@media (max-width: 480px) {
+  .t-eyebrow:has(> .memory-meter) > .rule {
+    display: none;
+  }
+}

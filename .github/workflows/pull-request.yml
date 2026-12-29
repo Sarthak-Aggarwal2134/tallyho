@@ -1,0 +1,33 @@
+name: Pull request
+
+# It runs the code of the pull request, so it gets no secret and may only read. Never make this `pull_request_target`.
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pull-request-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci
+      - run: node scripts/check-public.mjs
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npx vitest run --project node
+      - run: npx vitest run --project renderer
+      # Not here: --project node-spawn. Those tests start real git, terminals and local servers, run one file at a time and are
+      # sensitive to a slow machine. They have not been tried on a runner of GitHub's, so they run on the author's machine.

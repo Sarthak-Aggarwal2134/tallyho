@@ -1,0 +1,1027 @@
+/* The change in the Graph tab (dashboard/change/): the story that plays, the places that feel it, and the code behind it. Its width
+   decides, not the window's. Coloured words stand on the page's own ground only: on a card's not every theme has the contrast. */
+.tab-panel:has(> .change) {
+  container: change / inline-size;
+}
+.change {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 4px 22px 12px;
+}
+.change p,
+.change h2,
+.change h3,
+.change ul,
+.change ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.change.is-empty {
+  align-items: center;
+  gap: 8px;
+  padding-top: 48px;
+  text-align: center;
+}
+.change-head h2 {
+  font-size: 30px;
+  font-weight: 300;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.change-head > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  min-height: 32px;
+  margin-top: 4px;
+}
+.change-head p {
+  font-size: 14px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.change-nothing h2 {
+  font-size: 22px;
+  font-weight: 300;
+}
+.change-part {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 16px;
+}
+.change-part > ul {
+  align-self: stretch;
+}
+.change-part > h2 {
+  font-size: 16px;
+  font-weight: 600;
+}
+.change-part > h3 {
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+.change-part > h3.change-maybe {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--text);
+}
+.change-count {
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.change-none,
+.story-none {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+/* Where a story would play when there is none: why, and the ways to one. */
+.story-entrance {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  align-self: stretch;
+}
+.story-entrance > .story-none {
+  flex-basis: 100%;
+}
+.story-ask {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  font-size: 14px;
+}
+.change-hint,
+.change .card-none,
+.card-notes,
+.change-from,
+.using-functions,
+.file-folder,
+.file-lost,
+.change-graph {
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+.change-hint {
+  max-width: 72ch;
+  text-wrap: pretty;
+}
+
+/* The story: situations, caption, scene */
+.story,
+.story-top {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+/* So that it can stay in view on the way to the places. */
+.story-top:not(.story-stays) {
+  display: contents;
+}
+/* The caption goes along while the page follows the film: at the edge of the page, over the space that the page keeps there. */
+.story.is-playing .story-stays {
+  position: sticky;
+  top: -16px;
+  z-index: 2;
+}
+/* The word "Example" stays in sight for all of it, also at rest. */
+.story.is-example .story-stays {
+  position: sticky;
+  top: -16px;
+  z-index: 2;
+}
+.story-invented {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 16px;
+  border: 1px dashed var(--text-muted);
+  border-radius: 20px;
+}
+.story.is-example > h3 {
+  font-size: 20px;
+  font-weight: 400;
+  text-wrap: balance;
+}
+.story-example {
+  flex: none;
+  padding: 3px 10px;
+  border: 1px solid currentcolor;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.story button {
+  font: inherit;
+  font-size: 14px;
+}
+.story-pick,
+.story-pick > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.story-hint {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.story-by {
+  margin-left: auto;
+}
+.story-when {
+  font-size: 15px;
+  font-weight: 500;
+}
+.story-pick button {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.story-pick button:hover {
+  background: var(--accent-soft);
+}
+.story-pick button[aria-pressed='true'] {
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+.story-pick button.story-new {
+  background: var(--status-turn-bg);
+  color: var(--status-turn);
+  font-weight: 500;
+}
+.story-bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 12px 10px 18px;
+  border-radius: 16px;
+  background: var(--surface);
+}
+.story-say {
+  flex: 1;
+  display: grid;
+  align-items: center;
+  min-width: 0;
+  font-size: 18px;
+  line-height: 1.35;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+/* As high as the longest caption of the film, or the scene would jump from one to the next. */
+.story-say::after {
+  content: attr(data-longest);
+  visibility: hidden;
+}
+.story-say::after,
+.story-say > span {
+  grid-area: 1 / 1;
+}
+.story-parts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.story-parts button {
+  min-height: 40px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.story-parts button:hover {
+  color: var(--text);
+}
+.story-parts button[aria-current] {
+  background: var(--bg);
+  color: var(--text);
+  font-weight: 500;
+}
+.story-play {
+  min-width: 104px;
+  min-height: 40px;
+  border-radius: 12px;
+}
+
+/* The scene: steps in a grid, lines between them. Lying, before is above now; standing, they are beside each other. */
+.scene {
+  position: relative;
+}
+.scene-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.scene-lines path {
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+.scene-lines .is-dotted {
+  stroke: var(--tone-edge);
+  stroke-dasharray: 1 8;
+  opacity: 0.6;
+}
+.scene-lines .is-colour {
+  stroke: var(--scene-tone);
+  opacity: 0;
+}
+.scene-lines .is-lit > .is-dotted {
+  opacity: 0;
+}
+.scene-lines .is-lit > .is-colour {
+  opacity: 1;
+}
+.scene-lines .is-past.is-lit > .is-colour {
+  opacity: 0.4;
+}
+.scene-lines .is-place.is-lit > .is-colour {
+  opacity: 0.55;
+}
+/* A shared step stands beside both rows, and is no higher for it: the lines go down past the words. */
+.scene-steps {
+  display: grid;
+  align-items: start;
+  justify-items: center;
+}
+.scene-step {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 172px;
+  padding: 0 8px;
+  text-align: center;
+}
+.scene.is-lying .scene-steps {
+  grid-template-columns: repeat(var(--scene-columns), minmax(0, 1fr));
+  row-gap: 30px;
+  padding: 26px 0 0;
+}
+.scene.is-lying .scene-step {
+  grid-column: var(--scene-at);
+}
+.scene.is-lying.has-fork .in-both {
+  grid-row: 1 / span 2;
+  position: relative;
+  top: var(--scene-shared-top, 0);
+}
+.scene.is-lying.has-fork .in-before {
+  grid-row: 1;
+}
+.scene.is-lying.has-fork .in-after {
+  grid-row: 2;
+}
+.scene.is-standing .scene-steps {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  row-gap: 44px;
+  padding-top: 16px;
+}
+.scene.is-standing .scene-step {
+  max-width: 260px;
+  grid-row: var(--scene-at);
+  grid-column: 1 / -1;
+}
+.scene.is-standing.has-fork .in-before {
+  grid-column: 1;
+}
+.scene.is-standing.has-fork .in-after {
+  grid-column: 2;
+}
+.scene-spot {
+  position: relative;
+  margin-bottom: 8px;
+}
+.scene-ball {
+  position: relative;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 60px;
+  height: 60px;
+  border: 2.5px solid var(--scene-tone);
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--scene-tone);
+}
+.scene-ball::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--scene-tone);
+  opacity: 0.12;
+}
+.scene-ball > svg {
+  position: relative;
+}
+.scene-lane {
+  position: absolute;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+.is-lying .in-before .scene-lane {
+  right: calc(100% + 26px);
+  bottom: 50%;
+}
+.is-lying .in-after .scene-lane {
+  right: calc(100% + 26px);
+  top: 50%;
+}
+/* With no shared step before it, no line comes in there, and beside it is the edge of the page. */
+.is-lying .scene-step .scene-lane.is-above {
+  inset: auto auto calc(100% + 4px) 50%;
+  transform: translateX(-50%);
+}
+.is-standing .in-before .scene-lane {
+  right: calc(100% + 8px);
+  top: 4px;
+}
+.is-standing .in-after .scene-lane {
+  left: calc(100% + 8px);
+  top: 4px;
+}
+.scene-text {
+  max-width: 100%;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.3;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+  hyphenate-limit-chars: 12 5 5;
+}
+.scene-file {
+  max-width: 100%;
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--tone-impacted);
+  overflow-wrap: anywhere;
+}
+/* What was, once it is over: quieter, and still to be read. */
+.scene-step.is-past .scene-text {
+  font-weight: 400;
+  color: var(--text-muted);
+}
+.scene-step.is-past .scene-ball {
+  opacity: 0.55;
+}
+.scene-step.is-past .scene-lane {
+  color: var(--text-muted);
+}
+/* While it plays, what has not come yet is there already, only fainter. */
+.scene.is-playing .scene-step:not(.is-lit) > .scene-text,
+.scene.is-playing .scene-step:not(.is-lit) > .scene-file,
+.scene.is-playing .scene-step:not(.is-lit) .scene-ball,
+.scene.plays-before .in-after .scene-lane,
+.scene.is-playing .place:not(.is-lit) {
+  opacity: 0.35;
+}
+/* It moves by transform alone, on a layer of its own; at rest it is not there. */
+.scene-dot {
+  position: absolute;
+  left: -9px;
+  top: -9px;
+  z-index: 1;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--scene-tone);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--scene-tone) 22%, transparent);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* The places */
+.story-places {
+  margin-top: 28px;
+}
+.scene.is-lying .story-places {
+  margin-top: 56px;
+}
+.places {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+}
+.place {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+.place h3 {
+  margin-top: 4px;
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+.place-what {
+  font-size: 14px;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.place .change-from {
+  margin-top: 4px;
+}
+/* A line says it there. The words stay for a screen reader. */
+.place.is-joined > .change-from {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.effect {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+.effect.is-unclear svg {
+  color: var(--status-needs);
+}
+.effect.is-changes svg {
+  color: var(--tone-impacted);
+}
+.effect.is-safe svg {
+  color: var(--success);
+}
+.card-why,
+.card-side {
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.card-why {
+  color: var(--text-muted);
+}
+.card-label {
+  font-weight: 600;
+}
+
+/* The small form: circles and gaps are smaller, the words stay readable. */
+.scene.is-small .scene-steps {
+  row-gap: 6px;
+  padding-top: 0;
+}
+.scene.is-small .scene-step {
+  max-width: none;
+  padding: 0 6px;
+}
+.scene.is-small .scene-spot {
+  margin-bottom: 2px;
+}
+.scene.is-small .scene-ball {
+  width: 36px;
+  height: 36px;
+  border-width: 2px;
+}
+.scene.is-small .scene-ball > svg {
+  width: 18px;
+  height: 18px;
+}
+.scene.is-small .scene-text {
+  line-height: 1.2;
+}
+.scene.is-small .scene-file {
+  margin-top: 0;
+  line-height: 1.2;
+}
+/* Within the step's own width, clear of the words of the step before it. */
+.scene.is-small .scene-lane:not(.is-above) {
+  right: calc(100% + 8px);
+}
+.scene.is-small .scene-dot {
+  left: -7px;
+  top: -7px;
+  width: 14px;
+  height: 14px;
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--scene-tone) 22%, transparent);
+}
+.scene.is-small .story-places {
+  margin-top: 36px;
+}
+
+/* A low page, as with the terminal open below it: headline and counts in one line, situations and parts in one more, then the caption
+   and the whole scene. */
+.change.is-low {
+  gap: 4px;
+  margin-top: -8px;
+  padding-top: 0;
+}
+.is-low > .change-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 16px;
+}
+.is-low > .change-head h2 {
+  flex: 1 1 340px;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+}
+.is-low > .change-head > div {
+  min-height: 26px;
+  margin: 0;
+}
+.is-low > .change-head p {
+  font-size: 13px;
+}
+.is-low .story {
+  gap: 0;
+}
+.is-low .story-top {
+  display: grid;
+  grid-template: 'pick new parts play' auto 'say say say by' auto / minmax(0, 1fr) auto auto auto;
+  align-items: center;
+  gap: 3px 10px;
+  padding: 3px 0;
+  background: var(--bg);
+}
+.is-low .story-pick,
+.is-low .story-bar {
+  display: contents;
+}
+.is-low .story-pick > :first-child {
+  grid-area: pick;
+}
+.is-low .story-pick > div {
+  gap: 6px;
+}
+.is-low .story-pick > div > .story-hint {
+  display: none;
+}
+.is-low .story-pick .story-new {
+  grid-area: new;
+}
+.is-low .story-by {
+  grid-area: by;
+  text-align: right;
+}
+.is-low .story-say {
+  grid-area: say;
+  line-height: 1.25;
+}
+.is-low .story-parts {
+  grid-area: parts;
+  flex-wrap: nowrap;
+}
+.is-low .story-play {
+  grid-area: play;
+  min-width: 88px;
+}
+/* Its tag takes the place of the line that says who tells it. */
+.is-low .is-example .story-top {
+  grid-template: 'pick tag parts play' auto 'say say say close' auto / minmax(0, 1fr) auto auto auto;
+}
+.is-low .is-example .story-by {
+  display: none;
+}
+.is-low .story-example {
+  grid-area: tag;
+  justify-self: center;
+}
+.is-low .story-close {
+  grid-area: close;
+}
+.is-low .story-pick button,
+.is-low .story-close,
+.is-low .story-parts button,
+.is-low .story-play {
+  min-height: 30px;
+  padding: 0 10px;
+  border-radius: 9px;
+  font-size: 13px;
+}
+.is-low .story-parts button[aria-current] {
+  background: var(--surface);
+}
+.is-low .place {
+  padding: 12px 14px;
+}
+
+/* The files behind it */
+.file-rows {
+  display: flex;
+  flex-direction: column;
+}
+.file-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(130px, 220px) minmax(0, 1fr) 160px;
+  gap: 4px 20px;
+  align-items: baseline;
+  padding: 13px 0;
+  border-top: 1px solid var(--border);
+}
+.file-says {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.card-what {
+  max-width: 78ch;
+  font-size: 14.5px;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.change .card-notes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 16px;
+}
+.file-open-work.is-live {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  color: var(--tone-impacted);
+}
+.live-dot {
+  position: relative;
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--tone-impacted);
+}
+.file-glow {
+  position: absolute;
+  inset: 0 -12px;
+  border-radius: 12px;
+  background: var(--glow);
+  opacity: 0;
+  pointer-events: none;
+}
+.file-name {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 8px;
+  min-width: 0;
+}
+.file-row > .file-name {
+  flex-direction: column;
+}
+.file-open {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: 500 13px var(--font-code);
+  font-variant-ligatures: none;
+  color: var(--text);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.file-row .file-open {
+  font-size: 14px;
+}
+button.file-open {
+  cursor: pointer;
+}
+button.file-open:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.file-state {
+  display: inline-flex;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.file-row > .file-state {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 2px 10px;
+  max-width: 170px;
+}
+.file-open-work {
+  flex-basis: 100%;
+  text-align: right;
+  font-size: 12.5px;
+}
+.file-word.is-new,
+.is-added {
+  color: var(--success);
+}
+.file-word.is-deleted,
+.is-removed {
+  color: var(--danger);
+}
+.using-files .file-word,
+.using-files .is-added,
+.using-files .is-removed {
+  color: var(--text-muted);
+}
+
+/* What the code graph found: a card for each folder. An open one takes the whole row. */
+.folder-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 8px;
+}
+.folder-card {
+  min-width: 0;
+  border-radius: 12px;
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+.folder-card:has(> .is-open) {
+  grid-column: 1 / -1;
+}
+.folder-card > .fold > .fold-button {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 14px;
+}
+.folder-card > .fold > .fold-body {
+  padding: 0 14px 12px;
+}
+.folder-name {
+  font-weight: 500;
+}
+.fold-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  box-sizing: border-box;
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+.place .fold-button,
+.file-says .fold-button {
+  color: var(--text-muted);
+}
+.place .fold-button:hover,
+.file-says .fold-button:hover {
+  color: var(--text);
+}
+.fold-button svg {
+  flex: none;
+  color: var(--text-muted);
+}
+.fold.is-open > .fold-button svg {
+  transform: rotate(180deg);
+}
+.fold-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+.fold-body[hidden] {
+  display: none;
+}
+.using-files {
+  align-self: stretch;
+}
+.using-files > li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 12px;
+  padding: 4px 0;
+}
+/* It comes while somebody reads: beside the numbers, so that nothing below has to move. */
+.change-stale {
+  margin-left: auto;
+}
+.change-stale,
+.change-further,
+.change-graph {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+.change-further {
+  font-size: 13.5px;
+}
+.change-graph {
+  margin-top: 8px;
+}
+
+@container change (max-width: 760px) {
+  .change-head h2 {
+    font-size: 25px;
+  }
+  .story-bar {
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    padding: 12px 14px;
+  }
+  .story-say {
+    flex-basis: 100%;
+  }
+  .change:not(.is-low) .story-parts {
+    flex: 1;
+    margin-left: -12px;
+  }
+  .story-by {
+    margin-left: 0;
+  }
+  .file-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .file-row > .file-says {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+@container change (max-width: 640px) {
+  .is-low .story-top {
+    grid-template: 'pick pick' auto 'new new' auto 'parts play' auto 'say by' auto / minmax(0, 1fr) auto;
+  }
+  .is-low .is-example .story-top {
+    grid-template: 'pick tag' auto 'parts play' auto 'say close' auto / minmax(0, 1fr) auto;
+  }
+}
+@container change (max-width: 480px) {
+  .change .story-parts {
+    flex-wrap: nowrap;
+    gap: 0;
+    margin-left: -8px;
+  }
+  .story-parts button {
+    padding: 0 8px;
+    font-size: 13.5px;
+  }
+  .story-play {
+    min-width: 0;
+    padding: 0 12px;
+  }
+}
+@media (max-width: 899px) {
+  .change {
+    padding: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scene-ball,
+  .scene-text,
+  .scene-file,
+  .scene-lane,
+  .place,
+  .scene-lines path {
+    transition: opacity 400ms ease-out;
+  }
+  /* The ball alone comes down on its place: the words below it stand still. */
+  .scene-step.is-now .scene-ball {
+    animation: ball-in var(--spring-soft-ms) var(--spring-soft);
+  }
+  .scene-step.is-now.is-bad .scene-ball {
+    animation: ball-shake 420ms ease-out;
+  }
+
+  .story-say > span {
+    animation: say-in 220ms ease-out;
+  }
+  .file-glow {
+    animation: file-glow 1.6s ease-out;
+  }
+  .live-dot {
+    animation: live-blink 1.4s ease-in-out infinite var(--endless);
+  }
+  .fold-button svg {
+    transition: transform 150ms ease-out;
+  }
+  .fold.is-open > .fold-body {
+    animation: fold-in 160ms ease-out;
+  }
+}
+@keyframes ball-in {
+  from {
+    transform: translateY(-14px);
+  }
+}
+@keyframes ball-shake {
+  25% {
+    transform: translateX(-6px);
+  }
+  50% {
+    transform: translateX(5px);
+  }
+  75% {
+    transform: translateX(-3px);
+  }
+}
+@keyframes say-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+@keyframes file-glow {
+  from {
+    opacity: 0.28;
+  }
+}
+@keyframes live-blink {
+  50% {
+    opacity: 0.35;
+  }
+}
+@keyframes fold-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}

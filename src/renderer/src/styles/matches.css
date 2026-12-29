@@ -1,0 +1,111 @@
+/* Tickets that look like the same work (docs/architecture/matches.md): the question over the window, and "Look now" in Settings. */
+.match-group {
+  margin: 12px 0 0;
+  padding: 10px 12px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  min-width: 0;
+}
+.match-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.match-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 3px 0;
+}
+.match-row > input {
+  flex: none;
+  margin: 0;
+}
+.match-row > .move-key {
+  flex: none;
+  white-space: nowrap;
+}
+.match-group > .dialog-actions {
+  margin-top: 10px;
+}
+.match-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.match-leads {
+  flex: none;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+.match-why {
+  margin: 8px 0 4px;
+  overflow-wrap: anywhere;
+}
+.match-said {
+  margin: 12px 0 0;
+}
+.match-end,
+.match-look {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.match-end {
+  justify-content: space-between;
+  margin-top: 12px;
+}
+.match-look {
+  margin-top: 8px;
+}
+
+/* "Who goes on?", where Claude has worked in more than one. What each has gets a line of its own when there is no room beside the name. */
+.goes-on {
+  min-width: 0;
+  margin: 10px 0 0;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+.goes-on > p {
+  margin: 6px 0 0;
+}
+.goes-on > .btn {
+  margin: 6px 6px 0 0;
+}
+.goes-on-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 8px;
+  min-width: 0;
+  padding: 3px 0;
+}
+.goes-on-row > input,
+.goes-on-row > .move-key {
+  flex: none;
+  margin: 0;
+  white-space: nowrap;
+}
+.goes-on-row > .match-name {
+  flex: 1 1 160px;
+}
+.goes-on-has {
+  flex: 0 1 auto;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+.goes-on-busy {
+  margin-top: 6px;
+}
+.goes-on-busy > p {
+  margin: 0;
+}
+/* The list has done its part once this is asked: the question and "Join" are to be seen without scrolling. */
+.join:has(.goes-on) .move-list {
+  height: 120px;
+  min-height: 0;
+}

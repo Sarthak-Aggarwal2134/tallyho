@@ -1,0 +1,62 @@
+/*
+ * The card beside the list (tickets/TicketCard.tsx): the whole message or description of the row that the pointer rests on. It lies
+ * over the page, below dialogs, and scrolls by itself. The words of a message look as in its conversation (styles/slack.css).
+ */
+.ticket-card {
+  position: fixed;
+  z-index: 8;
+  /* The page beside the list is never less than 480 px wide (store.ts). */
+  width: 460px;
+  max-height: min(62vh, 560px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 12px 16px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-raised);
+  box-shadow: var(--shadow);
+  color: var(--text);
+}
+.ticket-card:focus-visible {
+  outline-offset: -2px;
+}
+.card-line {
+  font: 11.5px/1.5 var(--font-code);
+  font-variant-ligatures: none;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+.card-title {
+  margin-top: 2px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.card-message {
+  margin-top: 8px;
+}
+/* One message after the other: a hairline between them. */
+.card-message + .card-message {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+.card-message > .slack-in-thread {
+  margin-bottom: 4px;
+}
+.ticket-card .inline-error {
+  margin: 8px 0 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ticket-card {
+    animation: card-in 140ms ease-out;
+  }
+}
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateX(-4px);
+  }
+}

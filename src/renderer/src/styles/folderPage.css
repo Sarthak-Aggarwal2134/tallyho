@@ -1,0 +1,342 @@
+/*
+ * The page of a folder (tickets/FolderPage.tsx), read like a page: no frame around a row, and what a row does not have leaves no gap. A line that
+ * is too long ends in "…". Theme colours only.
+ */
+.folder-page {
+  box-sizing: border-box;
+  height: 100%;
+  padding: 18px 32px 32px;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+}
+.folder-page:focus {
+  outline: none;
+}
+.fpage-column {
+  max-width: 860px;
+}
+
+/* ---------- the top ---------- */
+.fpage-head-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.fpage-name {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: 20px;
+  font-weight: 650;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.fpage-head-row > button {
+  flex: none;
+}
+.fpage-head-row > .fpage-back {
+  margin-right: -7px;
+}
+.fpage-back {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.fpage-back:hover {
+  background: color-mix(in srgb, var(--text) 8%, transparent);
+  color: var(--text);
+}
+.fpage-now-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 14px;
+  margin: 4px 0 0;
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.fpage-now {
+  color: var(--text);
+}
+.fpage-link {
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--accent-ink);
+  font: inherit;
+  /* In a theme whose accent is as dark as its text the colour alone says nothing. */
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.fpage-link:hover {
+  text-decoration-color: currentColor;
+}
+
+/* ---------- a part of it ---------- */
+.fpage-part {
+  margin-top: 26px;
+}
+.fpage-part-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+  min-height: 28px;
+  margin-bottom: 4px;
+}
+.fpage-part-head h2 {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.fpage-none {
+  max-width: 60ch;
+  margin: 4px 0 0;
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+/* The words end where the times of the rows do. */
+.fpage-part-head > .btn-ghost,
+.fpage-marks > .btn-ghost,
+.fpage-ask > .btn-ghost {
+  margin-right: -10px;
+}
+/* The buttons stand in the line of the heading, and what they would do below both. */
+.fpage-marks {
+  display: contents;
+}
+.fpage-marks > .btn-primary {
+  margin-left: auto;
+}
+.fpage-marks > p {
+  flex: 1 0 100%;
+  margin: 0;
+  color: var(--text);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+/* ---------- the rows ---------- */
+.fpage-rows {
+  /* The words of a row begin where the headings do: what is under the pointer reaches out a little on both sides. */
+  margin: 0 -12px;
+  padding: 0;
+  list-style: none;
+}
+/* Those that need the user stand apart, by room alone. */
+.fpage-rows.is-needs + .fpage-rows {
+  margin-top: 14px;
+}
+.fpage-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 7px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.fpage-main:hover {
+  background: color-mix(in srgb, var(--text) 5%, transparent);
+}
+.fpage-main:focus-visible {
+  outline-offset: -2px;
+}
+.fpage-main > .row-dot {
+  margin-top: 6px;
+}
+.fpage-main.is-off {
+  color: var(--text-muted);
+  cursor: default;
+}
+.fpage-check {
+  flex: none;
+  margin: 2px 0 0;
+}
+.fpage-text {
+  flex: 1;
+  min-width: 0;
+}
+.fpage-title,
+.fpage-line {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fpage-title {
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+.is-needs .fpage-title {
+  font-weight: 600;
+}
+.fpage-line {
+  margin-top: 1px;
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+.fpage-line > * + *::before {
+  content: '·';
+  margin-right: 0.5ch;
+  color: var(--text-muted);
+  font-family: var(--font-text);
+  font-weight: 400;
+}
+/* Its key stands behind the title. */
+.fpage-text.is-quiet {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.is-quiet > .fpage-title {
+  min-width: 0;
+}
+.is-quiet > .fpage-line {
+  flex: none;
+  margin: 0;
+}
+.fpage-state.is-ask {
+  color: var(--text);
+}
+.fpage-key {
+  font-family: var(--font-code);
+  font-variant-ligatures: none;
+  font-size: 11.5px;
+}
+.fpage-key.is-person {
+  font-family: inherit;
+  font-size: inherit;
+}
+.fpage-tests {
+  --test-size: 18px;
+  display: inline-flex;
+  flex: none;
+  margin-top: 1px;
+}
+.fpage-age {
+  flex: none;
+  min-width: 26px;
+  padding-top: 1px;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.fpage-fold {
+  margin: 10px 0 2px;
+  color: var(--text-muted);
+  font-size: 12.5px;
+}
+
+/* ---------- everybody's tasks (tickets/EpicTasks.tsx) ---------- */
+.fpage-asked {
+  margin: 0 0 6px;
+  color: var(--text-muted);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+.fpage-part > .inline-error {
+  margin: 4px 0 8px;
+}
+.fpage-none .t-chip-time {
+  font-variant-numeric: tabular-nums;
+}
+.fpage-task {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+.fpage-task > .fpage-main {
+  flex: 1;
+  min-width: 0;
+}
+/* In the line of the title, and its words end where those of the headings do. */
+.fpage-task > .btn {
+  flex: none;
+  margin: 5px 2px 0 0;
+  font-size: 12px;
+  font-weight: 400;
+}
+.fpage-mine {
+  flex: none;
+  padding-top: 1px;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+.fpage-task > .inline-error {
+  flex: 1 0 100%;
+  margin: 0;
+  padding: 0 12px 6px;
+}
+
+/* ---------- the way here, on the heading in the list ---------- */
+.folder-label {
+  position: relative;
+}
+.folder-to-page {
+  position: absolute;
+  top: 11px;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: var(--bg-raised);
+  color: var(--text-muted);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+}
+.folder-label:is(:hover, :has(:focus-visible), .is-open-page) > .folder-to-page {
+  opacity: 1;
+  pointer-events: auto;
+}
+.folder-to-page:hover,
+.is-open-page > .folder-to-page {
+  color: var(--text);
+}
+.folder-to-page:focus-visible {
+  outline-offset: -2px;
+}
+/* The words end before the button. */
+.folder-label:is(:hover, :has(:focus-visible), .is-open-page) .folder-text {
+  margin-right: 24px;
+}
+.is-open-page > .group-toggle {
+  background: color-mix(in srgb, var(--text) 6%, color-mix(in srgb, var(--bg-raised) 50%, transparent));
+}
+
+@media (max-width: 899.98px) {
+  .folder-page {
+    padding: 14px 16px 24px;
+  }
+}

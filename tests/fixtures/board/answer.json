@@ -1,0 +1,37 @@
+{
+  "headline": "The nightly export tries again when the storage does not answer, and says so when it gives up",
+  "services": [
+    {
+      "name": "Order export", "does": "Writes the orders of a day into one file for the bookkeepers", "kind": "service", "file": "src/export/runExport.ts",
+      "situation": "The storage fails once, then answers",
+      "before": [{ "text": "Sends the file to the storage", "mark": "fails" }],
+      "now": [
+        { "text": "Reads the orders of the day", "file": "src/export/runExport.ts", "line": 12 },
+        { "text": "Sends the file to the storage, three times at most", "mark": "new", "file": "src/export/runExport.ts", "line": 19 },
+        { "text": "Writes down that the export is done", "file": "src/export/runExport.ts", "line": 31 }
+      ],
+      "facts": [{ "name": "Runs", "same": "every night at two" }, { "name": "Tries", "before": "1", "now": "3 at most" }],
+      "calledBy": [
+        {
+          "name": "Night clock", "does": "Starts the export", "kind": "clock", "how": "runExport(day, { tries: 3 })", "howBefore": "runExport(day)",
+          "in": [{ "name": "day", "type": "date", "same": "2026-12-01" }, { "name": "tries", "type": "number", "now": "3" }],
+          "out": [{ "name": "ok", "type": "yes or no", "before": "false", "now": "true", "fails": true }],
+          "sample": "test", "wrong": ["After the third failure the export is marked as failed."], "file": "src/clock.ts", "line": 4
+        }
+      ],
+      "calls": [
+        {
+          "name": "Storage", "does": "Keeps the files for the bookkeepers", "kind": "outside", "how": "storage.put(name, body)",
+          "in": [{ "name": "name", "type": "text", "same": "orders-2026-12-01.csv" }],
+          "out": [{ "name": "error", "type": "text", "before": "503, busy", "fails": true }, { "name": "tries", "type": "number", "now": "2" }],
+          "sample": "made up", "wrong": ["It does not answer: the export waits for ten seconds and tries again."], "file": "src/export/runExport.ts", "line": 19
+        }
+      ]
+    }
+  ],
+  "cases": [
+    { "when": "The storage fails once", "before": "No file, and nobody hears of it", "now": "The file is there a few seconds later" },
+    { "when": "The storage works", "before": "The file is there" }
+  ],
+  "watch": "Nobody looks yet at the mark of an export that failed three times."
+}

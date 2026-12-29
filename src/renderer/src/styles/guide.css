@@ -1,0 +1,152 @@
+/*
+ * The guide (onboarding/Guide.tsx), and the card under the list that says what is new (onboarding/NewsCard.tsx). The top and the end of
+ * the guide stay, and its list scrolls between them. Every colour is a variable, and nothing moves.
+ */
+.dialog:has(.guide) {
+  display: flex;
+  flex-direction: column;
+  max-width: 640px;
+  overflow: hidden;
+}
+.guide {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.guide-top {
+  display: flex;
+  gap: 8px;
+}
+.guide-top > .btn {
+  flex: none;
+}
+/* As the fields of a form. */
+.guide-filter {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+.guide-only.is-on {
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+/* As far as the dialog's own edge, with room for the ring round a button that has the focus. */
+.guide-list {
+  flex: 1;
+  min-height: 0;
+  margin: 0 -24px;
+  padding: 2px 24px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-block: 1px solid var(--border);
+}
+.guide-group {
+  margin: 16px 0 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.guide-lines {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.guide-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 10px 0;
+}
+.guide-line + .guide-line {
+  border-top: 1px solid var(--border);
+}
+.guide-line > .btn {
+  flex: none;
+}
+.guide-text {
+  flex: 1;
+  min-width: 0;
+}
+.guide-name {
+  margin: 0 0 2px;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.guide-body {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+.guide-key {
+  padding: 1px 5px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  font-family: var(--font-code);
+  font-variant-ligatures: none;
+  font-size: 10.5px;
+  font-weight: 400;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.guide-new {
+  padding: 1px 6px;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px var(--accent);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--accent-ink);
+}
+.guide-none {
+  margin: 24px 0;
+  color: var(--text-muted);
+}
+
+.news {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-raised);
+  color: var(--text);
+  font-size: 12.5px;
+}
+.news-text > * {
+  margin: 0;
+}
+.news-title {
+  font-weight: 600;
+}
+.news-text > .news-list {
+  margin: 6px 0;
+  padding-left: 16px;
+}
+.news-list li + li {
+  margin-top: 3px;
+}
+.news-more {
+  color: var(--text-muted);
+}
+.news-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+@media (max-width: 899px) {
+  .guide-top {
+    flex-wrap: wrap;
+  }
+  .guide-filter {
+    flex-basis: 100%;
+  }
+}

@@ -1,0 +1,862 @@
+{
+ "directed": true,
+ "multigraph": false,
+ "graph": {},
+ "nodes": [
+  {
+   "id": "client_retry_backoff",
+   "label": "backoff()",
+   "file_type": "code",
+   "source_file": "client/retry.py",
+   "source_location": "L10",
+   "community": 1,
+   "_origin": "ast"
+  },
+  {
+   "id": "client_retry_with_retry",
+   "label": "with_retry()",
+   "file_type": "code",
+   "source_file": "client/retry.py",
+   "source_location": "L30",
+   "community": 1,
+   "_origin": "ast"
+  },
+  {
+   "id": "client_http_request",
+   "label": ".request()",
+   "file_type": "code",
+   "source_file": "client/http.py",
+   "source_location": "L12",
+   "community": 1,
+   "_origin": "ast"
+  },
+  {
+   "id": "client_http_get",
+   "label": ".get()",
+   "file_type": "code",
+   "source_file": "client/http.py",
+   "source_location": "L40",
+   "community": 1,
+   "_origin": "ast"
+  },
+  {
+   "id": "client_http_close",
+   "label": ".close()",
+   "file_type": "code",
+   "source_file": "client/http.py",
+   "source_location": "L60",
+   "community": 1,
+   "_origin": "ast"
+  },
+  {
+   "id": "api_orders_create_order",
+   "label": "create_order()",
+   "file_type": "code",
+   "source_file": "api/orders.py",
+   "source_location": "L8",
+   "community": 1,
+   "_origin": "ast"
+  },
+  {
+   "id": "api_orders_cancel_order",
+   "label": "cancel_order()",
+   "file_type": "code",
+   "source_file": "api/orders.py",
+   "source_location": "L30",
+   "community": 1,
+   "_origin": "ast"
+  },
+  {
+   "id": "api_payments_charge",
+   "label": "charge()",
+   "file_type": "code",
+   "source_file": "api/payments.py",
+   "source_location": "L5",
+   "community": 1,
+   "_origin": "ast"
+  },
+  {
+   "id": "api_routes_orders_route",
+   "label": "orders_route()",
+   "file_type": "code",
+   "source_file": "api/routes.py",
+   "source_location": "L3",
+   "community": 1,
+   "_origin": "ast"
+  },
+  {
+   "id": "api_routes_payments_route",
+   "label": "payments_route()",
+   "file_type": "code",
+   "source_file": "api/routes.py",
+   "source_location": "L20",
+   "community": 1,
+   "_origin": "ast"
+  },
+  {
+   "id": "workers_sync_sync_all",
+   "label": "sync_all()",
+   "file_type": "code",
+   "source_file": "workers/sync.py",
+   "source_location": "L7",
+   "community": 1,
+   "_origin": "ast"
+  },
+  {
+   "id": "workers_jobs_nightly",
+   "label": "nightly()",
+   "file_type": "code",
+   "source_file": "workers/jobs.py",
+   "source_location": "L4",
+   "community": 1,
+   "_origin": "ast"
+  },
+  {
+   "id": "shared_config_retry_max",
+   "label": "RETRY_MAX",
+   "file_type": "code",
+   "source_file": "shared/config.py",
+   "source_location": "L3",
+   "community": 1,
+   "_origin": "ast"
+  },
+  {
+   "id": "shared_config_load_config",
+   "label": "load_config()",
+   "file_type": "code",
+   "source_file": "shared/config.py",
+   "source_location": "L10",
+   "community": 1,
+   "_origin": "ast"
+  },
+  {
+   "id": "shared_log_log",
+   "label": "log()",
+   "file_type": "code",
+   "source_file": "shared/log.py",
+   "source_location": "L5",
+   "community": 1,
+   "_origin": "ast"
+  },
+  {
+   "id": "shared_log_fmt",
+   "label": "fmt()",
+   "file_type": "code",
+   "source_file": "shared/log.py",
+   "source_location": "L20",
+   "community": 1,
+   "_origin": "ast"
+  },
+  {
+   "id": "client_retry_py",
+   "label": "retry.py",
+   "file_type": "code",
+   "source_file": "client/retry.py",
+   "source_location": "L1"
+  },
+  {
+   "id": "client_retry_rationale_9",
+   "label": "Sleep with jitter before the next try.",
+   "file_type": "rationale",
+   "source_file": "client/retry.py",
+   "source_location": "L9"
+  },
+  {
+   "id": "api_handlers_handler_0",
+   "label": "handler_0()",
+   "file_type": "code",
+   "source_file": "api/handlers.py",
+   "source_location": "L10",
+   "community": 1,
+   "_origin": "ast"
+  },
+  {
+   "id": "api_handlers_handler_1",
+   "label": "handler_1()",
+   "file_type": "code",
+   "source_file": "api/handlers.py",
+   "source_location": "L20",
+   "community": 1,
+   "_origin": "ast"
+  },
+  {
+   "id": "api_handlers_handler_2",
+   "label": "handler_2()",
+   "file_type": "code",
+   "source_file": "api/handlers.py",
+   "source_location": "L30",
+   "community": 1,
+   "_origin": "ast"
+  },
+  {
+   "id": "api_handlers_handler_3",
+   "label": "handler_3()",
+   "file_type": "code",
+   "source_file": "api/handlers.py",
+   "source_location": "L40",
+   "community": 1,
+   "_origin": "ast"
+  },
+  {
+   "id": "api_handlers_handler_4",
+   "label": "handler_4()",
+   "file_type": "code",
+   "source_file": "api/handlers.py",
+   "source_location": "L50",
+   "community": 1,
+   "_origin": "ast"
+  },
+  {
+   "id": "api_handlers_handler_5",
+   "label": "handler_5()",
+   "file_type": "code",
+   "source_file": "api/handlers.py",
+   "source_location": "L60",
+   "community": 1,
+   "_origin": "ast"
+  },
+  {
+   "id": "api_handlers_handler_6",
+   "label": "handler_6()",
+   "file_type": "code",
+   "source_file": "api/handlers.py",
+   "source_location": "L70",
+   "community": 1,
+   "_origin": "ast"
+  },
+  {
+   "id": "api_handlers_handler_7",
+   "label": "handler_7()",
+   "file_type": "code",
+   "source_file": "api/handlers.py",
+   "source_location": "L80",
+   "community": 1,
+   "_origin": "ast"
+  },
+  {
+   "id": "api_handlers_handler_8",
+   "label": "handler_8()",
+   "file_type": "code",
+   "source_file": "api/handlers.py",
+   "source_location": "L90",
+   "community": 1,
+   "_origin": "ast"
+  },
+  {
+   "id": "api_handlers_handler_9",
+   "label": "handler_9()",
+   "file_type": "code",
+   "source_file": "api/handlers.py",
+   "source_location": "L100",
+   "community": 1,
+   "_origin": "ast"
+  },
+  {
+   "id": "api_handlers_handler_10",
+   "label": "handler_10()",
+   "file_type": "code",
+   "source_file": "api/handlers.py",
+   "source_location": "L110",
+   "community": 1,
+   "_origin": "ast"
+  },
+  {
+   "id": "api_handlers_handler_11",
+   "label": "handler_11()",
+   "file_type": "code",
+   "source_file": "api/handlers.py",
+   "source_location": "L120",
+   "community": 1,
+   "_origin": "ast"
+  },
+  {
+   "id": "api_handlers_handler_12",
+   "label": "handler_12()",
+   "file_type": "code",
+   "source_file": "api/handlers.py",
+   "source_location": "L130",
+   "community": 1,
+   "_origin": "ast"
+  },
+  {
+   "id": "api_handlers_handler_13",
+   "label": "handler_13()",
+   "file_type": "code",
+   "source_file": "api/handlers.py",
+   "source_location": "L140",
+   "community": 1,
+   "_origin": "ast"
+  },
+  {
+   "id": "api_handlers_handler_14",
+   "label": "handler_14()",
+   "file_type": "code",
+   "source_file": "api/handlers.py",
+   "source_location": "L150",
+   "community": 1,
+   "_origin": "ast"
+  },
+  {
+   "id": "api_handlers_handler_15",
+   "label": "handler_15()",
+   "file_type": "code",
+   "source_file": "api/handlers.py",
+   "source_location": "L160",
+   "community": 1,
+   "_origin": "ast"
+  },
+  {
+   "id": "api_handlers_handler_16",
+   "label": "handler_16()",
+   "file_type": "code",
+   "source_file": "api/handlers.py",
+   "source_location": "L170",
+   "community": 1,
+   "_origin": "ast"
+  },
+  {
+   "id": "api_handlers_handler_17",
+   "label": "handler_17()",
+   "file_type": "code",
+   "source_file": "api/handlers.py",
+   "source_location": "L180",
+   "community": 1,
+   "_origin": "ast"
+  },
+  {
+   "id": "api_handlers_handler_18",
+   "label": "handler_18()",
+   "file_type": "code",
+   "source_file": "api/handlers.py",
+   "source_location": "L190",
+   "community": 1,
+   "_origin": "ast"
+  },
+  {
+   "id": "api_handlers_handler_19",
+   "label": "handler_19()",
+   "file_type": "code",
+   "source_file": "api/handlers.py",
+   "source_location": "L200",
+   "community": 1,
+   "_origin": "ast"
+  },
+  {
+   "id": "api_handlers_handler_20",
+   "label": "handler_20()",
+   "file_type": "code",
+   "source_file": "api/handlers.py",
+   "source_location": "L210",
+   "community": 1,
+   "_origin": "ast"
+  },
+  {
+   "id": "api_handlers_handler_21",
+   "label": "handler_21()",
+   "file_type": "code",
+   "source_file": "api/handlers.py",
+   "source_location": "L220",
+   "community": 1,
+   "_origin": "ast"
+  },
+  {
+   "id": "api_handlers_handler_22",
+   "label": "handler_22()",
+   "file_type": "code",
+   "source_file": "api/handlers.py",
+   "source_location": "L230",
+   "community": 1,
+   "_origin": "ast"
+  },
+  {
+   "id": "api_handlers_handler_23",
+   "label": "handler_23()",
+   "file_type": "code",
+   "source_file": "api/handlers.py",
+   "source_location": "L240",
+   "community": 1,
+   "_origin": "ast"
+  },
+  {
+   "id": "api_handlers_handler_24",
+   "label": "handler_24()",
+   "file_type": "code",
+   "source_file": "api/handlers.py",
+   "source_location": "L250",
+   "community": 1,
+   "_origin": "ast"
+  },
+  {
+   "id": "api_handlers_handler_25",
+   "label": "handler_25()",
+   "file_type": "code",
+   "source_file": "api/handlers.py",
+   "source_location": "L260",
+   "community": 1,
+   "_origin": "ast"
+  },
+  {
+   "id": "api_handlers_handler_26",
+   "label": "handler_26()",
+   "file_type": "code",
+   "source_file": "api/handlers.py",
+   "source_location": "L270",
+   "community": 1,
+   "_origin": "ast"
+  },
+  {
+   "id": "api_handlers_handler_27",
+   "label": "handler_27()",
+   "file_type": "code",
+   "source_file": "api/handlers.py",
+   "source_location": "L280",
+   "community": 1,
+   "_origin": "ast"
+  },
+  {
+   "id": "api_handlers_handler_28",
+   "label": "handler_28()",
+   "file_type": "code",
+   "source_file": "api/handlers.py",
+   "source_location": "L290",
+   "community": 1,
+   "_origin": "ast"
+  },
+  {
+   "id": "api_handlers_handler_29",
+   "label": "handler_29()",
+   "file_type": "code",
+   "source_file": "api/handlers.py",
+   "source_location": "L300",
+   "community": 1,
+   "_origin": "ast"
+  }
+ ],
+ "links": [
+  {
+   "source": "client_retry_py",
+   "target": "client_retry_backoff",
+   "relation": "contains",
+   "_origin": "ast",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1,
+   "weight": 1
+  },
+  {
+   "source": "client_retry_rationale_9",
+   "target": "client_retry_backoff",
+   "relation": "rationale_for",
+   "_origin": "ast",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1,
+   "weight": 1
+  },
+  {
+   "source": "client_http_request",
+   "target": "client_retry_backoff",
+   "relation": "calls",
+   "_origin": "ast",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1,
+   "weight": 1
+  },
+  {
+   "source": "client_retry_with_retry",
+   "target": "client_retry_backoff",
+   "relation": "calls",
+   "_origin": "ast",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1,
+   "weight": 1
+  },
+  {
+   "source": "client_http_get",
+   "target": "client_http_request",
+   "relation": "calls",
+   "_origin": "ast",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1,
+   "weight": 1
+  },
+  {
+   "source": "api_orders_create_order",
+   "target": "client_http_request",
+   "relation": "calls",
+   "_origin": "ast",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1,
+   "weight": 1
+  },
+  {
+   "source": "api_payments_charge",
+   "target": "client_http_request",
+   "relation": "calls",
+   "_origin": "ast",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1,
+   "weight": 1
+  },
+  {
+   "source": "api_orders_cancel_order",
+   "target": "api_orders_create_order",
+   "relation": "calls",
+   "_origin": "ast",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1,
+   "weight": 1
+  },
+  {
+   "source": "api_routes_orders_route",
+   "target": "api_orders_create_order",
+   "relation": "calls",
+   "_origin": "ast",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1,
+   "weight": 1
+  },
+  {
+   "source": "api_routes_payments_route",
+   "target": "api_payments_charge",
+   "relation": "calls",
+   "_origin": "ast",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1,
+   "weight": 1
+  },
+  {
+   "source": "workers_sync_sync_all",
+   "target": "client_http_request",
+   "relation": "calls",
+   "_origin": "ast",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1,
+   "weight": 1
+  },
+  {
+   "source": "workers_jobs_nightly",
+   "target": "workers_sync_sync_all",
+   "relation": "calls",
+   "_origin": "ast",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1,
+   "weight": 1
+  },
+  {
+   "source": "client_retry_backoff",
+   "target": "shared_config_retry_max",
+   "relation": "uses",
+   "_origin": "ast",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1,
+   "weight": 1
+  },
+  {
+   "source": "client_retry_backoff",
+   "target": "shared_log_log",
+   "relation": "calls",
+   "_origin": "ast",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1,
+   "weight": 1
+  },
+  {
+   "source": "client_http_request",
+   "target": "shared_log_log",
+   "relation": "calls",
+   "_origin": "ast",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1,
+   "weight": 1
+  },
+  {
+   "source": "shared_config_load_config",
+   "target": "shared_config_retry_max",
+   "relation": "references",
+   "_origin": "ast",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1,
+   "weight": 1
+  },
+  {
+   "source": "shared_log_log",
+   "target": "shared_log_fmt",
+   "relation": "calls",
+   "_origin": "ast",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1,
+   "weight": 1
+  },
+  {
+   "source": "api_handlers_handler_0",
+   "target": "shared_log_log",
+   "relation": "calls",
+   "_origin": "ast",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1,
+   "weight": 1
+  },
+  {
+   "source": "api_handlers_handler_1",
+   "target": "shared_log_log",
+   "relation": "calls",
+   "_origin": "ast",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1,
+   "weight": 1
+  },
+  {
+   "source": "api_handlers_handler_2",
+   "target": "shared_log_log",
+   "relation": "calls",
+   "_origin": "ast",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1,
+   "weight": 1
+  },
+  {
+   "source": "api_handlers_handler_3",
+   "target": "shared_log_log",
+   "relation": "calls",
+   "_origin": "ast",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1,
+   "weight": 1
+  },
+  {
+   "source": "api_handlers_handler_4",
+   "target": "shared_log_log",
+   "relation": "calls",
+   "_origin": "ast",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1,
+   "weight": 1
+  },
+  {
+   "source": "api_handlers_handler_5",
+   "target": "shared_log_log",
+   "relation": "calls",
+   "_origin": "ast",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1,
+   "weight": 1
+  },
+  {
+   "source": "api_handlers_handler_6",
+   "target": "shared_log_log",
+   "relation": "calls",
+   "_origin": "ast",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1,
+   "weight": 1
+  },
+  {
+   "source": "api_handlers_handler_7",
+   "target": "shared_log_log",
+   "relation": "calls",
+   "_origin": "ast",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1,
+   "weight": 1
+  },
+  {
+   "source": "api_handlers_handler_8",
+   "target": "shared_log_log",
+   "relation": "calls",
+   "_origin": "ast",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1,
+   "weight": 1
+  },
+  {
+   "source": "api_handlers_handler_9",
+   "target": "shared_log_log",
+   "relation": "calls",
+   "_origin": "ast",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1,
+   "weight": 1
+  },
+  {
+   "source": "api_handlers_handler_10",
+   "target": "shared_log_log",
+   "relation": "calls",
+   "_origin": "ast",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1,
+   "weight": 1
+  },
+  {
+   "source": "api_handlers_handler_11",
+   "target": "shared_log_log",
+   "relation": "calls",
+   "_origin": "ast",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1,
+   "weight": 1
+  },
+  {
+   "source": "api_handlers_handler_12",
+   "target": "shared_log_log",
+   "relation": "calls",
+   "_origin": "ast",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1,
+   "weight": 1
+  },
+  {
+   "source": "api_handlers_handler_13",
+   "target": "shared_log_log",
+   "relation": "calls",
+   "_origin": "ast",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1,
+   "weight": 1
+  },
+  {
+   "source": "api_handlers_handler_14",
+   "target": "shared_log_log",
+   "relation": "calls",
+   "_origin": "ast",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1,
+   "weight": 1
+  },
+  {
+   "source": "api_handlers_handler_15",
+   "target": "shared_log_log",
+   "relation": "calls",
+   "_origin": "ast",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1,
+   "weight": 1
+  },
+  {
+   "source": "api_handlers_handler_16",
+   "target": "shared_log_log",
+   "relation": "calls",
+   "_origin": "ast",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1,
+   "weight": 1
+  },
+  {
+   "source": "api_handlers_handler_17",
+   "target": "shared_log_log",
+   "relation": "calls",
+   "_origin": "ast",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1,
+   "weight": 1
+  },
+  {
+   "source": "api_handlers_handler_18",
+   "target": "shared_log_log",
+   "relation": "calls",
+   "_origin": "ast",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1,
+   "weight": 1
+  },
+  {
+   "source": "api_handlers_handler_19",
+   "target": "shared_log_log",
+   "relation": "calls",
+   "_origin": "ast",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1,
+   "weight": 1
+  },
+  {
+   "source": "api_handlers_handler_20",
+   "target": "shared_log_log",
+   "relation": "calls",
+   "_origin": "ast",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1,
+   "weight": 1
+  },
+  {
+   "source": "api_handlers_handler_21",
+   "target": "shared_log_log",
+   "relation": "calls",
+   "_origin": "ast",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1,
+   "weight": 1
+  },
+  {
+   "source": "api_handlers_handler_22",
+   "target": "shared_log_log",
+   "relation": "calls",
+   "_origin": "ast",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1,
+   "weight": 1
+  },
+  {
+   "source": "api_handlers_handler_23",
+   "target": "shared_log_log",
+   "relation": "calls",
+   "_origin": "ast",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1,
+   "weight": 1
+  },
+  {
+   "source": "api_handlers_handler_24",
+   "target": "shared_log_log",
+   "relation": "calls",
+   "_origin": "ast",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1,
+   "weight": 1
+  },
+  {
+   "source": "api_handlers_handler_25",
+   "target": "shared_log_log",
+   "relation": "calls",
+   "_origin": "ast",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1,
+   "weight": 1
+  },
+  {
+   "source": "api_handlers_handler_26",
+   "target": "shared_log_log",
+   "relation": "calls",
+   "_origin": "ast",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1,
+   "weight": 1
+  },
+  {
+   "source": "api_handlers_handler_27",
+   "target": "shared_log_log",
+   "relation": "calls",
+   "_origin": "ast",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1,
+   "weight": 1
+  },
+  {
+   "source": "api_handlers_handler_28",
+   "target": "shared_log_log",
+   "relation": "calls",
+   "_origin": "ast",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1,
+   "weight": 1
+  },
+  {
+   "source": "api_handlers_handler_29",
+   "target": "shared_log_log",
+   "relation": "calls",
+   "_origin": "ast",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1,
+   "weight": 1
+  }
+ ],
+ "hyperedges": [],
+ "built_at_commit": "b1c3754d2f7cf798d7b4e8b0b4d6718212b48541"
+}

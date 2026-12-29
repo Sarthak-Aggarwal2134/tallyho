@@ -1,0 +1,15 @@
+name: Idea
+description: Something that the app should do, or do better
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What you want to get done
+      description: The need first. Issues are public, so invent the names and texts.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: How it could work

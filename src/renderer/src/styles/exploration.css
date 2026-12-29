@@ -1,0 +1,137 @@
+/* The Exploration tab (testing/ExplorationTab.tsx): Claude's words at the left, what the app saw at the right. No sign and no colour
+   here says "true": that is for what the app saw of a test (testing.css). */
+.tab-panel:has(> .exploration) {
+  container: exploration / inline-size;
+}
+.exploration {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px 32px;
+  padding: 0 22px;
+  font-size: 13px;
+}
+.exploration h3 {
+  margin: 0 0 6px;
+  font: 500 10.5px var(--font-code);
+  font-variant-ligatures: none;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.exploration h4 {
+  margin: 16px 0 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.exploration p {
+  margin: 0;
+}
+.exploration ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.seen {
+  padding-left: 32px;
+  border-left: 1px solid var(--border);
+}
+.says-question {
+  padding-top: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.exploration .says-list {
+  margin-top: 12px;
+}
+.says-list li {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  gap: 12px;
+  padding: 8px 0;
+  border-top: 1px solid var(--border);
+}
+.says-state {
+  font-weight: 600;
+  font-size: 12.5px;
+}
+.says-what {
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+  overflow-wrap: anywhere;
+}
+.says-file {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  max-width: 100%;
+}
+.says-unseen,
+.seen-who {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.exploration code {
+  min-width: 0;
+  font: 12px var(--font-code);
+  font-variant-ligatures: none;
+  overflow-wrap: anywhere;
+}
+.seen-folders li,
+.seen-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 2px 16px;
+  padding: 3px 0;
+}
+.seen-folders li {
+  justify-content: flex-start;
+}
+.seen-folders code {
+  flex: 0 1 150px;
+  color: var(--text-muted);
+}
+.seen-folders li > span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.seen-list .seen-who {
+  flex: 0 1 auto;
+  max-width: 45%;
+  text-align: right;
+}
+.seen-report {
+  padding: 3px 0;
+}
+.seen-report summary {
+  cursor: pointer;
+}
+.exploration .seen-report p {
+  margin: 4px 0 6px 16px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--text-muted);
+}
+.tab-count {
+  font: 500 10px var(--font-code);
+  font-variant-ligatures: none;
+}
+
+@container exploration (max-width: 720px) {
+  .exploration {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .seen {
+    padding: 20px 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--border);
+  }
+}
+@media (max-width: 899px) {
+  .exploration {
+    padding: 0;
+  }
+}

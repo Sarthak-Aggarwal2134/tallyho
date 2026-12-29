@@ -1,0 +1,198 @@
+/*
+ * The Jira status in the ticket's header (dashboard/JiraStatus.tsx). It stands beside the ticket's own status, which is a round,
+ * filled chip in the colour of what Claude does. This one is a square outline without a colour of its own, and begins with "Jira".
+ */
+.jira-chip {
+  all: unset;
+  box-sizing: border-box;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 280px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 1px var(--border);
+  background: var(--bg-raised);
+  color: var(--text);
+  font-size: 11.5px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: box-shadow 150ms ease-out, background-color 150ms ease-out;
+}
+/* `all: unset` takes the page's focus outline away too. */
+.jira-chip:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.jira-chip:hover,
+.jira-chip[aria-expanded='true'] {
+  box-shadow: inset 0 0 0 1px var(--text-muted);
+}
+.jira-chip .icon {
+  flex: none;
+  color: var(--text-muted);
+}
+.jira-word {
+  flex: none;
+  color: var(--text-muted);
+}
+.jira-now {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* A word that is there for a while: the status below it and the arrow beside it hold their room, and it lies over both. */
+.jira-now[data-holds] {
+  position: relative;
+  overflow: visible;
+}
+.jira-now[data-holds]::before {
+  content: attr(data-holds);
+  visibility: hidden;
+}
+.jira-now[data-holds] + .icon {
+  visibility: hidden;
+}
+.jira-brief {
+  position: absolute;
+  /* The arrow, its gap, and half of the chip's own padding: "Moving…" beside "Done". */
+  inset: 0 -22px 0 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* Grey: muted text on the page, which every theme keeps readable, and no frame that looks like a button. */
+.jira-chip.is-off {
+  background: transparent;
+  color: var(--text-muted);
+  cursor: default;
+}
+.jira-chip.is-off:hover {
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+.jira-chip.is-busy {
+  color: var(--text-muted);
+  cursor: progress;
+}
+.jira-chip.is-waiting {
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.jira-menu {
+  position: fixed;
+  z-index: 45;
+  box-sizing: border-box;
+  width: max-content;
+  min-width: 200px;
+  max-width: min(340px, calc(100vw - 16px));
+  padding: 4px;
+  overflow-y: auto;
+  border-radius: 10px;
+  background: var(--bg-raised);
+  box-shadow: 0 0 0 1px var(--border), var(--shadow);
+  outline: none;
+}
+.jira-item {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  width: 100%;
+  padding: 7px 8px;
+  border-radius: 6px;
+  color: var(--text);
+  font-size: 12.5px;
+  cursor: pointer;
+}
+.jira-item:hover,
+.jira-item:focus {
+  background: var(--accent-soft);
+}
+.jira-item:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.jira-text {
+  min-width: 0;
+}
+.jira-to,
+.jira-name {
+  overflow-wrap: anywhere;
+}
+.jira-name,
+.jira-needs {
+  color: var(--text-muted);
+  font-size: 11.5px;
+}
+/* Muted text does not read on the accent's soft fill in every theme. */
+.jira-item:is(:hover, :focus) :is(.jira-name, .jira-needs) {
+  color: var(--text);
+}
+.jira-name::before {
+  content: ' · ';
+  white-space: pre;
+}
+.jira-needs {
+  display: block;
+}
+/* Before, on the way, behind: by its shape, as the colours are those of what Claude does. */
+.jira-mark {
+  flex: none;
+  /* In the middle of the first line. */
+  transform: translateY(-1px);
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px var(--text-muted);
+}
+.jira-mark.mark-in-progress {
+  background: linear-gradient(90deg, var(--text-muted) 50%, transparent 50%);
+}
+.jira-mark.mark-done {
+  background: var(--text-muted);
+}
+
+/* A line of its own below the title and the buttons, so that nothing lies over the page. */
+.jira-note:not(.sr-only) {
+  order: 1;
+  flex: 1 0 100%;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+}
+.jira-note > .btn {
+  flex: none;
+}
+.jira-note.is-problem > [role='status'] {
+  color: var(--danger);
+}
+.jira-note > [role='status'] {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .jira-menu {
+    animation: open-in 120ms ease-out;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jira-chip {
+    transition: none;
+  }
+}
+@media (max-width: 899px) {
+  .jira-chip {
+    min-height: 32px;
+    margin-bottom: 0;
+  }
+  .jira-item {
+    min-height: 44px;
+    padding: 12px 8px;
+  }
+}

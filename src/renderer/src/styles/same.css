@@ -1,0 +1,59 @@
+/* Two tickets that change one file: what its line under the header has of its own, and its signs (docs/architecture/same-file.md). */
+.same-line .head-words > .icon.is-same {
+  color: var(--warning);
+}
+.same-line code {
+  font: 12px var(--font-code);
+  font-variant-ligatures: none;
+}
+.same-more {
+  padding: 2px 4px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  font: inherit;
+  color: var(--accent-ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.same-list {
+  display: grid;
+  gap: 8px;
+  max-height: 180px;
+  margin-top: 8px;
+  padding: 8px 4px 2px 0;
+  border-top: 1px solid var(--border);
+  overflow-y: auto;
+}
+.same-list,
+.same-list ul {
+  list-style: none;
+}
+.same-list ul {
+  margin: 4px 0 0;
+  padding: 0;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+.same-list li li code {
+  color: var(--text);
+}
+.same-other {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.row-same {
+  display: inline-flex;
+  color: var(--text-muted);
+}
+.changes-same {
+  display: inline-flex;
+  color: var(--text-muted);
+}
+@media (max-width: 899px) {
+  .same-more {
+    min-height: 44px;
+  }
+}

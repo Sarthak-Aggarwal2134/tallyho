@@ -1,0 +1,40 @@
+name: Bug
+description: Something does not work as it should
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Issues are public. Leave out messages, ticket keys, names, keys and tokens, also in pictures and logs. A fault of security goes in private, as SECURITY.md says, not here."
+  - type: input
+    id: version
+    attributes:
+      label: Tallyho version or commit
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: macOS (or Linux) version
+    validations:
+      required: true
+  - type: input
+    id: claude
+    attributes:
+      label: Claude Code version
+      description: What `claude --version` says
+    validations:
+      required: true
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened
+      description: What you did, what you saw and what you expected, with invented names and texts
+    validations:
+      required: true
+  - type: checkboxes
+    id: clean
+    attributes:
+      label: Before you send
+      options:
+        - label: I left out messages, ticket keys, keys and tokens
+          required: true

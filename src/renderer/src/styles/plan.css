@@ -1,0 +1,331 @@
+/*
+ * The tab Plan (dashboard/PlanTab.tsx). A page to read: the
+ * steps are apart by a line, and only what the user wrote has a card. Theme colours only.
+ */
+.plan-card {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+/* It has the keyboard only for a screen reader and the next Tab, after a button that is gone. */
+.plan-card:focus {
+  outline: none;
+}
+/* On the tab. */
+.tab > .row-dot {
+  align-self: center;
+  margin: 0 1px;
+}
+.plan-versions {
+  max-width: 100%;
+  /* The browser's own arrow touches the edge. */
+  appearance: none;
+  padding: 4px 26px 4px 10px;
+  background-image: linear-gradient(45deg, transparent 50%, currentcolor 50%), linear-gradient(-45deg, transparent 50%, currentcolor 50%);
+  background-position: right 14px center, right 10px center;
+  background-size: 4px 4px;
+  background-repeat: no-repeat;
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font: 500 11.5px var(--font-text);
+}
+/* While there is none. */
+.no-plan {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  max-width: 80ch;
+  padding: 4px 22px 24px;
+}
+.no-plan > h2 {
+  font-size: 20px;
+  font-weight: 400;
+  text-wrap: balance;
+}
+.no-plan > p {
+  color: var(--text-muted);
+  font-size: 14px;
+  text-wrap: pretty;
+}
+
+.no-plan > .no-plan-comes {
+  color: var(--text);
+}
+.no-plan-ways {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+/* What became of a request has a line of its own, and its buttons stand beside the example's. */
+.no-plan-ways > .story-ask {
+  display: contents;
+  font-size: 14px;
+}
+.no-plan-ways > .ask-why,
+.plan-another > .ask-why {
+  order: 1;
+  flex-basis: 100%;
+  color: var(--text);
+  font-size: 13px;
+}
+.plan-another > .ask-why {
+  margin-top: 8px;
+}
+.no-plan-ways > .story-ask > p,
+.no-plan-ways > .story-ask > .why-error,
+.no-plan-ways > p {
+  flex-basis: 100%;
+}
+.no-plan-ways .btn {
+  min-height: 34px;
+  padding-block: 6px;
+  font-size: 13px;
+}
+.plan-invented {
+  align-self: stretch;
+  padding: 14px 16px 2px;
+  border: 1px dashed var(--text-muted);
+  border-radius: 20px;
+}
+.plan-invented > .plan-card {
+  flex: none;
+}
+.plan-another {
+  flex: none;
+  padding: 10px 0 14px;
+  border-top: 1px solid var(--border);
+}
+
+.plan-head {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+.plan-head h2 {
+  font-size: 14px;
+  font-weight: 600;
+}
+.plan-state {
+  color: var(--text-muted);
+  font-size: 12.5px;
+}
+.plan-body {
+  flex: 1;
+  min-height: 88px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 12px 10px 16px;
+  margin: 0 -10px;
+  border-radius: 10px;
+  font-size: 13px;
+  user-select: text;
+}
+.plan-body:focus-visible {
+  outline-offset: -2px;
+}
+.plan-body > *,
+.plan-details > * {
+  max-width: 80ch;
+}
+.plan-body p,
+.plan-item > div {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.plan-body p + p,
+.plan-body p + pre,
+.plan-body pre + p {
+  margin-top: 8px;
+}
+.plan-body h4 {
+  margin: 14px 0 4px;
+  font-size: 13px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.plan-body code,
+.plan-body pre {
+  /* In the order in which it runs, as on the card of a question (questions.css). */
+  unicode-bidi: isolate-override;
+  font-family: var(--font-code);
+  font-variant-ligatures: none;
+  font-size: 12px;
+}
+.plan-body pre {
+  max-width: 100%;
+  margin: 6px 0;
+  padding: 8px 10px;
+  /* Every word is on the card (docs/architecture/plans.md): a line that goes on to the right can hide what is at its end. */
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  border-radius: 8px;
+  background: var(--surface);
+}
+.plan-item {
+  display: flex;
+  gap: 8px;
+}
+.plan-mark {
+  flex: none;
+  color: var(--text-muted);
+}
+.plan-note {
+  margin-bottom: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+.plan-steps {
+  list-style: none;
+  max-width: none;
+  margin: 12px 0;
+  padding: 0;
+}
+.plan-steps > li,
+.plan-whole {
+  max-width: none;
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+}
+.plan-whole {
+  margin-top: 14px;
+}
+.plan-step {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.plan-number {
+  flex: none;
+  min-width: 14px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.plan-step h3 {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.plan-step > .btn {
+  flex: none;
+}
+.plan-step + .plan-details:not(:empty) {
+  margin-top: 4px;
+}
+/* In line with the title behind a number. */
+.plan-step:has(> .plan-number) + .plan-details {
+  margin-left: 24px;
+}
+.plan-comment,
+.plan-draft {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 6px;
+  margin-top: 8px;
+}
+.plan-comment {
+  padding: 6px 6px 6px 12px;
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: inset 2px 0 0 var(--accent);
+}
+.plan-comment > p {
+  flex: 1 1 240px;
+  min-width: 0;
+  padding: 3px 0;
+}
+.plan-who {
+  font-weight: 600;
+}
+.plan-from {
+  display: block;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+.plan-draft > textarea {
+  flex: 1 1 240px;
+  min-width: 0;
+  max-height: 240px;
+  resize: vertical;
+  field-sizing: content;
+  min-height: 52px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+.plan-draft > .inline-error {
+  flex-basis: 100%;
+  margin: 0;
+}
+
+.plan-foot {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0 14px;
+  border-top: 1px solid var(--border);
+}
+.plan-foot > .inline-error,
+.plan-foot > .plan-asks {
+  flex-basis: 100%;
+  margin: 0;
+}
+.plan-asks {
+  font-size: 12.5px;
+}
+.plan-why {
+  color: var(--text-muted);
+  font-size: 12.5px;
+}
+.plan-why:empty {
+  display: none;
+}
+
+/* In a column's header the way to the plan is a word, as the page is where it opens. */
+.column-button.column-plan {
+  width: auto;
+  white-space: nowrap;
+  padding: 0 8px;
+  color: var(--terminal-fg);
+  font: 600 11.5px/1 var(--font-text);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--terminal-fg) 30%, transparent);
+}
+
+@media (max-width: 899px) {
+  .plan-body {
+    margin-inline: 0;
+    padding-inline: 2px;
+  }
+  .no-plan {
+    padding-inline: 0;
+  }
+  .no-plan-ways .btn,
+  .plan-another .btn,
+  .plan-step > .btn,
+  .plan-comment > .btn,
+  .plan-draft > .btn,
+  .plan-foot > .btn {
+    min-height: 44px;
+  }
+  .plan-step {
+    align-items: center;
+  }
+}

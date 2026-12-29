@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- Tallyho: a tally of five, four strokes and the fifth across. The tile is 824 of 1024, as macOS has its icons.
+       Source for resources/icon.png; regenerate with `npx electron scripts/make-icon.mjs`. The same strokes in one colour are in
+       src/renderer/src/shell/Wordmark.tsx. -->
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="#20305c"/>
+  <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
+    <rect width="1024" height="1024" fill="#fff"/>
+    <path d="M226 622L798 402" fill="none" stroke="#000" stroke-width="114" stroke-linecap="round" stroke-linejoin="round"/>
+  </mask>
+  <g mask="url(#cut)">
+    <path d="M338 326V698" fill="none" stroke="#f2efe6" stroke-width="62" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M454 326V698" fill="none" stroke="#f2efe6" stroke-width="62" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M570 326V698" fill="none" stroke="#f2efe6" stroke-width="62" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M686 326V698" fill="none" stroke="#f2efe6" stroke-width="62" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <path d="M226 622L798 402" fill="none" stroke="#f5b544" stroke-width="62" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

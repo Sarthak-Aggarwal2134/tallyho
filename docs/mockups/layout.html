@@ -1,0 +1,109 @@
+<style>
+  .wf { border:1px solid var(--border); border-radius:8px; background:var(--bg-secondary); height:300px; display:flex; flex-direction:column; overflow:hidden; font-size:11px; color:var(--text-primary); }
+  .wf .row { display:flex; flex:1; min-height:0; }
+  .wf .col { padding:8px; overflow:hidden; }
+  .wf .tickets { width:28%; border-right:1px solid var(--border); background:var(--bg-tertiary); }
+  .wf .term { font-family: ui-monospace, Menlo, monospace; background:#111; color:#ddd; }
+  .wf .dash { background:var(--bg-primary); }
+  .wf .lbl { font-size:9px; text-transform:uppercase; letter-spacing:.06em; color:var(--text-tertiary); margin:4px 0 3px; }
+  .wf .t { padding:3px 5px; border-radius:4px; margin-bottom:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .wf .t.on { background:var(--selected-bg); border:1px solid var(--selected-border); }
+  .wf .dot { display:inline-block; width:7px; height:7px; border-radius:50%; margin-right:4px; vertical-align:middle; }
+  .g { background:var(--success); } .y { background:var(--warning); } .n { background:var(--text-tertiary); }
+  .wf .tabs { display:flex; gap:4px; margin-bottom:6px; flex-wrap:wrap; }
+  .wf .tab { padding:2px 6px; border:1px solid var(--border); border-radius:4px; font-size:10px; }
+  .wf .tab.on { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .wf .node { display:inline-block; padding:2px 6px; border:1px solid var(--border); border-radius:10px; margin:2px; font-size:10px; background:var(--bg-secondary); }
+  .wf .drawer { height:38%; border-top:2px solid var(--border); }
+  .wf .bar { padding:4px 8px; font-size:10px; border-bottom:1px solid var(--border); background:var(--bg-tertiary); display:flex; gap:6px; align-items:center; }
+  .wf .tree { line-height:1.6; font-size:10px; }
+</style>
+
+<h2>How should the app be laid out?</h2>
+<p class="subtitle">Each ticket has a live Claude Code session and a dashboard. The question is how much room each one gets. Click the one that feels right. You can also mix them; just say so in the terminal.</p>
+
+<div class="cards">
+
+  <div class="card" data-choice="a" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div class="wf">
+        <div class="row">
+          <div class="col tickets">
+            <div class="lbl">Inbox · Slack</div>
+            <div class="t"><span class="dot y"></span>@you #payments</div>
+            <div class="lbl">Jira</div>
+            <div class="t on"><span class="dot g"></span>SHOP-123 Retry loop</div>
+            <div class="t"><span class="dot n"></span>SHOP-140 Auth flow</div>
+          </div>
+          <div class="col term" style="width:40%">
+            &gt; fix the retry loop<br>⏺ Read retry.py<br>⏺ Agent(Explore callers)<br>⏺ Edit client.py<br>…
+          </div>
+          <div class="col dash" style="flex:1">
+            <div class="tabs"><span class="tab on">Agents</span><span class="tab">Graph</span><span class="tab">Why/Impact</span></div>
+            <div class="tree">main<br>&nbsp;├ Explore ✓<br>&nbsp;└ Plan …</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>A · Side by side</h3>
+      <p>Tickets, Claude Code and the dashboard all visible at once. Everything is in view, but each part is narrow. The graph gets cramped.</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="b" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div class="wf">
+        <div class="row">
+          <div class="col tickets">
+            <div class="lbl">Inbox · Slack</div>
+            <div class="t"><span class="dot y"></span>@you #payments</div>
+            <div class="lbl">Jira</div>
+            <div class="t on"><span class="dot g"></span>SHOP-123 Retry loop</div>
+            <div class="t"><span class="dot n"></span>SHOP-140 Auth flow</div>
+          </div>
+          <div style="flex:1; display:flex; flex-direction:column; min-width:0">
+            <div class="col dash" style="flex:1">
+              <div class="tabs"><span class="tab">Agents</span><span class="tab on">Graph</span><span class="tab">Why/Impact</span></div>
+              <span class="node">client.py</span>→<span class="node">retry.py</span>→<span class="node">backoff()</span><br>
+              <span class="node">api/orders</span>→<span class="node">client.py</span><span class="node">tests</span>
+            </div>
+            <div class="col term drawer">&gt; fix the retry loop<br>⏺ Edit client.py …</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>B · Dashboard first</h3>
+      <p>The dashboard takes the main area. Claude Code sits in a drawer at the bottom (like VS Code's terminal) that you can drag taller. Best for reading, but the chat gets less room.</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="c" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div class="wf">
+        <div class="row">
+          <div class="col tickets">
+            <div class="lbl">Inbox · Slack</div>
+            <div class="t"><span class="dot y"></span>@you #payments</div>
+            <div class="lbl">Jira</div>
+            <div class="t on"><span class="dot g"></span>SHOP-123 Retry loop</div>
+            <div class="t"><span class="dot n"></span>SHOP-140 Auth flow</div>
+          </div>
+          <div style="flex:1; display:flex; flex-direction:column; min-width:0">
+            <div class="bar"><span class="tab">Claude Code</span><span class="tab on">Dashboard</span><span style="margin-left:auto; color:var(--text-tertiary)">⌘D to flip</span></div>
+            <div class="col dash" style="flex:1">
+              <div class="tabs"><span class="tab">Agents</span><span class="tab">Graph</span><span class="tab on">Why/Impact</span></div>
+              <b>Why:</b> retries never stop on 429s<br><b>What:</b> cap retries, add backoff<br><b>Side effects:</b> orders API waits longer<br><b>Impact:</b> 3 callers, 1 test changed
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>C · Flip between them</h3>
+      <p>Claude Code and the dashboard each get the full width; one key flips between them. Most room for both, but you can't watch Claude work while you read the dashboard.</p>
+    </div>
+  </div>
+
+</div>

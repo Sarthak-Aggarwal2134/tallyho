@@ -1,0 +1,203 @@
+/* What the app needs: git, Claude Code and the sign-in, on the welcome and in Settings under About. */
+.setup-quiet {
+  margin: 0;
+  max-width: 520px;
+}
+.setup-check {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  max-width: 520px;
+  min-width: 0;
+  container-type: inline-size;
+}
+.about-block > .setup-check {
+  margin-top: 8px;
+}
+/* Settings has a heading of its own. */
+.setup-title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+.about-block .setup-title {
+  display: none;
+}
+.setup-lines {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px var(--border);
+}
+.setup-line {
+  display: grid;
+  grid-template-columns: 16px 96px minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 4px 8px;
+  padding: 10px 14px;
+  font-size: 13px;
+}
+.setup-line + .setup-line {
+  border-top: 1px solid var(--border);
+}
+.setup-sign {
+  font-weight: 600;
+  text-align: center;
+  color: var(--text-muted);
+}
+.setup-line.is-there > .setup-sign {
+  color: var(--success);
+}
+.setup-line.is-missing > .setup-sign {
+  color: var(--danger-ink);
+}
+.setup-name {
+  font-weight: 600;
+}
+.setup-how {
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+.setup-line.is-missing > .setup-how {
+  color: var(--text);
+}
+.setup-more {
+  grid-column: 2 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  color: var(--text-muted);
+}
+/* The command stands alone on its line, whole, and can be marked by hand. */
+.setup-more code {
+  flex-basis: 100%;
+  overflow-wrap: anywhere;
+  color: var(--text);
+  user-select: all;
+}
+.setup-elsewhere {
+  font-size: 12px;
+}
+.setup-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+}
+.banner .btn {
+  margin-inline-start: 10px;
+}
+
+/* Too narrow for a button at the end of the line, as beside the welcome or on a phone: it stands below the command. */
+@container (max-width: 440px) {
+  .setup-line {
+    grid-template-columns: 16px 88px minmax(0, 1fr);
+  }
+  .setup-copy {
+    grid-area: 3 / 2 / auto / -1;
+    justify-self: start;
+  }
+}
+
+/* The first two pages of the app (onboarding/FirstRun.tsx): in the middle of the room, words at the left, a picture at the right. */
+.first-run {
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  min-height: 100%;
+  box-sizing: border-box;
+  container-type: inline-size;
+}
+/* The auto margins put it in the middle, and let it grow downwards when there is little room. */
+.welcome {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+  grid-template-areas:
+    'words side'
+    'below below';
+  align-content: start;
+  align-items: start;
+  gap: 20px 32px;
+  width: 100%;
+  max-width: 760px;
+  /* Room for the list of what is missing: it comes in without moving the words. */
+  min-height: 440px;
+  margin: auto;
+}
+.welcome-words {
+  grid-area: words;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  min-width: 0;
+}
+.welcome-title {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+.welcome-says {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.45;
+}
+.welcome-next {
+  margin: 0;
+  padding-inline-start: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+.welcome-next li::marker {
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+.welcome-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.welcome-picture {
+  grid-area: side;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 560 / 350;
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px var(--border);
+}
+.welcome-picture.is-looking {
+  visibility: hidden;
+}
+.welcome > .setup-check {
+  grid-area: side;
+}
+.welcome > .setup-quiet {
+  grid-area: below;
+}
+/* One below the other, and no picture: there is no room in which it could be read. */
+@container (max-width: 660px) {
+  .welcome {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'words' 'below';
+    max-width: 520px;
+    min-height: 0;
+    margin-block: 0 auto;
+  }
+  .welcome-picture {
+    display: none;
+  }
+  .welcome > .setup-check {
+    grid-area: below;
+  }
+}

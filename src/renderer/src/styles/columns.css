@@ -1,0 +1,219 @@
+/*
+ * Two to four tickets beside each other (terminal/TerminalDrawer.tsx, terminal/TicketColumn.tsx). They have the whole work area. Each
+ * column lies over its place in the one host of the terminals and lets the pointer through to it, so no terminal moves in the page.
+ */
+.workspace {
+  position: relative;
+}
+.layout-split .workspace {
+  display: grid;
+  grid-template: 'all' minmax(0, 1fr) / minmax(0, 1fr);
+}
+.layout-split .main,
+.layout-split .term-slot {
+  grid-area: all;
+}
+/* The page of the active ticket stays laid out behind them, as the other face of Flip does. */
+.layout-split .main {
+  visibility: hidden;
+  opacity: 0;
+  --endless: paused;
+}
+.drawer.is-split {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+}
+.drawer:focus,
+.column:focus {
+  outline: none;
+}
+.drawer.is-split .term-host {
+  inset: 34px 0 6px;
+}
+/* Its place, left and right, is set by TerminalDrawer. A line that is dragged can leave it narrower than what it shows until it is let go. */
+.drawer.is-split .term-pane {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  height: auto;
+  overflow: hidden;
+}
+
+.column {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  pointer-events: none;
+}
+.column > .column-head,
+.column-body > :not(.term-drop, .term-note) {
+  pointer-events: auto;
+}
+.column + .column {
+  border-left: 1px solid color-mix(in srgb, var(--terminal-fg) 14%, transparent);
+}
+.column-head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  height: 34px;
+  padding: 0 6px 0 12px;
+  border-bottom: 1px solid color-mix(in srgb, var(--terminal-fg) 9%, transparent);
+  font-size: 11.5px;
+  color: var(--terminal-muted);
+  user-select: none;
+}
+/* The active one: a line in the accent's colour, and a brighter header. */
+.column.is-active::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  z-index: 3;
+  background: var(--accent);
+}
+.column.is-active .column-key,
+.column.is-active .column-title {
+  color: var(--terminal-fg);
+}
+/* The keyboard is on the column itself and in no terminal. */
+.column:focus-visible .column-head {
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+.column-key {
+  flex: none;
+  font: 600 11px var(--font-code);
+  font-variant-ligatures: none;
+}
+.column-title,
+.column-line {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.column-title {
+  flex: 0 1 auto;
+}
+.column.is-active .column-title {
+  font-weight: 600;
+}
+/* What it does now keeps its room before a long title does. */
+.column-line {
+  flex: 1 0 45%;
+}
+.column-button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: inherit;
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+}
+.column-button:hover {
+  color: var(--terminal-fg);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--terminal-fg) 24%, transparent);
+}
+.column-close {
+  margin-left: -6px;
+}
+.column-body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+/* What a ticket says that is not started, in the page's colours. */
+.column-text {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  padding: 4px 16px 16px;
+  background: var(--bg);
+  color: var(--text);
+}
+.column-text > .btn {
+  margin-top: 16px;
+}
+.column > .term-frame {
+  border-radius: 0;
+}
+
+.column-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 9px;
+  margin-left: -4px;
+  z-index: 4;
+  cursor: col-resize;
+}
+.column-divider:focus-visible {
+  outline: none;
+}
+.column-divider:hover::after,
+.column-divider:focus-visible::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 4px;
+  width: 2px;
+  background: var(--accent);
+}
+.column-divider:hover::after {
+  opacity: 0.6;
+}
+
+/* Over a page that is open in their place: the way back to the columns. */
+.workspace.has-back {
+  padding-top: 34px;
+}
+.columns-back {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--border);
+}
+.columns-back .btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* In the list: the active one is marked as the chosen one always was, one beside it with a paler line. */
+.ticket-row.is-beside {
+  box-shadow: inset 2px 0 0 color-mix(in srgb, var(--accent) 50%, transparent);
+}
+
+/* While a row is dragged. */
+.drop-beside {
+  position: absolute;
+  inset: 6px;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px dashed var(--accent);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--bg) 70%, transparent);
+  color: var(--text);
+  font-weight: 600;
+}
+.drop-beside.is-over {
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+}

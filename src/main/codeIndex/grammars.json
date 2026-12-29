@@ -1,0 +1,17 @@
+[
+  {"name": "typescript", "folder": "node_modules/@vscode/tree-sitter-wasm/wasm", "source": "https://github.com/tree-sitter/tree-sitter-typescript", "licence": "MIT"},
+  {"name": "tsx", "folder": "node_modules/@vscode/tree-sitter-wasm/wasm", "source": "https://github.com/tree-sitter/tree-sitter-typescript", "licence": "MIT"},
+  {"name": "javascript", "folder": "node_modules/@vscode/tree-sitter-wasm/wasm", "source": "https://github.com/tree-sitter/tree-sitter-javascript", "licence": "MIT"},
+  {"name": "python", "folder": "node_modules/@vscode/tree-sitter-wasm/wasm", "source": "https://github.com/tree-sitter/tree-sitter-python", "licence": "MIT"},
+  {"name": "go", "folder": "node_modules/@vscode/tree-sitter-wasm/wasm", "source": "https://github.com/tree-sitter/tree-sitter-go", "licence": "MIT"},
+  {"name": "java", "folder": "node_modules/@vscode/tree-sitter-wasm/wasm", "source": "https://github.com/tree-sitter/tree-sitter-java", "licence": "MIT"},
+  {"name": "c-sharp", "folder": "node_modules/@vscode/tree-sitter-wasm/wasm", "source": "https://github.com/tree-sitter/tree-sitter-c-sharp", "licence": "MIT"},
+  {"name": "rust", "folder": "node_modules/@vscode/tree-sitter-wasm/wasm", "source": "https://github.com/tree-sitter/tree-sitter-rust", "licence": "MIT"},
+  {"name": "ruby", "folder": "node_modules/@vscode/tree-sitter-wasm/wasm", "source": "https://github.com/tree-sitter/tree-sitter-ruby", "licence": "MIT"},
+  {"name": "php", "folder": "node_modules/@vscode/tree-sitter-wasm/wasm", "source": "https://github.com/tree-sitter/tree-sitter-php", "licence": "MIT"},
+  {"name": "cpp", "folder": "node_modules/@vscode/tree-sitter-wasm/wasm", "source": "https://github.com/tree-sitter/tree-sitter-cpp", "licence": "MIT"},
+  {"name": "bash", "folder": "node_modules/@vscode/tree-sitter-wasm/wasm", "source": "https://github.com/tree-sitter/tree-sitter-bash", "licence": "MIT"},
+  {"name": "powershell", "folder": "node_modules/@vscode/tree-sitter-wasm/wasm", "source": "https://github.com/airbus-cert/tree-sitter-powershell", "licence": "MIT"},
+  {"name": "terraform", "folder": "resources/grammars", "source": "https://github.com/tree-sitter-grammars/tree-sitter-hcl", "licence": "Apache-2.0", "sha256": "0d9ef3ae926acc0411bfecba9b34df4ea659061917b96455570a45a70824e890"},
+  {"name": "yaml", "folder": "resources/grammars", "source": "https://github.com/tree-sitter-grammars/tree-sitter-yaml", "licence": "MIT", "sha256": "e752dc21c3591df9b45692fe417d101f45d1828c28c44d79005f4066dc7e4e91"}
+]

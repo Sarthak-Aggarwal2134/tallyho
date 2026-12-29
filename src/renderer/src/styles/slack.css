@@ -1,0 +1,355 @@
+/*
+ * A Slack ticket's conversation (dashboard/SlackThread.tsx): an open page to read, not a log. The author once, the time
+ * beside it, a quiet line where a day begins. Two things have a card: what waits for an answer, and what I wrote. Each also
+ * says so in words. Theme colours only; the links are in the text's own colour, as some themes' accent is too faint to read.
+ */
+.slack-area {
+  /* What is only for screen readers in it is placed from here: from the page, it would make the page itself longer. */
+  position: relative;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  /* The cards stand 10 px out on both sides, so that their text is in line with the ticket's title. */
+  margin: 0 -10px;
+  padding: 0 0 16px;
+  border-radius: 10px;
+}
+.slack-area:focus-visible {
+  outline-offset: -2px;
+}
+/* Before the start it has the main area, from the tabs' line on: there its text is cut when it scrolls. */
+.tab-panel.is-fill:has(> .slack-area) {
+  padding-top: 0;
+}
+.tab-panel > .slack-area {
+  flex: 1;
+  padding-top: 12px;
+}
+/* Open in the header of a started ticket: it shares what is free with the panel of the tab, half and half, and takes no more
+   than its messages need. For that it has to stand beside the panel: the header's own box goes, and its parts keep the room
+   it had around them. */
+.t-head:has(> .slack-area) {
+  display: contents;
+}
+.t-head:has(> .slack-area) > * {
+  flex: none;
+  margin-inline: 22px;
+}
+.t-head:has(> .slack-area) > .t-eyebrow {
+  margin-top: 16px;
+}
+.t-head > .slack-area {
+  flex: 1;
+  /* It keeps enough to read an ask of two lines. */
+  min-height: 72px;
+  max-height: max-content;
+  margin: 8px 12px;
+  padding: 4px 0 8px;
+  border: solid var(--border);
+  border-width: 1px 0;
+  border-radius: 0;
+}
+/* And so does the panel: in a low window the main area scrolls, rather than leave either of the two a slit. */
+.dashboard:has(> .t-head > .slack-area) > .tab-panel {
+  min-height: 120px;
+}
+.dash-source > .group-toggle,
+.dash-source > .switch {
+  align-self: center;
+}
+.dash-source > .switch {
+  color: var(--text-muted);
+}
+/* The same for the conversation before the start. */
+.tab-panel.is-fill:has(> .slack-area) {
+  min-height: 88px;
+}
+@media (max-width: 899px) {
+  .t-head:has(> .slack-area) > * {
+    margin-inline: 0;
+  }
+  .t-head:has(> .slack-area) > .t-eyebrow {
+    margin-top: 4px;
+  }
+  .t-head > .slack-area {
+    margin-inline: -10px;
+  }
+}
+.slack-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+/* A line of about 80 letters is read without losing the way back to the next one, however wide the page is. */
+.slack-thread > .slack-list,
+.slack-description {
+  max-width: 66ch;
+}
+/* What a ticket says of itself: in line with its title, as the words of a message are. */
+.slack-description {
+  padding: 4px 10px;
+}
+.slack-description > .slack-in-thread {
+  margin-bottom: 8px;
+}
+.slack-item.is-apart {
+  margin-top: 8px;
+}
+.slack-message {
+  padding: 1px 10px;
+}
+.slack-item.is-apart > .slack-message {
+  padding-top: 6px;
+  border-radius: 10px 10px 0 0;
+}
+/* The last of those that belong together closes the card. */
+.slack-item:not(:has(+ .slack-item:not(.is-apart))) > .slack-message {
+  padding-bottom: 7px;
+  border-bottom-left-radius: 10px;
+  border-bottom-right-radius: 10px;
+}
+.slack-message.is-mine {
+  background: var(--surface);
+}
+.slack-message.is-asked {
+  background: var(--status-needs-bg);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--status-needs) 30%, transparent);
+}
+
+.slack-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 8px;
+}
+.slack-who {
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.slack-time {
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+}
+.slack-asked-group {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+.slack-asked {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--status-needs);
+}
+/* The diamond that means "needs you" everywhere else. */
+.slack-asked::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin: 0 7px 1px 2px;
+  border-radius: 1px;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+.slack-in-thread {
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+/* Muted text is too faint on this card in some themes. */
+.is-asked :is(.slack-time, .slack-in-thread, .slack-cut) {
+  color: inherit;
+}
+
+.slack-text {
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+/* The same message as the app saved it: every letter as wide as the next, and nothing in it to press. */
+.slack-original {
+  margin: 0;
+  font: 12.5px/1.6 var(--font-code);
+  font-variant-ligatures: none;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+/* Under a message of which only the beginning was saved. */
+.slack-cut {
+  margin: 4px 0 0;
+}
+.slack-mention {
+  padding: 0 3px;
+  border-radius: 4px;
+  background: var(--accent-soft);
+}
+.slack-text strong {
+  font-weight: 600;
+}
+.slack-code {
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: var(--surface-alt);
+  font: 12px/1.5 var(--font-code);
+  font-variant-ligatures: none;
+}
+.slack-code.is-block {
+  display: block;
+  margin: 8px 0;
+  padding: 10px 12px;
+  border-radius: 6px;
+}
+.slack-link {
+  color: inherit;
+  text-decoration: underline 1px var(--accent);
+  text-underline-offset: 3px;
+}
+.slack-link:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* "Today", "Monday, 14 December", "Earlier, without a time": between two hairlines. */
+.slack-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 16px 10px 8px;
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+.slack-item:first-child > .slack-divider {
+  margin-top: 4px;
+}
+.slack-divider::before,
+.slack-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* One of several threads, or one attached to a ticket. Who and where, and what can be done with it, stay above it as it scrolls.
+   Its margin is the same wherever it stands: Chrome holds the place of a reader when a thread above leaves, but not when the
+   margin of the one they read changes with that. */
+.slack-section {
+  margin-bottom: 20px;
+  border-radius: 10px;
+}
+.slack-area > .slack-note {
+  margin-bottom: 20px;
+}
+.slack-source {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 14px;
+  padding: 4px 10px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+}
+/* The keyboard's focus is drawn under what stays: it keeps off its edge. */
+.slack-area:focus-visible .slack-source {
+  top: 2px;
+  margin-inline: 2px;
+}
+/* Here a line of 1 px is the edge. */
+.t-head > .slack-area:focus-visible .slack-source {
+  top: 1px;
+}
+/* The glow of a thread, or of all of them, goes over it too. */
+.slack-area.is-glowing::after,
+.slack-area.is-highlighted::after,
+.slack-section.is-glowing::after,
+.slack-section.is-highlighted::after {
+  z-index: 2;
+}
+.slack-source > h2 {
+  flex: 0 1 auto;
+  min-width: 0;
+  margin-right: auto;
+  font-size: 13px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+/* What can be done with a thread: quiet, beside what it is about. */
+.slack-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 14px;
+}
+.slack-action {
+  padding: 1px 0;
+  border: none;
+  background: none;
+  font: inherit;
+  font-size: 11.5px;
+  color: var(--text-muted);
+  text-decoration: underline 1px var(--border);
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.slack-action:hover:not([aria-disabled='true']) {
+  color: var(--text);
+  text-decoration-color: var(--accent);
+}
+.slack-action[aria-disabled='true'] {
+  opacity: 0.6;
+  cursor: default;
+}
+.is-asked .slack-action {
+  color: inherit;
+}
+/* On a line of its own, under the actions: they keep their place. */
+.slack-source > .inline-error,
+.slack-head > .inline-error {
+  flex-basis: 100%;
+}
+/* Slim, as it stays above the thread with them. */
+.slack-source > .inline-error {
+  margin: 3px 0 2px;
+  padding: 1px 8px;
+}
+/* "This thread is SLACK-12 now." */
+.slack-note {
+  margin: 8px 10px;
+}
+.slack-note > .slack-action {
+  margin-left: 8px;
+}
+/* Nothing slides by above what stays: Chrome keeps it below the padding. Tab brings nothing under it (SlackArea measures it) ... */
+.slack-area:has(.slack-source) {
+  /* Below, the last thread has its own margin. */
+  padding-block: 0;
+  scroll-padding-top: var(--slack-covered, 0px);
+}
+/* ... and what stands in it is in sight as it is. */
+.slack-source .slack-action {
+  scroll-margin-top: calc(-1 * var(--slack-covered, 0px));
+}
+.slack-source + .slack-thread .slack-item:first-child > .slack-divider {
+  margin-top: 12px;
+}
+.t-head > .slack-area:has(.slack-source) {
+  min-height: 80px;
+}
+
+/* The replies in a thread of a direct message, under the message it began with. */
+.slack-replies {
+  margin: 4px 0 4px 10px;
+  padding-left: 10px;
+  border-left: 2px solid var(--border);
+}
+.slack-replies > .slack-head {
+  padding-left: 10px;
+}
+.slack-replies .slack-item.is-apart:first-child {
+  margin-top: 0;
+}
+.slack-more {
+  margin: 12px 10px 0;
+}

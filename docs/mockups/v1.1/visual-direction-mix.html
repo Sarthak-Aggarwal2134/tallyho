@@ -1,0 +1,313 @@
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+<symbol id="i-ticket" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4z"/><path d="M14 5v2M14 11v2M14 17v2"/></symbol>
+<symbol id="i-branch" viewBox="0 0 24 24"><path d="M6 3v12"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></symbol>
+<symbol id="i-radar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="m12 12 6-6"/></symbol>
+<symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h9M19 6h1M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="16" cy="6" r="2.2"/><circle cx="9" cy="12" r="2.2"/><circle cx="17" cy="18" r="2.2"/></symbol>
+<symbol id="i-flow" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="6" rx="1.5"/><rect x="14" y="15" width="7" height="6" rx="1.5"/><path d="M6.5 9v3a3 3 0 0 0 3 3H14"/></symbol>
+<symbol id="i-graph" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="m8.3 10.9 7.4-3.7M8.3 13.1l7.4 3.7"/></symbol>
+<symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></symbol>
+<symbol id="i-bot" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 13v1.5M15 13v1.5"/></symbol>
+<symbol id="i-term" viewBox="0 0 24 24"><path d="m5 8 4 4-4 4M12 17h7"/></symbol>
+<symbol id="i-pencil" viewBox="0 0 24 24"><path d="M16 3.5a2.1 2.1 0 0 1 3 3L8 17.5 4 19l1.5-4z"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-hash" viewBox="0 0 24 24"><path d="M5 9h14M5 15h14M10 4 8 20M16 4l-2 16"/></symbol>
+<symbol id="i-jira" viewBox="0 0 24 24"><path d="M12 3 21 12 12 21 3 12z"/><path d="M12 8.5 15.5 12 12 15.5 8.5 12z"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"/></symbol>
+</defs></svg>
+
+<style>
+.vd .card-image{aspect-ratio:auto;display:block;padding:14px;background:var(--bg-tertiary);overflow-x:auto}
+.vd .cards{grid-template-columns:1fr;gap:28px}
+.vd-win{min-width:1040px;height:620px;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;font:12.5px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;text-align:left;box-shadow:0 1px 2px rgba(0,0,0,.1),0 12px 40px rgba(0,0,0,.18)}
+.vd-win *{box-sizing:border-box}
+.vd-win h1{margin:0}
+.mono{font-family:ui-monospace,"SF Mono","JetBrains Mono",Menlo,monospace}
+.tl{display:flex;gap:7px;flex:none}.tl i{width:11px;height:11px;border-radius:50%;display:block}
+.tl i:nth-child(1){background:#ff5f57}.tl i:nth-child(2){background:#febc2e}.tl i:nth-child(3){background:#28c840}
+svg.ic{width:14px;height:14px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.dot{width:7px;height:7px;border-radius:50%;display:inline-block;flex:none}
+.pulse{animation:vdp 1.8s ease-out infinite}
+@keyframes vdp{0%{box-shadow:0 0 0 0 var(--pc)}100%{box-shadow:0 0 0 6px transparent}}
+.caret{display:inline-block;width:7px;height:13px;vertical-align:-2px;animation:vdb 1s steps(1) infinite;background:var(--tx)}
+@keyframes vdb{50%{opacity:0}}
+.edge-run{stroke-dasharray:4 4;animation:vdd 1s linear infinite}
+@keyframes vdd{to{stroke-dashoffset:-8}}
+.vd-edges{width:64px;height:192px;flex:none;overflow:visible}
+.vd-edges path{fill:none;stroke-width:1.5}
+.vd-col{display:flex;flex-direction:column;gap:12px}
+.vd-flow{flex:1;display:flex;align-items:center;justify-content:center}
+
+/* ---------- theme tokens: one layout, two themes ---------- */
+.m.dark{--bg:linear-gradient(150deg,#16142a 0%,#1a1426 50%,#22170f 100%);--panel:#0f0e14;--panel-bd:rgba(255,255,255,.07);--tx:#ecebf2;--tx2:#d5d2df;--mu:#9690a8;--fa:#646077;
+  --soft:rgba(255,255,255,.06);--soft2:rgba(255,255,255,.1);--sel:rgba(255,255,255,.09);--sel-sh:inset 0 0 0 1px rgba(255,255,255,.08);
+  --dotgrid:#1e1c27;--live:#9be2b0;--live-bg:rgba(155,226,176,.1);--live-bd:rgba(155,226,176,.25);--pc:rgba(155,226,176,.5);
+  --amber:#f0c36a;--violet:#b3a6ff;--n-main:#1c1930;--n-done:#16161d;--n-run:#12231a;--n-run-bd:rgba(155,226,176,.55);--edge:#3a3648;
+  --term:#09080d;--term-bd:rgba(255,255,255,.07);--g:#9be2b0;--spin:#e7a76b;--new-bg:#9be2b0;--new-tx:#0b0b0e;--panel-sh:0 0 0 1px rgba(255,255,255,.06),0 10px 30px rgba(0,0,0,.45)}
+.m.light{--bg:linear-gradient(140deg,#d3dbff 0%,#e3d6f7 45%,#f6dccf 100%);--panel:#fff;--panel-bd:#ece9f2;--tx:#221c33;--tx2:#2f2843;--mu:#6d6585;--fa:#9a93ad;
+  --soft:rgba(255,255,255,.45);--soft2:rgba(255,255,255,.7);--sel:rgba(255,255,255,.9);--sel-sh:0 1px 3px rgba(60,40,90,.12);
+  --dotgrid:#ebe8f1;--live:#1d8a52;--live-bg:#e2f6ea;--live-bd:#c3ebd3;--pc:rgba(47,179,107,.45);
+  --amber:#e8962a;--violet:#7d69e8;--n-main:#efeaff;--n-done:#f5f4f8;--n-run:#e8f7ee;--n-run-bd:#9fdcb8;--edge:#cdc6e0;
+  --term:#1f1b2e;--term-bd:transparent;--g:#9fe0b8;--spin:#ffc29a;--new-bg:#221c33;--new-tx:#fff;--panel-sh:0 1px 2px rgba(40,30,70,.06),0 10px 30px rgba(60,40,90,.12)}
+
+.m{background:var(--bg);color:var(--tx)}
+.m-top{height:38px;flex:none;display:flex;align-items:center;gap:12px;padding:0 12px}
+.m-search{flex:1;max-width:420px;margin:0 auto;height:26px;border-radius:9px;background:var(--soft);display:flex;align-items:center;gap:8px;padding:0 10px;color:var(--mu);font-size:12px}
+.m-search span{flex:1}
+.m kbd{font:10.5px ui-monospace,"SF Mono",Menlo,monospace;color:var(--mu);background:none;border:0}
+.m-chip{font-size:11px;color:var(--mu);background:var(--soft);border-radius:7px;padding:3px 8px}
+.m-body{flex:1;display:flex;min-height:0}
+.m-rail{width:46px;flex:none;display:flex;flex-direction:column;align-items:center;gap:4px;padding:4px 0 8px}
+.m-rail b{width:32px;height:32px;display:grid;place-items:center;border-radius:9px;color:var(--mu)}
+.m-rail b.on{color:var(--tx);background:var(--sel);box-shadow:var(--sel-sh)}
+.m-rail b.dn{margin-top:auto}
+.m-rail .ic{width:17px;height:17px}
+.m-side{width:232px;flex:none;padding:2px 8px 8px 4px;overflow:hidden}
+.m-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:10px}
+.m-tiles span{height:46px;border-radius:10px;background:var(--soft);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:0 4px;font-size:9.5px;color:var(--mu);white-space:nowrap;overflow:hidden}
+.m-tiles b{width:20px;height:20px;border-radius:6px;display:grid;place-items:center;font-size:11px;color:#fff;flex:none}
+.m-tiles span.on{background:var(--sel);box-shadow:var(--sel-sh);color:var(--tx)}
+.m-side-h{display:flex;align-items:center;justify-content:space-between;padding:2px 6px 8px;font-weight:600;font-size:12.5px}
+.m-new{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--new-tx);background:var(--new-bg);border-radius:7px;padding:2px 8px 2px 6px;font-weight:600}
+.m-new .ic{width:12px;height:12px;stroke-width:2.4}
+.m-filters{display:flex;gap:4px;padding:0 4px 2px}
+.m-filters span{font-size:11px;color:var(--mu);padding:2px 8px;border-radius:999px}
+.m-filters span.on{color:var(--tx);background:var(--sel);box-shadow:var(--sel-sh)}
+.m-grp{font:600 10px/1 ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--fa);padding:12px 8px 6px;display:flex;gap:6px}
+.m-grp em{font-style:normal;color:var(--mu)}
+.m-row{display:flex;gap:9px;align-items:flex-start;padding:7px 9px;border-radius:10px;margin-bottom:1px}
+.m-row.sel{background:var(--sel);box-shadow:var(--sel-sh)}
+.m-row .dot{margin-top:5px}
+.m-row>div{flex:1;min-width:0}
+.m-r1{display:flex;align-items:center;gap:6px;color:var(--mu);font-size:11px}
+.m-r1 .ic{width:12px;height:12px}
+.m-r1 .t{margin-left:auto;color:var(--fa)}
+.m-r2{color:var(--tx2);font-size:12.5px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m-row.sel .m-r2{color:var(--tx);font-weight:600}
+.m .dot.live{background:var(--live)}.m .dot.amber{background:var(--amber)}.m .dot.violet{background:var(--violet)}
+.m-panel{flex:1;margin:0 8px 4px 0;background:var(--panel);border-radius:12px;box-shadow:var(--panel-sh);display:flex;flex-direction:column;min-width:0;overflow:hidden}
+.m-head{padding:14px 20px 10px}
+.m-crumb{font-size:11px;color:var(--fa);display:flex;align-items:center;gap:6px}
+.m-crumb>i{font-style:normal;opacity:.6}
+.m-br{display:inline-flex;align-items:center;gap:4px;color:var(--mu);background:var(--n-done);border-radius:6px;padding:1px 7px;margin-left:6px}
+.m-br .ic{width:11px;height:11px}
+.m-titlerow{display:flex;align-items:center;gap:12px;margin-top:6px}
+.m-titlerow h1{font-size:19px;font-weight:650;letter-spacing:-.015em;color:var(--tx)}
+.m-st{margin-left:auto;display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--live);border:1px solid var(--live-bd);background:var(--live-bg);border-radius:999px;padding:3px 11px}
+.m-tabsrow{display:flex;align-items:center;padding:0 20px 8px}
+.m-seg{display:inline-flex;background:var(--n-done);border-radius:10px;padding:3px}
+.m-seg span{font-size:12.5px;color:var(--mu);padding:4px 12px;border-radius:8px;display:flex;align-items:center;gap:6px}
+.m-seg span.on{background:var(--panel);color:var(--tx);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.18),0 0 0 1px var(--panel-bd)}
+.m-seg .ic{width:13px;height:13px}
+.m-seg em{font-style:normal;font-size:10.5px;color:var(--mu);font-weight:500}
+.m-tabsrow .r{margin-left:auto;font-size:10.5px;color:var(--fa)}
+.m-canvas{flex:1;position:relative;display:flex;gap:16px;padding:12px 18px;margin:0 12px;border-radius:10px;background-image:radial-gradient(var(--dotgrid) 1px,transparent 1px);background-size:16px 16px;min-height:0;align-items:center}
+.m-node{border-radius:12px;padding:8px 12px;width:200px;height:56px;background:var(--n-done);border:1px solid var(--panel-bd)}
+.m-node.mn{width:160px;background:var(--n-main)}
+.m-node.run{background:var(--n-run);border-color:var(--n-run-bd)}
+.m-node.sel{box-shadow:0 0 0 3px var(--live-bg)}
+.m-n1{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:var(--tx)}
+.m-n2{font-size:11.5px;color:var(--mu);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m-tag{font:500 10px ui-monospace,"SF Mono",Menlo,monospace;color:var(--mu);background:var(--soft2);border-radius:5px;padding:0 5px}
+.m.light .m-tag{background:rgba(34,28,51,.06)}
+.m-n1 .ok,.m-n1 .lv{margin-left:auto;font-weight:400;font-size:11px;display:flex;align-items:center;gap:5px}
+.m-n1 .ok{color:var(--fa)}.m-n1 .lv{color:var(--live)}
+.m-detail{width:200px;background:var(--n-done);border-radius:12px;padding:12px}
+.m-d-h{font-weight:600;font-size:12.5px;color:var(--tx)}
+.m-dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:10px 0 12px;font-size:11.5px}
+.m-dl dt{color:var(--fa)}.m-dl dd{margin:0;color:var(--tx2)}
+.m-d-l{font:600 10px ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--fa);margin-bottom:6px}
+.m-ar{display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--mu);padding:3px 0;white-space:nowrap}
+.m-ar .ic{width:12px;height:12px}
+.m-ar .mono{color:var(--tx2);font-size:10.5px;overflow:hidden;text-overflow:ellipsis}
+.m-zoom{position:absolute;left:14px;bottom:10px;display:flex;border-radius:8px;overflow:hidden;background:var(--n-done)}
+.m-zoom span{width:24px;height:22px;display:grid;place-items:center;color:var(--mu);font-size:12px}
+.m-term{margin:10px 12px 12px;border-radius:11px;background:var(--term);border:1px solid var(--term-bd);height:186px;flex:none;display:flex;flex-direction:column;overflow:hidden;--tx:#efeaff}
+.m-term-h{display:flex;align-items:center;gap:10px;padding:8px 14px 4px;font-size:11.5px;color:#b9b1d0}
+.m-term-h b{color:#efeaff;font-weight:600;display:flex;align-items:center;gap:6px}
+.m-term-h .lv{display:flex;align-items:center;gap:5px;color:var(--g);font-size:10.5px}
+.m-term-h .r{margin-left:auto;font-size:10.5px;color:#8f87a8}
+.m-term-b{padding:2px 16px 10px;font-size:11.5px;line-height:1.6;color:#dcd7ea}
+.m-term-b .w{color:#f4f1fb}.m-term-b .g{color:var(--g)}.m-term-b .sub{color:#8f87a8;padding-left:14px}.m-term-b .spin{color:var(--spin)}.m-term-b .spin span{color:#8f87a8}
+.m-prompt{margin-top:6px;border:1px solid #2f2a40;border-radius:8px;padding:3px 8px;color:#8f87a8}
+.m-sb{height:24px;flex:none;display:flex;align-items:center;gap:16px;padding:0 14px;font-size:10.5px;color:var(--mu)}
+.m-sb span{display:flex;align-items:center;gap:6px}.m-sb .r{margin-left:auto}
+.m-sb .ic{width:11px;height:11px}
+
+.vd-extras{margin-top:28px;border:1px solid var(--border);border-radius:12px;padding:18px 22px}
+.vd-extras h3{margin:0 0 8px}
+.vd-extras ul{margin:0;padding-left:18px;line-height:1.7}
+</style>
+
+<div class="vd">
+<h2>A + C: my proposal for the mix</h2>
+<p class="subtitle">A's density and tools inside C's softer shape. One layout shown twice: dark is A's home, light is C's. Switching between them is just a theme. Tell me anything that should move from one side to the other.</p>
+
+<div class="cards">
+
+<!-- ================= MIX · dark ================= -->
+<div class="card" data-choice="mix-dark" onclick="toggleSelect(this)">
+<div class="card-image">
+<div class="vd-win m dark">
+  <div class="m-top">
+    <div class="tl"><i></i><i></i><i></i></div>
+    <div class="m-search"><svg class="ic"><use href="#i-search"/></svg><span>Search tickets, files, commands</span><kbd>⌘K</kbd></div>
+    <span class="m-chip mono">Opus 5.5 · high</span>
+  </div>
+  <div class="m-body">
+    <nav class="m-rail">
+      <b class="on"><svg class="ic"><use href="#i-ticket"/></svg></b>
+      <b><svg class="ic"><use href="#i-branch"/></svg></b>
+      <b><svg class="ic"><use href="#i-radar"/></svg></b>
+      <b class="dn"><svg class="ic"><use href="#i-sliders"/></svg></b>
+    </nav>
+    <aside class="m-side">
+      <div class="m-tiles"><span class="on"><b style="background:#6a4fd1">P</b>payments</span><span><b style="background:#2f80d4">W</b>web-app</span><span><b style="background:#c2652a">D</b>docs</span></div>
+      <div class="m-side-h"><span>Tickets</span><span class="m-new"><svg class="ic"><use href="#i-plus"/></svg>New</span></div>
+      <div class="m-filters"><span class="on">All</span><span>Slack</span><span>Jira</span><span>Manual</span></div>
+      <div class="m-grp">Needs you <em>1</em></div>
+      <div class="m-row"><i class="dot amber"></i><div><div class="m-r1"><svg class="ic"><use href="#i-hash"/></svg><span class="mono">payments-oncall</span><span class="t">4m</span></div><div class="m-r2">Checkout 500s after deploy</div></div></div>
+      <div class="m-grp">Working <em>2</em></div>
+      <div class="m-row sel"><i class="dot live pulse"></i><div><div class="m-r1"><svg class="ic"><use href="#i-jira"/></svg><span class="mono">PAY-412</span><span class="t">12m</span></div><div class="m-r2">Upgrade the payments SDK</div></div></div>
+      <div class="m-row"><i class="dot live"></i><div><div class="m-r1"><svg class="ic"><use href="#i-pencil"/></svg><span class="mono">TD-7</span><span class="t">31m</span></div><div class="m-r2">Add retry to the export job</div></div></div>
+      <div class="m-grp">Your turn <em>1</em></div>
+      <div class="m-row"><i class="dot violet"></i><div><div class="m-r1"><svg class="ic"><use href="#i-jira"/></svg><span class="mono">WEB-88</span><span class="t">1h</span></div><div class="m-r2">Dark mode for order history</div></div></div>
+    </aside>
+    <main class="m-panel">
+      <header class="m-head">
+        <div class="m-crumb mono">payments-api <i>/</i> PAY-412 <span class="m-br"><svg class="ic"><use href="#i-branch"/></svg>td/PAY-412</span></div>
+        <div class="m-titlerow"><h1>Upgrade the payments SDK to v5</h1><span class="m-st"><i class="dot live pulse"></i>Working · 2 helpers</span></div>
+      </header>
+      <div class="m-tabsrow">
+        <div class="m-seg"><span class="on"><svg class="ic"><use href="#i-flow"/></svg>Agents <em>3</em></span><span><svg class="ic"><use href="#i-graph"/></svg>Graph</span><span><svg class="ic"><use href="#i-bulb"/></svg>Why / Impact</span></div>
+        <span class="r mono">updated 4s ago</span>
+      </div>
+      <div class="m-canvas">
+        <div class="vd-flow">
+          <div class="m-node mn"><div class="m-n1"><svg class="ic"><use href="#i-bot"/></svg>Main session</div><div class="m-n2 mono">Opus 5.5 · 41 tools</div></div>
+          <svg class="vd-edges" viewBox="0 0 64 192"><path d="M0 96C32 96 32 28 64 28" style="stroke:var(--edge)"/><path class="edge-run" d="M0 96H64" style="stroke:var(--live)"/><path class="edge-run" d="M0 96C32 96 32 164 64 164" style="stroke:var(--live)"/></svg>
+          <div class="vd-col">
+            <div class="m-node"><div class="m-n1"><span class="m-tag">Explore</span><span class="ok"><svg class="ic"><use href="#i-check"/></svg>2m 10s</span></div><div class="m-n2">Find every SDK call site</div></div>
+            <div class="m-node run sel"><div class="m-n1"><span class="m-tag">general</span><span class="lv"><i class="dot live pulse"></i>1m 40s</span></div><div class="m-n2">Update the webhook handler</div></div>
+            <div class="m-node run"><div class="m-n1"><span class="m-tag">Plan</span><span class="lv"><i class="dot live pulse"></i>0m 22s</span></div><div class="m-n2">Write the migration steps</div></div>
+          </div>
+        </div>
+        <div class="m-detail">
+          <div class="m-d-h">Update the webhook handler</div>
+          <dl class="m-dl"><dt>Type</dt><dd>general-purpose</dd><dt>Running</dt><dd>1m 40s</dd><dt>Tools</dt><dd>8 used</dd></dl>
+          <div class="m-d-l">Latest</div>
+          <div class="m-ar"><svg class="ic"><use href="#i-pencil"/></svg>Edit <span class="mono">src/payments/webhook.ts</span></div>
+          <div class="m-ar"><svg class="ic"><use href="#i-file"/></svg>Read <span class="mono">sdk/v5/events.ts</span></div>
+          <div class="m-ar"><svg class="ic"><use href="#i-term"/></svg>Ran <span class="mono">npm test webhook</span></div>
+        </div>
+        <div class="m-zoom"><span>+</span><span>−</span><span>⤢</span></div>
+      </div>
+      <section class="m-term">
+        <div class="m-term-h"><b><svg class="ic"><use href="#i-term"/></svg>Claude Code</b><span class="lv"><i class="dot" style="background:var(--g)"></i>live</span><span class="r mono">⌘J hide</span></div>
+        <div class="m-term-b mono">
+          <div><b class="w">⏺</b> Upgrading the payments SDK from v4 to v5. Two helpers are on it.</div>
+          <div><b class="g">⏺</b> <b class="w">Explore</b>(Find every SDK call site)</div>
+          <div class="sub">⎿  Done · 14 tool uses · 2m 10s</div>
+          <div><b class="g">⏺</b> <b class="w">Update</b>(src/payments/webhook.ts)</div>
+          <div class="sub">⎿  6 additions, 3 removals</div>
+          <div class="spin">✻ Working… <span>(esc to interrupt · 2 helpers running)</span></div>
+          <div class="m-prompt">›&nbsp;<span class="caret"></span></div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <footer class="m-sb mono"><span><i class="dot live" style="width:6px;height:6px"></i>Watcher · next check 14:30</span><span>3 sessions</span><span class="r"><svg class="ic"><use href="#i-branch"/></svg>td/PAY-412 ↑2</span><span>Claude Code 2.1.352</span></footer>
+</div>
+</div>
+<div class="card-body"><h3>Mix · dark</h3><p>A's icon bar, grouped ticket list, mono labels, helper detail panel and status bar. The sidebar sits on a deep tinted backdrop and the work floats on a rounded panel, from C.</p></div>
+</div>
+
+<!-- ================= MIX · light ================= -->
+<div class="card" data-choice="mix-light" onclick="toggleSelect(this)">
+<div class="card-image">
+<div class="vd-win m light">
+  <div class="m-top">
+    <div class="tl"><i></i><i></i><i></i></div>
+    <div class="m-search"><svg class="ic"><use href="#i-search"/></svg><span>Search tickets, files, commands</span><kbd>⌘K</kbd></div>
+    <span class="m-chip mono">Opus 5.5 · high</span>
+  </div>
+  <div class="m-body">
+    <nav class="m-rail">
+      <b class="on"><svg class="ic"><use href="#i-ticket"/></svg></b>
+      <b><svg class="ic"><use href="#i-branch"/></svg></b>
+      <b><svg class="ic"><use href="#i-radar"/></svg></b>
+      <b class="dn"><svg class="ic"><use href="#i-sliders"/></svg></b>
+    </nav>
+    <aside class="m-side">
+      <div class="m-tiles"><span class="on"><b style="background:#6a4fd1">P</b>payments</span><span><b style="background:#2f80d4">W</b>web-app</span><span><b style="background:#c2652a">D</b>docs</span></div>
+      <div class="m-side-h"><span>Tickets</span><span class="m-new"><svg class="ic"><use href="#i-plus"/></svg>New</span></div>
+      <div class="m-filters"><span class="on">All</span><span>Slack</span><span>Jira</span><span>Manual</span></div>
+      <div class="m-grp">Needs you <em>1</em></div>
+      <div class="m-row"><i class="dot amber"></i><div><div class="m-r1"><svg class="ic"><use href="#i-hash"/></svg><span class="mono">payments-oncall</span><span class="t">4m</span></div><div class="m-r2">Checkout 500s after deploy</div></div></div>
+      <div class="m-grp">Working <em>2</em></div>
+      <div class="m-row sel"><i class="dot live pulse"></i><div><div class="m-r1"><svg class="ic"><use href="#i-jira"/></svg><span class="mono">PAY-412</span><span class="t">12m</span></div><div class="m-r2">Upgrade the payments SDK</div></div></div>
+      <div class="m-row"><i class="dot live"></i><div><div class="m-r1"><svg class="ic"><use href="#i-pencil"/></svg><span class="mono">TD-7</span><span class="t">31m</span></div><div class="m-r2">Add retry to the export job</div></div></div>
+      <div class="m-grp">Your turn <em>1</em></div>
+      <div class="m-row"><i class="dot violet"></i><div><div class="m-r1"><svg class="ic"><use href="#i-jira"/></svg><span class="mono">WEB-88</span><span class="t">1h</span></div><div class="m-r2">Dark mode for order history</div></div></div>
+    </aside>
+    <main class="m-panel">
+      <header class="m-head">
+        <div class="m-crumb mono">payments-api <i>/</i> PAY-412 <span class="m-br"><svg class="ic"><use href="#i-branch"/></svg>td/PAY-412</span></div>
+        <div class="m-titlerow"><h1>Upgrade the payments SDK to v5</h1><span class="m-st"><i class="dot live pulse"></i>Working · 2 helpers</span></div>
+      </header>
+      <div class="m-tabsrow">
+        <div class="m-seg"><span class="on"><svg class="ic"><use href="#i-flow"/></svg>Agents <em>3</em></span><span><svg class="ic"><use href="#i-graph"/></svg>Graph</span><span><svg class="ic"><use href="#i-bulb"/></svg>Why / Impact</span></div>
+        <span class="r mono">updated 4s ago</span>
+      </div>
+      <div class="m-canvas">
+        <div class="vd-flow">
+          <div class="m-node mn"><div class="m-n1"><svg class="ic"><use href="#i-bot"/></svg>Main session</div><div class="m-n2 mono">Opus 5.5 · 41 tools</div></div>
+          <svg class="vd-edges" viewBox="0 0 64 192"><path d="M0 96C32 96 32 28 64 28" style="stroke:var(--edge)"/><path class="edge-run" d="M0 96H64" style="stroke:var(--live)"/><path class="edge-run" d="M0 96C32 96 32 164 64 164" style="stroke:var(--live)"/></svg>
+          <div class="vd-col">
+            <div class="m-node"><div class="m-n1"><span class="m-tag">Explore</span><span class="ok"><svg class="ic"><use href="#i-check"/></svg>2m 10s</span></div><div class="m-n2">Find every SDK call site</div></div>
+            <div class="m-node run sel"><div class="m-n1"><span class="m-tag">general</span><span class="lv"><i class="dot live pulse"></i>1m 40s</span></div><div class="m-n2">Update the webhook handler</div></div>
+            <div class="m-node run"><div class="m-n1"><span class="m-tag">Plan</span><span class="lv"><i class="dot live pulse"></i>0m 22s</span></div><div class="m-n2">Write the migration steps</div></div>
+          </div>
+        </div>
+        <div class="m-detail">
+          <div class="m-d-h">Update the webhook handler</div>
+          <dl class="m-dl"><dt>Type</dt><dd>general-purpose</dd><dt>Running</dt><dd>1m 40s</dd><dt>Tools</dt><dd>8 used</dd></dl>
+          <div class="m-d-l">Latest</div>
+          <div class="m-ar"><svg class="ic"><use href="#i-pencil"/></svg>Edit <span class="mono">src/payments/webhook.ts</span></div>
+          <div class="m-ar"><svg class="ic"><use href="#i-file"/></svg>Read <span class="mono">sdk/v5/events.ts</span></div>
+          <div class="m-ar"><svg class="ic"><use href="#i-term"/></svg>Ran <span class="mono">npm test webhook</span></div>
+        </div>
+        <div class="m-zoom"><span>+</span><span>−</span><span>⤢</span></div>
+      </div>
+      <section class="m-term">
+        <div class="m-term-h"><b><svg class="ic"><use href="#i-term"/></svg>Claude Code</b><span class="lv"><i class="dot" style="background:var(--g)"></i>live</span><span class="r mono">⌘J hide</span></div>
+        <div class="m-term-b mono">
+          <div><b class="w">⏺</b> Upgrading the payments SDK from v4 to v5. Two helpers are on it.</div>
+          <div><b class="g">⏺</b> <b class="w">Explore</b>(Find every SDK call site)</div>
+          <div class="sub">⎿  Done · 14 tool uses · 2m 10s</div>
+          <div><b class="g">⏺</b> <b class="w">Update</b>(src/payments/webhook.ts)</div>
+          <div class="sub">⎿  6 additions, 3 removals</div>
+          <div class="spin">✻ Working… <span>(esc to interrupt · 2 helpers running)</span></div>
+          <div class="m-prompt">›&nbsp;<span class="caret"></span></div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <footer class="m-sb mono"><span><i class="dot live" style="width:6px;height:6px"></i>Watcher · next check 14:30</span><span>3 sessions</span><span class="r"><svg class="ic"><use href="#i-branch"/></svg>td/PAY-412 ↑2</span><span>Claude Code 2.1.352</span></footer>
+</div>
+</div>
+<div class="card-body"><h3>Mix · light</h3><p>The same layout in light: C's pastel backdrop and white panel, with A's structure. Shown with "Keep the terminal dark" switched on. By default, a light theme gives the terminal light colours too.</p></div>
+</div>
+
+</div>
+
+<div class="vd-extras">
+<h3>Where each part comes from</h3>
+<ul>
+<li><b>From A:</b> the left icon bar, ⌘K search in the title bar, tickets grouped by "needs you / working / your turn" with filters, mono labels for keys, branches and times, the helper detail panel next to the diagram, and the status bar at the bottom.</li>
+<li><b>From C:</b> the sidebar sitting on a soft tinted backdrop, the work on a floating rounded panel, pinned repo tiles, the segmented tab switch, rounded tinted diagram nodes, and the terminal as a rounded inset.</li>
+<li><b>Status colours are the same everywhere:</b> green means working, amber means needs you, and violet means your turn. That holds for the list, the chips, the diagram and the edges.</li>
+</ul>
+</div>
+</div>

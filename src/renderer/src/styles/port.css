@@ -1,0 +1,48 @@
+/* The port of a ticket, in its header (dashboard/PortChip.tsx): as quiet as the model beside it. */
+.port {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  /* The line is no higher for it. */
+  margin: -5px 0;
+}
+.port-chip {
+  all: unset;
+  box-sizing: border-box;
+  min-height: 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 6px;
+  border-radius: 6px;
+  color: var(--text-muted);
+  font: 500 11.5px/1.4 var(--font-text);
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+}
+button.port-chip {
+  color: var(--text);
+  cursor: pointer;
+}
+button.port-chip:hover {
+  box-shadow: inset 0 0 0 1px var(--border);
+  background: var(--bg-raised);
+}
+/* `all: unset` takes the page's focus outline away too. */
+button.port-chip:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.port-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--success);
+}
+@media (max-width: 899px) {
+  button.port-chip {
+    min-height: 32px;
+  }
+}

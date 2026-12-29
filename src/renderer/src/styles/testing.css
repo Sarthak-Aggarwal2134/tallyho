@@ -1,0 +1,562 @@
+/*
+ * The Testing tab (testing/TestingTab.tsx) and its round nodes, which also stand on the tab and in the header of a column. The
+ * colours mean what they mean here only inside of these: green passed, the glow's colour runs. Sign, shape and word say it too.
+ */
+.testing-tab {
+  padding: 0 22px;
+  container: testing / inline-size;
+}
+.test-sum {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+}
+.test-sum .btn[aria-disabled='true'] {
+  opacity: 0.5;
+  cursor: default;
+}
+.test-overall {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+}
+.test-sum > .muted {
+  font-size: 13px;
+}
+.test-sum > .btn,
+.test-sum > .test-hint {
+  margin-left: auto;
+}
+.test-sum > .test-hint + .btn {
+  margin-left: 0;
+}
+
+.test-node {
+  --test-tone: var(--text-muted);
+  --test-line: 3px;
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: var(--test-size, 60px);
+  height: var(--test-size, 60px);
+}
+.test-ring {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  border: var(--test-line) solid var(--test-tone);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--test-tone) 9%, var(--bg));
+}
+.test-node svg {
+  position: relative;
+  width: 44%;
+  height: 44%;
+  fill: none;
+  stroke: var(--test-tone);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.test-node.is-passed {
+  --test-tone: var(--success);
+}
+.test-node.is-failed {
+  --test-tone: var(--danger);
+}
+.test-node.is-running {
+  --test-tone: var(--glow);
+}
+.test-node.is-old,
+.test-node.is-asks {
+  --test-tone: var(--warning);
+}
+.test-node.is-hand,
+.test-node.is-ticked {
+  --test-tone: var(--info);
+}
+.test-node:is(.is-passed, .is-failed):not(.is-small) .test-ring {
+  box-shadow:
+    0 0 18px color-mix(in srgb, var(--test-tone) 55%, transparent),
+    0 0 4px color-mix(in srgb, var(--test-tone) 60%, transparent);
+}
+.test-node:is(.is-waiting, .is-looking) .test-ring {
+  border-width: calc(var(--test-line) - 1px);
+  background: var(--bg);
+}
+.test-node:is(.is-waiting, .is-looking, .is-old) .test-ring {
+  border-style: dashed;
+}
+.test-node.is-running .test-ring {
+  border-color: color-mix(in srgb, var(--test-tone) 22%, transparent);
+}
+.test-node.is-running svg {
+  stroke-width: 3.4;
+}
+/* The light that goes round. Without motion it stands still, and the three dots and the word say it. */
+.test-arc {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  filter: drop-shadow(0 0 5px var(--glow)) drop-shadow(0 0 12px color-mix(in srgb, var(--glow) 60%, transparent));
+  transform: rotate(40deg);
+}
+.test-arc::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 0 30%, var(--glow) 75% 90%, transparent 90.5%);
+  mask: radial-gradient(closest-side, transparent calc(100% - var(--test-line) - 2px), #000 calc(100% - var(--test-line) - 1.5px));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .test-arc {
+    animation: test-go-round 1.6s linear infinite var(--endless);
+  }
+}
+@keyframes test-go-round {
+  from {
+    transform: rotate(40deg);
+  }
+  to {
+    transform: rotate(400deg);
+  }
+}
+.test-node.is-small {
+  --test-size: 18px;
+  --test-line: 1.5px;
+}
+.test-node.is-small .test-arc {
+  filter: none;
+}
+.test-node.is-small .test-arc::before {
+  mask: radial-gradient(closest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px));
+}
+.test-node.is-small:is(.is-waiting, .is-looking) .test-ring {
+  border-width: 1.5px;
+}
+.test-node.is-small svg {
+  width: 58%;
+  height: 58%;
+  stroke-width: 3.2;
+}
+:is(.test-word, .test-overall).is-passed {
+  color: var(--success);
+}
+:is(.test-word, .test-overall).is-failed {
+  color: var(--danger);
+}
+
+/* From left to right, joined by lines. */
+.test-pipe {
+  --test-size: 60px;
+  display: flex;
+  margin: 18px 0 12px;
+  padding: 0;
+  list-style: none;
+}
+.test-pipe li {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+.test-pipe li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: calc(9px + var(--test-size) / 2);
+  left: calc(50% + var(--test-size) / 2 + 8px);
+  right: calc(-50% + var(--test-size) / 2 + 8px);
+  height: 2px;
+  background: color-mix(in srgb, var(--text-muted) 40%, transparent);
+}
+.test-pipe.is-many {
+  --test-size: 40px;
+}
+.test-pipe li.to-passed::after {
+  background: var(--success);
+}
+.test-step {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  width: 100%;
+  height: 100%;
+  padding: 10px 4px 8px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.45;
+  text-align: center;
+  cursor: pointer;
+}
+.test-step.is-chosen {
+  position: relative;
+  z-index: 1;
+  background: var(--bg);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 22%, transparent);
+}
+.test-step:hover {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 40%, transparent);
+}
+.test-step:focus-visible {
+  position: relative;
+  z-index: 2;
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.test-step b {
+  max-width: 100%;
+  margin-top: 10px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.test-step .test-word {
+  font-size: 12.5px;
+}
+.test-when,
+.test-when .t-chip-time {
+  font: 11px var(--font-code);
+  font-variant-ligatures: none;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+}
+
+.test-list,
+.test-runs {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.test-list {
+  border-top: 1px solid var(--border);
+}
+.testing-tab > .test-list {
+  margin-top: 14px;
+}
+.testing-tab > .test-pipe + .test-list {
+  margin-top: 0;
+}
+.test-row {
+  padding: 5px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+.test-line {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr) auto minmax(110px, auto);
+  align-items: center;
+  gap: 2px 12px;
+  min-height: 27px;
+}
+.test-line > .test-when,
+.test-line > .btn {
+  justify-self: end;
+}
+/* A thing that was tested, where no plan names it (testing/TestedList.tsx): the whole line is the button. */
+.test-entry {
+  width: 100%;
+  padding: 3px 4px;
+  margin: 0 -4px;
+  box-sizing: content-box;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.test-entry:hover {
+  background: color-mix(in srgb, var(--text) 5%, transparent);
+}
+.test-entry:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.testing-tab .test-entry code {
+  font-size: 12.5px;
+  color: var(--text);
+}
+.test-entry .test-how {
+  flex: none;
+  max-width: 45%;
+  font-size: 12.5px;
+}
+.test-what {
+  display: flex;
+  align-items: baseline;
+  gap: 2px 14px;
+  min-width: 0;
+}
+.test-what b {
+  flex: none;
+  min-width: 118px;
+  max-width: 45%;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.testing-tab code {
+  min-width: 0;
+  font: 12px var(--font-code);
+  font-variant-ligatures: none;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+.test-how {
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+.test-result {
+  max-width: 320px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  text-align: right;
+}
+.test-why,
+.test-details {
+  margin: 0 0 4px 30px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+.test-details h4 {
+  margin: 8px 0 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+}
+.test-details p {
+  margin: 4px 0;
+}
+.test-runs li {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 2px 12px;
+  padding: 4px 0;
+}
+.test-run-what {
+  display: grid;
+  gap: 2px;
+}
+.testing-tab section h3 {
+  margin: 24px 0 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+/* Runs from before the app kept results: one line, as quiet as a note. */
+.test-before {
+  margin-top: 14px;
+}
+.test-before-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  padding: 5px 8px 5px 4px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+.test-before-line:hover {
+  color: var(--text);
+}
+.test-before-line:focus-visible {
+  outline: 2px solid var(--accent);
+}
+.test-chevron {
+  flex: none;
+  transform: rotate(-90deg);
+}
+[aria-expanded='true'] > .test-chevron {
+  transform: none;
+}
+.test-before-runs {
+  margin: 0 0 0 20px;
+  padding: 0;
+  list-style: none;
+}
+.test-before-run {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 12px;
+  align-items: baseline;
+  width: 100%;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+.test-before-run:hover {
+  background: color-mix(in srgb, var(--text) 5%, transparent);
+}
+.test-before-run:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.test-before-runs .test-command {
+  margin: 0 8px 6px;
+}
+
+/* The whole command of a run (testing/Command.tsx), in its own line breaks. */
+.test-command pre {
+  margin: 0;
+  font: 12px/1.5 var(--font-code);
+  font-variant-ligatures: none;
+  color: var(--text-muted);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.test-command pre.is-short {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+.test-command p {
+  margin: 2px 0 0;
+}
+.test-command-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 6px;
+  margin: 2px 0 0 -8px;
+  font-size: 12px;
+}
+.test-gone {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0 0;
+  font-size: 13px;
+}
+.testing-tab > .empty-note {
+  margin-top: 24px;
+}
+
+/* In a narrow page the nodes stand below each other, name and state to their right. */
+@container testing (max-width: 620px) {
+  .test-sum > .btn,
+  .test-sum > .test-hint {
+    margin-left: 0;
+  }
+  .test-line {
+    grid-template-columns: 18px minmax(0, 1fr) auto;
+  }
+  .test-what {
+    flex-direction: column;
+  }
+  .test-what b {
+    max-width: none;
+  }
+  .test-result {
+    grid-column: 2;
+    grid-row: 2;
+    text-align: left;
+  }
+  .test-line > .test-when,
+  .test-line > .btn {
+    grid-column: 3;
+    grid-row: 1 / 3;
+  }
+  .test-runs li {
+    grid-template-columns: 18px minmax(0, 1fr);
+  }
+  .test-runs .test-when {
+    grid-column: 2;
+  }
+  .test-pipe,
+  .test-pipe.is-many {
+    --test-size: 36px;
+    display: block;
+  }
+  .test-pipe li:not(:last-child)::after {
+    top: 46px;
+    bottom: -4px;
+    left: 23px;
+    right: auto;
+    width: 2px;
+    height: auto;
+  }
+  .test-step {
+    grid-template-columns: 40px minmax(0, 1fr) auto;
+    justify-items: start;
+    align-items: center;
+    gap: 0 12px;
+    padding: 7px 6px;
+    text-align: left;
+  }
+  .test-step .test-node {
+    grid-row: 1 / 3;
+  }
+  .test-step b {
+    margin: 0;
+  }
+  .test-step .test-word {
+    grid-column: 2;
+  }
+  .test-step .test-when {
+    grid-column: 3;
+    grid-row: 1 / 3;
+  }
+}
+.test-note {
+  margin: 8px 0 0;
+  font-size: 12.5px;
+}
+@media (max-width: 899px) {
+  .testing-tab {
+    padding: 0;
+  }
+}
+
+/* In the header of a column (testing/ColumnTests.tsx), in the terminal's colours. A long title makes room for it first, then what the session does now, and never a button. */
+.column-tests {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  max-width: 45%;
+  height: 24px;
+  padding: 0 6px 0 3px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--terminal-fg);
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.column-tests > span:last-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.column-tests .test-ring {
+  background: none;
+}
+.column-tests:hover {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--terminal-fg) 24%, transparent);
+}
+.column-head:has(.column-tests) .column-line {
+  flex: 1 1 auto;
+}
+.column-head:has(.column-tests) .column-title {
+  flex-shrink: 1000;
+  min-width: 40px;
+}
+.column-head:has(.column-tests):has(.column-plan) .column-title {
+  min-width: 0;
+}

@@ -1,0 +1,671 @@
+/* Why / Impact: the page to read (overview, or change by change) with the chat beside it or below (styles/talk.css). Its own width decides,
+   not the window's. Coloured words stand on the page's ground, on --surface or --bg-raised only (tests/themeContrast.test.ts). */
+.tab-panel.is-scroll {
+  padding: 16px 0 24px;
+  overflow: auto;
+}
+.why-tab {
+  position: relative;
+}
+/* The part that is read. Beside the chat it scrolls by itself, and so does the chat. */
+.why-read {
+  container: why / inline-size;
+  min-width: 0;
+}
+.tab-panel.is-scroll:has(> .why-tab.is-beside) {
+  padding: 0;
+  overflow: hidden;
+}
+.why-tab.is-beside {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(330px, 36%, 430px);
+  height: 100%;
+}
+/* The header above keeps its width and its place, so nothing in it moves from tab to tab. Its line goes on over the wider page. */
+.dashboard:has(> .tab-panel > .why-tab.is-beside) {
+  max-width: 1480px;
+}
+.dashboard:has(> .tab-panel > .why-tab.is-beside) > :not(.tab-panel) {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1100px;
+}
+/* As in the tab Changes: their margin stays inside the page. */
+.dashboard:has(> .tab-panel > .why-tab.is-beside) > .head-lines {
+  width: auto;
+  max-width: 1056px;
+}
+.tab-panel.is-scroll:has(> .why-tab.is-beside) {
+  margin-top: -1px;
+  background: linear-gradient(var(--border), var(--border)) 1100px 0 / 100% 1px no-repeat;
+}
+.why-tab.is-beside > .why-read {
+  overflow-y: auto;
+  padding: 16px 0 32px;
+}
+.why-header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin: 0 24px 12px;
+}
+.why-stale {
+  color: var(--status-needs);
+  background: var(--status-needs-bg);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+.why-error {
+  color: var(--danger);
+  font-size: 12px;
+}
+.why-to-chat {
+  margin-left: auto;
+}
+.why-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 24px 24px 32px;
+}
+.why-empty h2 {
+  font-size: 22px;
+  font-weight: 300;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+.why-empty > p {
+  max-width: 62ch;
+  color: var(--text-muted);
+}
+.why-empty-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+}
+.why-read > .empty-note {
+  margin: 0 24px;
+}
+
+/* File chips, shared by both views. */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  font: 11px var(--font-code);
+  font-variant-ligatures: none;
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+  cursor: pointer;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: border-color 150ms ease-out;
+}
+.chip:hover {
+  border-color: var(--accent);
+}
+
+/* The overview */
+.why-page {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  max-width: 860px;
+  padding: 8px 24px 8px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.why-page :is(h2, h3, h4, p, dl, dd, ol, ul) {
+  margin: 0;
+  padding: 0;
+}
+.why-page :is(p, dd) {
+  max-width: 68ch;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+.why-top {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+.why-headline {
+  max-width: 24ch;
+  font-size: clamp(24px, 5.2cqw, 34px);
+  font-weight: 300;
+  line-height: 1.16;
+  letter-spacing: calc(-0.02em + var(--font-text-title));
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.why-headline.is-long {
+  max-width: 46ch;
+  font-size: 21px;
+  line-height: 1.3;
+}
+.why-page .why-lead {
+  font-size: 16px;
+}
+.why-page .is-missing {
+  color: var(--text-muted);
+}
+.why-label {
+  font: 500 10.5px var(--font-code);
+  font-variant-ligatures: none;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.why-reasoning {
+  display: grid;
+  gap: 14px;
+}
+.why-reasoning[hidden] {
+  display: none;
+}
+.why-reasoning p {
+  margin-top: 4px;
+  white-space: pre-wrap;
+}
+.why-files {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+.why-link {
+  padding: 4px 6px;
+  margin: -4px -6px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--accent-ink);
+  text-align: start;
+  cursor: pointer;
+}
+.why-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.why-link[aria-disabled='true'] {
+  opacity: 0.55;
+  cursor: default;
+  text-decoration: none;
+}
+.why-part {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.why-part > h3 {
+  font-size: 16px;
+  font-weight: 600;
+}
+.why-hint,
+.why-page .why-none {
+  color: var(--text-muted);
+}
+.why-page .why-none {
+  margin-top: 6px;
+}
+.why-missing,
+.why-older {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  align-self: stretch;
+  margin-top: 10px;
+  padding: 14px 16px;
+  border: 1px dashed color-mix(in srgb, var(--text-muted) 55%, transparent);
+  border-radius: 12px;
+}
+.why-missing > p:first-child {
+  flex: 1 1 260px;
+}
+.why-page .why-old-note {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--status-needs);
+}
+.why-older {
+  padding: 8px 8px 8px 14px;
+  border-color: transparent;
+  background: var(--status-needs-bg);
+  color: var(--status-needs);
+  font-size: 13px;
+}
+.why-older > p {
+  flex: 1 1 200px;
+}
+
+/* The ways: roads from one point. The one that was taken glows, one that nobody weighed is dashed. */
+.why-page .ways-from {
+  margin-top: 16px;
+  padding: 7px 14px;
+  border-radius: 10px;
+  background: var(--text);
+  color: var(--bg);
+  font-weight: 500;
+}
+.ways {
+  align-self: stretch;
+  list-style: none;
+  --way-road: color-mix(in srgb, var(--text-muted) 55%, var(--bg));
+}
+.way {
+  position: relative;
+  padding: 10px 0 0 40px;
+}
+.way::before,
+.way::after {
+  content: '';
+  position: absolute;
+  left: 16px;
+}
+/* Down to the ways that follow, a little over the edge, or a gap shows between two of them. */
+.way::before {
+  top: -1px;
+  bottom: 0;
+  border-left: 2px solid var(--way-road);
+}
+.way:last-child::before {
+  bottom: auto;
+  height: 26px;
+}
+/* Around the corner to this one. */
+.way::after {
+  top: 20px;
+  width: 24px;
+  height: 18px;
+  border: solid var(--way-road);
+  border-width: 0 0 2px 2px;
+  border-bottom-left-radius: 12px;
+}
+.way:last-child::after {
+  top: 18px;
+  height: 20px;
+}
+.way.is-late::after {
+  border-style: dashed;
+}
+.way.is-taken::after {
+  z-index: 1;
+  top: 0;
+  height: 38px;
+  border-color: var(--glow);
+}
+.way-head {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) auto;
+  gap: 1px 12px;
+  align-items: center;
+  width: 100%;
+  min-height: 58px;
+  padding: 9px 16px 10px 14px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition: border-color 150ms ease-out;
+}
+.way-head:hover {
+  border-color: color-mix(in srgb, var(--text-muted) 45%, transparent);
+}
+.way.is-late .way-head {
+  border: 1px dashed color-mix(in srgb, var(--text-muted) 45%, transparent);
+}
+.way.is-taken .way-head {
+  background: color-mix(in srgb, var(--glow) 9%, var(--bg));
+  border-color: color-mix(in srgb, var(--glow) 38%, transparent);
+}
+/* In the middle of a card with a short name, and where the road ends on a higher one. */
+.way-head > svg {
+  grid-row: span 2;
+  align-self: start;
+  margin-top: 11px;
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: var(--danger);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.way.is-taken .way-head > svg {
+  stroke: var(--glow);
+}
+.way-name {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.way-weighed {
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+.way.is-taken .way-weighed {
+  font-weight: 600;
+}
+/* On its tint not every theme leaves enough contrast for quieter words. */
+.way.is-taken :is(.way-weighed, .way-gist) {
+  color: var(--text);
+}
+.way-gist {
+  grid-column: 2 / -1;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+.way-body {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  padding: 14px 16px 12px 49px;
+}
+.way-body[hidden] {
+  display: none;
+}
+.way-body dl {
+  display: grid;
+  gap: 10px;
+}
+.way-body dt {
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.way.is-open-question .way-head > svg {
+  stroke: var(--text-muted);
+  stroke-width: 7;
+}
+.ways.is-alone {
+  margin-top: 4px;
+}
+.ways.is-alone > .way {
+  padding-left: 0;
+}
+.ways.is-alone > .way::before,
+.ways.is-alone > .way::after {
+  content: none;
+}
+
+/* The ideas */
+.ideas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 12px;
+  align-self: stretch;
+  margin-top: 14px;
+  list-style: none;
+}
+.why-page .ideas {
+  margin-top: 14px;
+}
+.idea {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 18px;
+  border-radius: 14px;
+  background: var(--surface);
+}
+.idea > h4 {
+  font-size: 14px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+/* At the foot of the card, in line with that of its neighbours. */
+.idea-more {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  align-self: stretch;
+  margin-top: auto;
+  padding-top: 8px;
+}
+.idea .fold-button {
+  color: var(--accent-ink);
+  font-size: 13px;
+  font-weight: 500;
+}
+.idea .fold-body > p {
+  padding: 4px 0 6px;
+  white-space: pre-wrap;
+}
+.idea-picture {
+  display: block;
+  width: 216px;
+  max-width: 100%;
+  height: 58px;
+  margin-bottom: 10px;
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.idea-picture .is-main {
+  fill: var(--info);
+}
+.idea-picture .is-soft {
+  fill: color-mix(in srgb, var(--info) 45%, var(--surface));
+}
+.idea-picture .is-faint {
+  fill: color-mix(in srgb, var(--info) 22%, var(--surface));
+}
+.idea-picture .is-good {
+  fill: var(--success);
+}
+.idea-picture .is-bad {
+  fill: var(--danger);
+}
+.idea-picture :is(.is-line, .is-dash) {
+  fill: none;
+  stroke: color-mix(in srgb, var(--text-muted) 70%, var(--surface));
+}
+.idea-picture .is-dash {
+  stroke-dasharray: 1 7;
+}
+.idea-picture .is-stroke {
+  stroke: var(--text);
+}
+.idea-picture .is-cross {
+  stroke: var(--danger);
+}
+.idea-picture .is-on-main {
+  stroke: var(--surface);
+}
+
+/* What it means for others */
+.facts {
+  display: grid;
+  gap: 18px 28px;
+  align-self: stretch;
+  margin: 12px 0 16px;
+}
+.fact {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 0;
+}
+.why-page .fact-short {
+  font-weight: 600;
+}
+.why-page .fact-short.is-missing {
+  font-weight: 400;
+}
+.why-page .fact-detail {
+  color: var(--text-muted);
+  white-space: pre-wrap;
+}
+@container why (min-width: 700px) {
+  .facts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@container why (max-width: 480px) {
+  .way {
+    padding-left: 30px;
+  }
+  .way::before,
+  .way::after {
+    left: 10px;
+  }
+  .way::after {
+    width: 20px;
+  }
+  .way-head {
+    grid-template-columns: 22px minmax(0, 1fr);
+  }
+  .way-head > svg {
+    grid-row: span 3;
+  }
+  .way-weighed {
+    grid-column: 2;
+  }
+  .way-body {
+    padding-left: 16px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .way {
+    animation: way-in 360ms ease-out both;
+    animation-delay: calc(var(--way-at) * 70ms);
+  }
+}
+@keyframes way-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* Change by change */
+.by-change {
+  margin: 0 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.bc-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+.bc-strip-item p {
+  margin: 4px 0 0;
+  font-size: 14px;
+  font-weight: 300;
+  overflow-wrap: anywhere;
+}
+.bc-label {
+  font: 500 10.5px var(--font-code);
+  font-variant-ligatures: none;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.bc-missing {
+  margin: 12px 0 0;
+  color: var(--text-muted);
+}
+.bc-file > .card-notes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+.bc-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+.bc-row {
+  display: grid;
+  grid-template-columns: minmax(160px, 260px) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+.bc-row .chip {
+  justify-self: start;
+}
+.bc-text p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.bc-why,
+.bc-side {
+  margin-top: 4px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+.bc-file {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 0;
+}
+.chip.is-gone {
+  cursor: default;
+}
+.bc-affects {
+  margin-top: 8px;
+}
+.bc-affects > ul[aria-label='Affects'] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 4px 0;
+  padding: 0;
+  list-style: none;
+}
+
+@container why (max-width: 560px) {
+  .why-page,
+  .why-empty {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .why-header,
+  .by-change {
+    margin-left: 16px;
+    margin-right: 16px;
+  }
+  .bc-strip {
+    grid-template-columns: 1fr;
+  }
+  .bc-row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chip,
+  .way-head {
+    transition: none;
+  }
+}

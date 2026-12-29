@@ -1,0 +1,449 @@
+/* The two other views of a board, in one screen like the first (dashboard/board/story/Connects.tsx and AllCases.tsx). The same unit, the same colours:
+   --glow-ink marks what is different now, green and red say how something ends, always with a sign and in words. */
+.tale-view {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+/* How it connects: who calls it, the part that changed, what it calls, and between them what goes over each line */
+.wire-about {
+  display: flex;
+  align-items: baseline;
+  gap: calc(22 * var(--u));
+  margin-top: calc(10 * var(--u)) !important;
+  color: var(--text-muted);
+}
+.wire-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-inline-start: auto;
+}
+.wire-legend > i {
+  width: 22px;
+  height: 0;
+  border-top: 2.5px solid var(--glow-ink);
+}
+.wires {
+  position: relative;
+  flex: 1 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.92fr) minmax(0, 1.12fr);
+  gap: calc(44 * var(--u));
+  align-items: center;
+  margin-top: calc(10 * var(--u));
+}
+.wires.has-no-left {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+}
+.wires.has-no-right {
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+}
+.wires.has-no-left.has-no-right {
+  grid-template-columns: minmax(0, 640px);
+  justify-content: center;
+}
+.wire-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.wire-lines path {
+  fill: none;
+  stroke: var(--text-muted);
+  stroke-width: calc(2.2 * var(--u));
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.wire-lines .is-changed path {
+  stroke: var(--glow-ink);
+}
+.wire-lane {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  gap: calc(16 * var(--u));
+}
+.wire {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: calc(40 * var(--u));
+  cursor: pointer;
+}
+.wire.is-left {
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1fr);
+}
+.wire.is-right > .wire-notes {
+  order: -1;
+}
+.wire-card,
+.wire-main,
+.wire-note {
+  box-sizing: border-box;
+  min-width: 0;
+  border: 1.5px solid var(--border);
+  background: var(--bg-raised);
+  overflow-wrap: anywhere;
+}
+.wire-card {
+  display: flex;
+  flex-direction: column;
+  gap: calc(2 * var(--u));
+  padding: calc(10 * var(--u)) calc(15 * var(--u));
+  border-radius: calc(13 * var(--u));
+}
+.wire:hover > .wire-card {
+  border-color: var(--text-muted);
+}
+.wire-card.is-changed {
+  border-color: var(--glow-ink);
+}
+.wire-verb {
+  color: var(--end-note);
+  font-weight: 600;
+}
+.wire-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: max(12.5px, calc(17.4 * var(--u)));
+  font-weight: 600;
+  line-height: 1.25;
+  color: inherit;
+  text-align: start;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.wire-name > .icon {
+  flex: none;
+  width: 1.1em;
+  height: 1.1em;
+  color: var(--text-muted);
+}
+.wire-does {
+  color: var(--end-note);
+}
+.wire-made {
+  color: var(--end-note);
+}
+.wire-notes {
+  display: grid;
+  justify-items: center;
+  gap: calc(8 * var(--u));
+  min-width: 0;
+}
+.wire-note {
+  position: relative;
+  display: grid;
+  gap: calc(3 * var(--u));
+  max-width: 100%;
+  padding: calc(5 * var(--u)) calc(11 * var(--u));
+  border-radius: calc(9 * var(--u));
+}
+.wire-note.is-changed {
+  border-color: var(--glow-ink);
+  background: color-mix(in srgb, var(--end-new) 100%, var(--bg));
+}
+.wire-row code {
+  color: var(--end-note);
+  font-family: var(--font-code);
+  font-size: max(12px, calc(12.6 * var(--u)));
+  font-variant-ligatures: none;
+}
+.wire-more {
+  min-height: 1.36em;
+  color: var(--end-note);
+}
+.wire-more:not(.is-in, .wire-row[data-fit]:not(.is-in) ~ .wire-more) {
+  display: none;
+}
+:is(.wires, .cases) .is-now {
+  font-weight: 600;
+}
+.wire-was {
+  color: var(--end-note);
+}
+/* The sign stands in the room before the words, so no line ends between the two. */
+.wire-was.is-bad {
+  position: relative;
+  padding-inline-start: 15px;
+}
+.wire-was > .icon {
+  position: absolute;
+  inset-block-start: 0.2em;
+  inset-inline-start: 0;
+}
+.wires .is-bad .icon {
+  color: var(--bad-ink);
+}
+.wire-main {
+  position: relative;
+  padding: calc(14 * var(--u)) calc(20 * var(--u));
+  border: 2.5px solid var(--glow-ink);
+  border-radius: calc(15 * var(--u));
+  background: var(--end-new);
+}
+.wire-main > h3 {
+  font-size: max(15px, calc(23 * var(--u)));
+  line-height: 1.2;
+}
+.wire-main > :is(ol, dl) {
+  display: grid;
+  gap: calc(5 * var(--u));
+  margin: calc(9 * var(--u)) 0 0;
+  padding: calc(9 * var(--u)) 0 0;
+  border-top: 1px solid color-mix(in srgb, var(--text) 14%, transparent);
+  list-style: none;
+}
+.wire-main li {
+  display: grid;
+  grid-template-columns: 1.3em minmax(0, 1fr);
+  color: var(--end-note);
+}
+.wire-main li.is-new {
+  color: var(--text);
+  font-weight: 650;
+}
+.wire-main li.is-failed .icon {
+  vertical-align: -2px;
+}
+.wire-main dl > div {
+  display: grid;
+  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1fr);
+  gap: 10px;
+}
+.wire-main :is(dt, dd) {
+  margin: 0;
+}
+.wire-main dt {
+  color: var(--end-note);
+}
+.wires .board-place {
+  color: var(--end-note);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+/* All cases: when, before, now, how often, and whether a test covers it */
+.cases {
+  width: 100%;
+  margin-block: calc(12 * var(--u)) auto;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.cases :is(th, td) {
+  padding: calc(8 * var(--u)) calc(26 * var(--u)) calc(8 * var(--u)) 0;
+  font-weight: 400;
+  text-align: start;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+.cases thead th {
+  width: 27.5%;
+  padding-block: 0;
+  color: var(--text-muted);
+}
+.cases thead th:first-child {
+  width: 23%;
+}
+.cases thead th.is-often {
+  width: 8%;
+  white-space: nowrap;
+}
+/* As wide as the name of a test file with its line. */
+.cases thead th.is-test {
+  width: 14%;
+}
+.cases :is(th, td):last-child {
+  padding-inline-end: 0;
+}
+.cases thead th > span::first-letter {
+  text-transform: uppercase;
+}
+.cases thead th > span {
+  display: inline-block;
+}
+.cases tbody tr:not(.case-part) > * {
+  border-top: 1px solid var(--border);
+}
+.cases .case-part > th {
+  padding-block: calc(16 * var(--u)) calc(6 * var(--u));
+  color: var(--text-muted);
+  font-size: max(12px, 0.88em);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.case-part .icon {
+  vertical-align: -2px;
+}
+.cases tr[data-play] {
+  cursor: pointer;
+}
+.cases tr[data-play]:hover {
+  background: var(--surface);
+}
+.cases th button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 650;
+  color: inherit;
+  text-align: start;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.cases .is-same :is(td, th button) {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+.case-end {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+.case-end.is-good {
+  color: var(--good-ink);
+}
+.case-end.is-bad {
+  color: var(--bad-ink);
+}
+.case-when {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+.case-when > .icon {
+  flex: none;
+  translate: 0 2px;
+}
+.cases .case-note {
+  display: block;
+  color: var(--end-note);
+}
+.case-told {
+  display: block;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+.cases .board-place {
+  font-size: 12px;
+}
+.board-place.is-cut {
+  display: inline-flex;
+  white-space: nowrap;
+}
+.tale-foot.is-cases:not(:has(> .is-in)) {
+  display: none;
+}
+.case-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: calc(14 * var(--u));
+}
+.case-head .icon {
+  vertical-align: -2px;
+}
+/* One of them: the start, and how it ends, before and now */
+.fork.has-0 {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  column-gap: calc(90 * var(--u));
+}
+.fork.has-0 > .is-start {
+  margin-inline-end: 0;
+}
+.fork.has-0 .tale-box {
+  cursor: default;
+}
+.fork.has-0 .is-now > .is-missing {
+  grid-column: 2;
+}
+
+/* Where there is little room: smaller, and a long text ends behind its second line */
+.is-cut :is(.wire-value, .wire-main li > span:last-child, .cases td > span, .cases th button > span) {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.is-cut .cases .is-same :is(td > span, th button > span) {
+  -webkit-line-clamp: 1;
+}
+/* The pointer has all of its name. */
+:is(.is-small, .is-cut) .cases .board-place {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@container tale (max-height: 559px) {
+  .wire-card,
+  .wire-main {
+    padding-block: 5px;
+  }
+  .wire-note {
+    padding-block: 1px;
+  }
+  .wires {
+    margin-top: 6px;
+  }
+  .cases :is(th, td) {
+    padding-block: 3px;
+  }
+  .cases .case-part > th {
+    padding-block: 6px 2px;
+  }
+}
+@container tale (max-width: 719px) {
+  .wires,
+  .wires.has-no-left,
+  .wires.has-no-right {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .wire-lines {
+    display: none;
+  }
+  .wire,
+  .wire.is-left {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+  .wire.is-right > .wire-notes {
+    order: 0;
+  }
+  .wire-notes {
+    justify-items: start;
+  }
+  .cases,
+  .cases :is(tbody, tr, th, td) {
+    display: block;
+    width: auto;
+  }
+  .cases thead {
+    display: none;
+  }
+  .cases :is(th, td) {
+    padding: 3px 0;
+  }
+  .cases tbody tr:not(.case-part) > td {
+    border-top: 0;
+  }
+  .cases td[data-label]:not(:empty)::before {
+    content: attr(data-label) ': ';
+    color: var(--text-muted);
+  }
+}

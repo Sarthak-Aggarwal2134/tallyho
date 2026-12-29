@@ -1,0 +1,459 @@
+/*
+ * A ticket in a window of its own (popout/). With the terminal alone the small window is all in the terminal's colours, as a column is: two lines,
+ * and the live terminal in the rest. In the app a line stands where the terminal was.
+ */
+.own-window {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--terminal-bg);
+  color: var(--terminal-fg);
+}
+/* The first line stands beside the three buttons of macOS. All of it moves the window. */
+.own-head {
+  position: relative;
+  flex: none;
+  padding: 7px 8px 6px 12px;
+  border-bottom: 1px solid color-mix(in srgb, var(--terminal-fg) 9%, transparent);
+  font-size: 11.5px;
+  color: var(--terminal-muted);
+  user-select: none;
+  -webkit-app-region: drag;
+  app-region: drag;
+}
+.own-head button {
+  -webkit-app-region: no-drag;
+  app-region: no-drag;
+}
+.own-line {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 24px;
+}
+.own-head.has-traffic-lights .own-line:first-of-type {
+  padding-left: 64px;
+}
+.own-name {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--terminal-fg);
+}
+.own-key {
+  flex: none;
+  font: 600 11px var(--font-code);
+  font-variant-ligatures: none;
+}
+.own-title,
+.own-does {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.own-state {
+  gap: 8px;
+  min-height: 18px;
+  padding-right: 6px;
+}
+.own-does {
+  flex: 1;
+}
+.own-model {
+  flex: none;
+}
+/* On: filled and brighter, so not by its colour alone. */
+.own-pin.is-on {
+  color: var(--terminal-fg);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--terminal-fg) 24%, transparent);
+}
+.own-pin.is-on > .icon {
+  fill: currentColor;
+}
+.own-plan:empty {
+  display: none;
+}
+.own-plan {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex: none;
+  padding: 6px 8px 6px 12px;
+  border-bottom: 1px solid color-mix(in srgb, var(--terminal-fg) 9%, transparent);
+  font-size: 12.5px;
+}
+.own-body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+.own-body:focus {
+  outline: none;
+}
+.own-body:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+/* In the place of all that, for a ticket that cannot be read. The top still moves the window. */
+.own-none {
+  margin: 0;
+  padding: 44px 16px 16px;
+  font-size: 12.5px;
+  -webkit-app-region: drag;
+  app-region: drag;
+}
+/* 60 characters fit at the least width of the window: the same room at the sides as in a column. */
+.own-host {
+  position: absolute;
+  inset: 6px 8px 6px 9px;
+}
+.own-ring {
+  border-radius: 0;
+}
+/* The rules for a narrow page are for fingers. This window is narrow on a screen with a pointer. */
+.own-window .btn {
+  min-height: 0;
+}
+
+/*
+ * All of the ticket in it: a line that moves the window, the page in the app's own colours, and the terminal below in its own. Between them a line
+ * to drag. What a narrow page of the app has for fingers it has not, down to 760 px.
+ */
+.own-window.is-ticket {
+  background: var(--bg);
+  color: var(--text);
+}
+.is-ticket > .own-head {
+  border-bottom-color: var(--border);
+  padding-block: 5px 4px;
+  color: var(--text-muted);
+}
+.is-ticket > .own-head .own-name {
+  margin: 0;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+.is-ticket > .own-head .column-button {
+  color: var(--text-muted);
+}
+.is-ticket > .own-head :is(.column-button:hover, .own-pin.is-on) {
+  color: var(--text);
+}
+.is-ticket > .own-head .own-pin.is-on {
+  box-shadow: inset 0 0 0 1px var(--text-muted);
+}
+.own-page {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+/* In a low window the page scrolls as a whole, so that what stands under the tabs keeps a height that can be read. */
+.own-page > .dashboard {
+  min-height: 440px;
+}
+/* Narrow, it has the edges of a narrow page. But this window is on a screen with a pointer and mostly low: nothing in it is as high as a finger. */
+@media (max-width: 899px) {
+  .is-ticket .dashboard {
+    padding: 8px 16px 0;
+  }
+  .is-ticket .t-titlerow {
+    margin-top: 6px;
+  }
+  .is-ticket .t-title {
+    flex: 1 1 240px;
+  }
+  .is-ticket .dash-actions {
+    margin-left: 0;
+  }
+  .is-ticket .dash-actions .btn-small,
+  .is-ticket :is(.plan-step, .plan-comment, .plan-draft, .plan-foot, .plan-another, .no-plan-ways) > .btn,
+  .is-ticket .head-lines :is(.btn, .same-more) {
+    min-height: 0;
+    padding: 4px 10px;
+  }
+  .is-ticket :is(.jira-chip, .model-chip, .port-chip, .memory-meter) {
+    min-height: 24px;
+  }
+  .is-ticket .tabs {
+    overflow-x: visible;
+  }
+  .is-ticket .tablist {
+    flex-wrap: wrap;
+  }
+  .is-ticket .tab {
+    min-height: 0;
+    align-items: baseline;
+    padding: 8px 0 9px;
+  }
+}
+.own-part {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--terminal-bg);
+  color: var(--terminal-fg);
+}
+.is-ticket > .own-part {
+  flex: none;
+  border-top: 1px solid var(--border);
+}
+.own-part-head {
+  position: relative;
+  flex: none;
+  padding: 5px 8px 3px 12px;
+  border-bottom: 1px solid color-mix(in srgb, var(--terminal-fg) 9%, transparent);
+  font-size: 11.5px;
+  color: var(--terminal-muted);
+}
+/* In the terminal's place, for a session that has ended before the window came. */
+.own-rest {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex: none;
+  padding: 8px 12px 8px 22px;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 12.5px;
+}
+
+/* In the app, the place of a ticket that is in its own window as a whole. */
+.ticket-out {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 8px;
+  height: 100%;
+  padding: 24px;
+  box-sizing: border-box;
+  text-align: center;
+}
+.ticket-out:focus {
+  outline: none;
+}
+.ticket-out:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+.ticket-out > .icon {
+  color: var(--accent-ink);
+}
+.ticket-out > h1 {
+  margin: 6px 0 0;
+  font-size: 19px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.ticket-out > p {
+  margin: 0;
+  max-width: 46ch;
+  color: var(--text-muted);
+  font-size: 12.5px;
+}
+.ticket-out-ways {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+/* As high as the buttons with words beside it, and on their line. */
+.ticket-out-button {
+  margin-bottom: 2px;
+}
+.ticket-out-button::before {
+  content: '\200b';
+}
+.drawer[hidden] {
+  display: none;
+}
+
+/*
+ * A part of a ticket in a window of its own, only to read (popout/PageWindow.tsx). In the app's own colours, as its page is. One line over
+ * it: whose it is, its switches, and the way back.
+ */
+.page-window {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+}
+.page-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 0 14px 0 22px;
+  border-bottom: 1px solid var(--border);
+  user-select: none;
+  -webkit-app-region: drag;
+  app-region: drag;
+}
+.page-head.has-traffic-lights {
+  padding-left: 82px;
+}
+.page-head button {
+  -webkit-app-region: no-drag;
+  app-region: no-drag;
+}
+.page-head .own-name {
+  color: var(--text);
+}
+.page-kind {
+  flex: none;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+.page-buttons {
+  display: flex;
+  gap: 4px;
+}
+.page-window .column-button {
+  color: var(--text-muted);
+}
+.page-window .column-button:hover,
+.page-window .own-pin.is-on {
+  color: var(--text);
+}
+.page-window .own-pin.is-on {
+  box-shadow: inset 0 0 0 1px var(--text-muted);
+}
+.page-window > .tab-panel {
+  padding-top: 20px;
+}
+/* The chat about a change: it fills the window, and its lines are never longer than reads well. What it is called stands in the line over it. */
+.page-chat {
+  --chat-edge: max(22px, calc((100% - 720px) / 2));
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--surface);
+}
+.page-about {
+  flex: none;
+  margin: 0;
+  padding: 14px var(--chat-edge) 0;
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+.page-chat > .talk {
+  flex: 1;
+  border: 0;
+  border-radius: 0;
+}
+.page-chat :is(.talk-head, .talk-log, .talk-foot) {
+  padding-inline: var(--chat-edge);
+}
+.page-chat .talk-head {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: 8px;
+}
+.page-chat .talk-title > h3 {
+  display: none;
+}
+.page-chat :is(.talk-branch, .talk-clear) {
+  flex: 1;
+  margin: 0;
+}
+.page-chat .talk-tool {
+  margin-right: -8px;
+}
+.page-chat .talk-chosen .talk-tool {
+  margin-right: 0;
+}
+.page-chat .talk-cannot {
+  margin-inline: var(--chat-edge);
+}
+/* The rules for a narrow page are for fingers, as in a small window. */
+.page-window .btn {
+  min-height: 0;
+}
+.page-window .talk-field > .btn {
+  min-height: 38px;
+}
+/* In a low window the talk needs the room. */
+@media (max-height: 480px) {
+  .page-about,
+  .page-chat .talk-branch > svg {
+    display: none;
+  }
+  .page-chat .talk-head {
+    padding-block: 2px;
+  }
+}
+
+/* In the app, in the header of a tab. */
+.own-page-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border: none;
+  border-radius: 8px;
+  background: none;
+  color: var(--text-muted);
+  font: 500 11.5px/1.4 var(--font-text);
+  cursor: pointer;
+}
+.own-page-button:hover {
+  background: var(--surface-alt);
+  color: var(--text);
+}
+
+/* In the app, in the terminal's place. */
+.out-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  width: 100%;
+  min-height: 38px;
+  padding: 0 8px 0 16px;
+  font-size: 12.5px;
+}
+.out-words {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+  font-weight: 600;
+}
+.drawer .out-line {
+  color: var(--terminal-fg);
+}
+.term-out {
+  display: grid;
+  place-items: center;
+}
+.term-out + .term-toggle {
+  margin-left: 0;
+}
+.term-out:disabled,
+.column-button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.row-out {
+  display: inline-flex;
+  color: var(--accent-ink);
+}

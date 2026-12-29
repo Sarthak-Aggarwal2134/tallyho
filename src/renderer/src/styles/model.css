@@ -1,0 +1,134 @@
+/* The model and the effort: two menus side by side in the Start window and in Settings (tickets/ModelFields.tsx). */
+.model-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}
+.model-fields > :is(.save-field, .field) {
+  min-width: 0;
+}
+.model-fields > :is(.model-name, .field-error) {
+  grid-column: 1 / -1;
+}
+/* The Start window has the most fields of all: wide enough for its hints on one line, and Start is in reach also where it scrolls. */
+.dialog:has(.model-fields) {
+  max-width: 560px;
+  /* A field that gets the focus is not left behind the buttons, nor is what is wrong with it. */
+  scroll-padding-bottom: 136px;
+}
+.dialog:has(.model-fields) .dialog-actions {
+  position: sticky;
+  bottom: -24px;
+  margin: 0 -24px -24px;
+  padding: 12px 24px 24px;
+  background: var(--bg-raised);
+}
+@media (max-height: 760px) {
+  .dialog:has(.model-fields) .dialog-title {
+    margin-bottom: 12px;
+  }
+  .dialog:has(.model-fields) .form {
+    gap: 12px;
+  }
+}
+
+/*
+ * The model and the effort at work, in the ticket's header (dashboard/ModelChoice.tsx). They end the line above the title, which has
+ * room for them: quiet words until the pointer or the keyboard is there. Their menu looks as that of the Jira status (jira.css).
+ */
+.model-chips {
+  flex: none;
+  display: inline-flex;
+  gap: 4px;
+  max-width: 60%;
+  /* The line is no higher for them. */
+  margin: -5px -6px -5px auto;
+}
+.model-chip {
+  all: unset;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 6px;
+  border-radius: 6px;
+  color: var(--text);
+  font: 500 11.5px/1 var(--font-text);
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.model-chip.is-unknown,
+.model-chip .icon {
+  color: var(--text-muted);
+}
+.model-chip .icon {
+  flex: none;
+}
+.model-chip:hover,
+.model-chip[aria-expanded='true'] {
+  box-shadow: inset 0 0 0 1px var(--border);
+  background: var(--bg-raised);
+}
+/* `all: unset` takes the page's focus outline away too. */
+.model-chip:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.model-now {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  /* The tails of letters stay with a line of this height. */
+  line-height: 1.4;
+}
+
+.menu-note {
+  max-width: 264px;
+  margin: 0;
+  padding: 6px 8px 8px;
+  color: var(--text-muted);
+  font-size: 11.5px;
+  line-height: 1.45;
+}
+.model-check {
+  flex: none;
+  width: 12px;
+  align-self: center;
+}
+.model-item[aria-checked='true'] {
+  font-weight: 600;
+}
+
+.model-note:not(.sr-only) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  font-size: 12.5px;
+}
+.model-note > [role='status'] {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.model-note.is-problem > [role='status'] {
+  color: var(--danger);
+}
+.model-note > .btn {
+  flex: none;
+}
+
+@media (max-width: 899px) {
+  .model-chips {
+    margin-right: 0;
+  }
+  .model-chip {
+    min-height: 32px;
+  }
+  .model-item {
+    align-items: center;
+  }
+}

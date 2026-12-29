@@ -1,0 +1,99 @@
+/* What a ticket has to say under its header (dashboard/HeadLines.tsx): one line, and the way to the others. */
+.head-lines {
+  flex: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 8px 6px;
+  margin: 10px 22px 0;
+  font-size: 12.5px;
+}
+.head-lines.is-open {
+  max-height: 340px;
+  overflow-y: auto;
+}
+.head-line {
+  grid-column: 1 / -1;
+  min-width: 0;
+  padding: 5px 8px 5px 12px;
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+/* The first one, with the way to the others at its right. */
+.head-line.has-more {
+  grid-column: 1;
+}
+.head-line[hidden] {
+  display: none;
+}
+.head-line.is-unsure {
+  background: var(--status-needs-bg);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--status-needs) 30%, transparent);
+}
+.head-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  min-height: 28px;
+}
+.head-words {
+  flex: 1 1 260px;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.head-words > .icon {
+  flex: none;
+  color: var(--text-muted);
+}
+.head-words > p {
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.head-row > .btn {
+  flex: none;
+}
+.head-cross {
+  width: 30px;
+  padding-inline: 0;
+}
+.head-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 38px;
+}
+.head-more.needs-look {
+  color: var(--text);
+}
+.head-more > .row-dot {
+  margin: 0 2px 0 0;
+}
+.head-more[aria-expanded='true'] > .icon {
+  transform: rotate(180deg);
+}
+@media (max-width: 899px) {
+  .head-lines {
+    margin-inline: 0;
+  }
+  .head-line .btn,
+  .head-more {
+    min-height: 44px;
+  }
+  .head-cross {
+    width: 44px;
+    margin-left: auto;
+  }
+  /* "2 more" stands below the line, which has the whole width. */
+  .head-line.has-more,
+  .head-more {
+    grid-column: 1 / -1;
+  }
+  .head-more {
+    justify-self: end;
+  }
+}

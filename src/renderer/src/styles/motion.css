@@ -1,0 +1,89 @@
+/*
+ * Motion (real-data design, section 8). What moves is only ever `transform` and `opacity`, which the graphics chip does
+ * alone: no layout and no paint per frame. Everything that moves sits inside `prefers-reduced-motion: no-preference`.
+ * tests/motion.test.ts holds every stylesheet to both.
+ */
+:root {
+  /* Two springs of our own, printed by scripts/spring.mjs. Snappy: small things, and whatever carries text. Soft: cards
+     and panels. Both pass their target a little, so they move things and never scale text. */
+  --spring-snappy: linear(0, 0.025, 0.087, 0.172, 0.268, 0.368, 0.466, 0.558, 0.641, 0.715, 0.778, 0.832, 0.877, 0.913, 0.942, 0.965, 0.982, 0.994, 1.003, 1.009, 1.013, 1.015, 1.015, 1.015, 1.014, 1.013, 1.011, 1.01, 1.008, 1.007, 1.006, 1);
+  --spring-snappy-ms: 350ms;
+  --spring-soft: linear(0, 0.022, 0.078, 0.154, 0.24, 0.33, 0.418, 0.502, 0.579, 0.648, 0.71, 0.763, 0.809, 0.848, 0.88, 0.907, 0.929, 0.947, 0.961, 0.972, 0.981, 0.987, 0.992, 0.996, 0.999, 1, 1.002, 1.002, 1.003, 1.003, 1.003, 1);
+  --spring-soft-ms: 500ms;
+
+  /* The play state of every endless animation (its shorthand ends in `var(--endless)`). util/endlessMotion.ts marks the
+     hidden window and the elements that are scrolled out of sight. */
+  --endless: running;
+}
+:root[data-window-hidden],
+[data-offscreen] {
+  --endless: paused;
+}
+
+/* A ticket that passes others on its way (util/useListMotion.ts): a solid card over them, at once and also under the
+   pointer. When it arrives, the row's own colour transition lets the card fade. */
+.ticket-list .ticket-row[data-gliding] {
+  z-index: 1;
+  background: var(--bg-raised);
+  transition: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* A live dot: a ring grows out of it and fades. The ring is a disc of the dot's own colour over the dot, so only the
+     part outside the dot shows, and only the disc moves. */
+  .dot-working,
+  .dot-helpers-running,
+  .chip-working .t-chip-dot,
+  .chip-helpers-running .t-chip-dot,
+  .tree-dot.is-running,
+  .diagram-live-dot {
+    position: relative;
+  }
+  .dot-working::after,
+  .dot-helpers-running::after,
+  .chip-working .t-chip-dot::after,
+  .chip-helpers-running .t-chip-dot::after,
+  .tree-dot.is-running::after,
+  .diagram-live-dot::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: var(--status-working);
+    animation: live-pulse 1.8s ease-out infinite var(--endless);
+  }
+
+  /* A group's number that changed (GroupCount in tickets/TicketList.tsx). */
+  .group-count.is-new {
+    animation: count-in var(--spring-snappy-ms) var(--spring-snappy);
+  }
+
+  /* Dialogs and the helper card open from a slight scale: a plain ease, because they carry text. */
+  .dialog,
+  .helper-detail {
+    animation: open-in 160ms ease-out;
+  }
+}
+
+/* From the 7 px dot to 6 px around it. */
+@keyframes live-pulse {
+  from {
+    opacity: 0.5;
+  }
+  to {
+    opacity: 0;
+    transform: scale(calc(19 / 7));
+  }
+}
+@keyframes count-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@keyframes open-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}

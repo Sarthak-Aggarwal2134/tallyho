@@ -1,0 +1,112 @@
+/* "Your Slack groups" in Settings (settings/SlackGroupsField.tsx). */
+.slack-groups {
+  display: grid;
+  gap: 8px;
+  margin: 8px 0;
+  padding: 0;
+  list-style: none;
+}
+.slack-group-name {
+  flex: 1 1 160px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.slack-groups code {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+.settings-tool-row.slack-group-add {
+  align-items: end;
+  margin-top: 8px;
+}
+.slack-group-add > .field {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+}
+
+/* The line in the list about Slack groups, and its question (slackGroups/). */
+.group-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin: 8px 8px 10px;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+.group-line > p {
+  margin: 0;
+}
+.group-line > .btn {
+  flex: none;
+}
+.group-list {
+  margin: 12px 0 18px;
+}
+.group-asked {
+  margin: 0;
+  padding: 12px 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+  min-width: 0;
+}
+.group-asked:last-child {
+  border-bottom: 1px solid var(--border);
+}
+.group-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+}
+.group-tick {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 24px;
+}
+.group-tick > input {
+  flex: none;
+  margin: 0;
+}
+.group-name {
+  flex: 1 1 180px;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+.group-where {
+  margin: 6px 0 0 24px;
+}
+.group-where > p {
+  margin: 2px 0 0;
+}
+.group-said {
+  overflow-wrap: anywhere;
+}
+.group-more {
+  margin: -8px 0 12px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+/* In a narrow window the list is a strip: as wide as a row there. */
+@media (max-width: 899px) {
+  .group-line {
+    flex: none;
+    box-sizing: border-box;
+    width: 232px;
+    margin: 0;
+    padding: 4px 8px;
+  }
+}

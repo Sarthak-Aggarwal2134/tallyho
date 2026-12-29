@@ -1,0 +1,98 @@
+/* Settings → Prompts (spec §5.9 item 6). Prompt text is shown as it is sent: monospace, line breaks kept, long lines
+   wrapped instead of widening the page. Pack text comes from an untrusted file and is plain text only. */
+.prompt-type {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.prompt-text {
+  margin: 0;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-alt);
+  color: var(--text);
+  font-family: var(--font-code);
+  font-variant-ligatures: none;
+  font-size: 11.5px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.prompt-full {
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.prompt-style summary {
+  cursor: pointer;
+  color: var(--text-muted);
+  font-size: 12.5px;
+}
+.prompt-style .prompt-text {
+  margin-top: 6px;
+}
+
+.prompt-skills {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.prompt-skills strong {
+  color: var(--text);
+}
+
+.prompt-packs {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border: none;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.prompt-packs legend {
+  padding: 0;
+  font-weight: 600;
+}
+.prompt-pack {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  transition: border-color 150ms ease-out;
+}
+.prompt-pack.is-on {
+  border-color: var(--accent);
+}
+.prompt-pack-meta {
+  margin: 0;
+}
+.prompt-pack-text {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+}
+.prompt-pack-text dt {
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+.prompt-pack-text dd {
+  margin: 4px 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prompt-pack {
+    transition: none;
+  }
+}
