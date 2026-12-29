@@ -3,12 +3,14 @@ name: Pull request
 # It runs the code of the pull request, so it gets no secret and may only read. Never make this `pull_request_target`.
 on:
   pull_request:
+  # By hand too, of any branch: Actions, Pull request, Run workflow.
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: pull-request-${{ github.event.pull_request.number }}
+  group: pull-request-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
