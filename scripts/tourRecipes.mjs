@@ -284,6 +284,9 @@ const DOCS = {
   ...Object.fromEntries(Object.entries(STEPS).map(([id, recipe]) => [id.replace('way-', 'doc-'), recipe])),
   'doc-list': at('way=asks', async (it) => (await it.maybe('.folders-offer-cross'), whole())),
   'doc-board': { query: `way=done&popout=SHOP-236&page=board&${quiet}`, ready: '.tale', window: [1000, 700] },
+  // Cut close: they stand small, two in a row, in the README.
+  'doc-people': at('way=done&people=list', async (it) => (await open(it, 'SHOP-236', 'changes'), await it.click('=Open the list'), await it.wait(400), near(it, '.people-row', 720, { x: 20, y: 84 }))),
+  'doc-beside': at('', async (it) => (await it.ui(`s.openBeside('APP-57')`), await it.wait(1500), near(it, '.column', 900, { x: 12, y: 12 }))),
   'doc-search': at('', async (it) => (await it.type('[data-tour="search"] input', 'checkout'), whole())),
   'doc-columns': at('', async (it) => (await it.ui(`s.openBeside('APP-57')`), await it.wait(1500), whole())),
   'doc-side': at('', async (it) => (await it.click('=Side by side'), await it.wait(1000), whole()), { theme: 'dark' }),
